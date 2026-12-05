@@ -6,7 +6,8 @@
 
 | Question | Result | Evidence |
 | --- | --- | --- |
-| Does a teacher trajectory transfer? | The Qwen-trained student retained both comparison tasks on the second example. Across eight prospective sources in the earlier study the base led all adapters. | [Second example](teacher-transfer-2026-11-23/RESULT_ZH.md) · [Eight-source comparison](constraint-audit-2026-11-23/RESULT_ZH.md) |
+| Does post-training beat raw Qwen3-8B on all 5,000 official TEST items? | Yes for the multi-stage `Ordinary -> Options` chain: exact match rose from **917/5,000 (18.34%)** to **999/5,000 (+82)** and **996/5,000 (+79)**, with `Options-48` also beating `Ordinary-128` (**+28** and **+12**). Single-stage 64-source SFT (`A`/`B`) stayed near the base (`915–923/5,000`), and short explanations showed no consistent gain over answer-only SFT (**+7** and **-1**). | [Full 5,000-item evaluation](kalibench-official-5000/) · [Archived 32-item subset](kalibench-offline-32/) |
+| Does a teacher trajectory transfer? | The Qwen-trained student retained both comparison tasks on the second example. Across eight prospective sources in the earlier study the base led all adapters; on the 5,000-item test, 64-source short explanations matched answer-only SFT within noise. | [Full 5,000-item comparison](kalibench-official-5000/) · [Second example](teacher-transfer-2026-11-23/RESULT_ZH.md) · [Eight-source comparison](constraint-audit-2026-11-23/RESULT_ZH.md) |
 | Does ABA outperform fixed SFT? | Two ABA candidates completed training. Neither met all retention and output-completion requirements. | [Decision and paired measurements](kali-qwen-native-aba-2026-11-15/RESULT_ZH.md) |
 | What improved under ordinary SFT? | Internal development correctness rose from 18/87 to 26/87. Both models passed 5/22 on tools absent from training. | [Error analysis](../docs/KALI_QWEN_UNQUERIED_CONFIRMATION_ZH_2026-10-28.md) · [Figure](kali-qwen-confirmation-2026-10-28/before-after.png) |
 

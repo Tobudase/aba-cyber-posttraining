@@ -6,6 +6,7 @@ The chapters below preserve the original dated entries, figures, amendments and 
 
 | Period in 2026 | Research question and records |
 | --- | --- |
+| Dec 5 | [Full 5,000-item official KaliBench TEST paired evaluation](results/kalibench-official-5000/). Nine frozen primary settings plus two equal-step sensitivity checkpoints (`55,000` model–item evaluations), receipt-verified against the [Dec 3 32-item offline subset](results/kalibench-offline-32/). |
 | Nov 25 | [Offline checkpoint confirmation and blind teacher comparison](results/offline-utility-confirmation-2026-11-25/RESULT_ZH.md). Five models, 37 paired evaluations per model, plus repeated draws on the screened teacher–student gaps. |
 | Nov 19–23 | [Teacher traces and transfer](docs/log/teacher-transfer.md). The student could copy verified teacher demonstrations. On other sources, the advantage varied with the task and how responses were scored. |
 | Nov 16–18 | [Student baselines and teacher supervision](docs/log/teacher-baselines.md). Paired answer-only and reasoning experiments established what the student could already solve, which teacher examples qualified, and how often the trained models retained earlier skills. |

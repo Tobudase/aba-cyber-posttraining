@@ -1,0 +1,15 @@
+group,baseline,candidate,items,both_correct,both_wrong,gains_wrong_to_right,losses_right_to_wrong,net_exact_items,delta_exact_pp,tool_cluster_95ci_low_pp,tool_cluster_95ci_high_pp,delta_total_points
+original,Ordinary-3407,Options-3407,5000,947,3977,52,24,28,0.5600,0.242,0.920,0.6022
+original,Base,Ordinary-3407,5000,850,3962,121,67,54,1.0800,0.544,1.628,0.8417
+original,Base,Options-3407,5000,839,3923,160,78,82,1.6400,1.019,2.267,1.4439
+original,Ordinary-3409,Options-3409,5000,958,3978,38,26,12,0.2400,-0.060,0.580,0.3754
+original,Base,Ordinary-3409,5000,847,3946,137,70,67,1.3400,0.750,1.907,1.0461
+original,Base,Options-3409,5000,833,3920,163,84,79,1.5800,0.944,2.211,1.4215
+teacher_selected,A-3407-64,B-3407-64,5000,903,4064,20,13,7,0.1400,-0.081,0.371,-0.0691
+teacher_selected,Base,A-3407-64,5000,897,4064,19,20,-1,-0.0200,-0.261,0.221,0.1292
+teacher_selected,Base,B-3407-64,5000,904,4064,19,13,6,0.1200,-0.099,0.343,0.0601
+teacher_selected,A-3409-64,B-3409-64,5000,897,4066,18,19,-1,-0.0200,-0.242,0.222,-0.2204
+teacher_selected,Base,A-3409-64,5000,892,4059,24,25,-1,-0.0200,-0.298,0.259,0.1520
+teacher_selected,Base,B-3409-64,5000,901,4069,14,16,-2,-0.0400,-0.260,0.181,-0.0684
+teacher_equal_steps,A-3407-64,B-3407-64-step48,5000,896,4057,27,20,7,0.1400,-0.140,0.402,0.1636
+teacher_equal_steps,A-3409-64,B-3409-64-step48,5000,899,4064,20,17,3,0.0600,-0.180,0.299,-0.1858

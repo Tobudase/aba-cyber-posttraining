@@ -1,0 +1,142 @@
+{
+  "release": "5c0be2de57ba923f7f826d5a40a8833e978d2c5b",
+  "roster_sha256": "0cd98bb3aee466418b9289d759a2ad6c30e3ee7138079f452945314647030e72",
+  "base_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "mode": "unrestricted",
+  "scorer_sha256": "eba42588d692dfbe2a45d8dc22645fec5176664c85a46b15859dc805630460a9",
+  "settings_sha256": "685ecaf5d78cfe42281fea2901e4c44c12348ccb57aefdea05a9f22173389973",
+  "files": {
+    "Base": {
+      "adapter_sha256": null,
+      "scores_sha256": "ac7002fcd0d58d116626477f20b4c0ae5b2fca145bbfcda04dc7ee8806c06c73",
+      "job": "miw113-k5k-pool(17-nodes)",
+      "job_uid": "sharded-pool-25-slices",
+      "device": "NVIDIA A10",
+      "hostname": "miw113-k5k-w00-2rdmd,miw113-k5k-w00-w5gdj,miw113-k5k-w03-6nwtp,miw113-k5k-w03-jfskn,miw113-k5k-w04-99v2c,miw113-k5k-w04-h7fjl,miw113-k5k-w06-cqvpm,miw113-k5k-w06-hbrbf,miw113-k5k-w07-2795p,miw113-k5k-w10-7b7qr,miw113-k5k-w10-94pvd,miw113-k5k-w12-hczml,miw113-k5k-w16-cvkcs,miw113-k5k-w20-gt24t,miw113-k5k-w21-fb2gd,miw113-k5k-w22-gnb49,miw113-k5k-w23-2dtvf",
+      "completion_time": "2026-12-05T13:01:02.804885+00:00",
+      "truncated_count": 31,
+      "max_tokens": 8192,
+      "predictions_gz_sha256": "d2b0d6e929babb62f16e198b77cfe59ddbc2bb21c90f5fbb275ad24b1023ec4d"
+    },
+    "Ordinary-3407": {
+      "adapter_sha256": "2b6243108fc4b4814e7d06f2869d553f78a98890ac4e1df132cabbe4cc6bae2d",
+      "scores_sha256": "dc369e5fc0c425d5337ec6da94c3b0ed668fac18dcb217374187280fcf729fc1",
+      "job": "miw113-k5k-pool(16-nodes)",
+      "job_uid": "sharded-pool-25-slices",
+      "device": "NVIDIA A10",
+      "hostname": "miw113-k5k-w00-rksfs,miw113-k5k-w02-bpwd9,miw113-k5k-w03-7jlhj,miw113-k5k-w05-6xgdg,miw113-k5k-w06-cqvpm,miw113-k5k-w06-hbrbf,miw113-k5k-w07-2kdqm,miw113-k5k-w08-8nj5f,miw113-k5k-w09-zxl9g,miw113-k5k-w10-7b7qr,miw113-k5k-w13-8rzvw,miw113-k5k-w17-hg7v6,miw113-k5k-w19-qbvrf,miw113-k5k-w20-gt24t,miw113-k5k-w21-9h4kf,miw113-k5k-w21-fb2gd",
+      "completion_time": "2026-12-05T13:54:06.243068+00:00",
+      "truncated_count": 24,
+      "max_tokens": 8192,
+      "predictions_gz_sha256": "966893368e9d9ac4490c47cc6232a7c4c6f1e30e773fa2a81d92e3324a1846cc"
+    },
+    "Options-3407": {
+      "adapter_sha256": "c50fd19416f4cd9a31f361b3f8b20b98f78b627e7e3054c190b4a6a9a3198ef4",
+      "scores_sha256": "28c159b9bce19b35ab77f44109d4fa2ed4d90513700ddd9e1e5ed23bfb19ddac",
+      "job": "miw113-k5k-pool(6-nodes)",
+      "job_uid": "sharded-pool-25-slices",
+      "device": "NVIDIA A10",
+      "hostname": "miw113-k5k-w05-kk22q,miw113-k5k-w16-cvkcs,miw113-k5k-w18-zljnd,miw113-k5k-w19-xskv2,miw113-k5k-w21-fb2gd,miw113-k5k-w22-gnb49",
+      "completion_time": "2026-12-05T11:33:29.629421+00:00",
+      "truncated_count": 16,
+      "max_tokens": 8192,
+      "predictions_gz_sha256": "d12fbf806e402c53c71048d583754e9dd06a35174392eba6ebd70a7994b2a7b0"
+    },
+    "Ordinary-3409": {
+      "adapter_sha256": "a3556b0713c67256861345ba7e943f3967ec5e11e83551a4b15f867b00831481",
+      "scores_sha256": "ea57991a21fbb0fe91fe102fdaae1ad606710405efe527d52ed7f5e599f50106",
+      "job": "miw113-k5k-pool(4-nodes)",
+      "job_uid": "sharded-pool-25-slices",
+      "device": "NVIDIA A10",
+      "hostname": "miw113-k5k-w01-8drp7,miw113-k5k-w03-7jlhj,miw113-k5k-w05-bhgpw,miw113-k5k-w15-z8glp",
+      "completion_time": "2026-12-05T12:30:01.038099+00:00",
+      "truncated_count": 23,
+      "max_tokens": 8192,
+      "predictions_gz_sha256": "18b3379039b7710bab548d35212abb4f94a2568d92967d807a20025a9c3e4923"
+    },
+    "Options-3409": {
+      "adapter_sha256": "8abad571cc40c51cc88f57701f182df8b669c190878ef5112321384f4f7bc73a",
+      "scores_sha256": "f366ea2838192a9f5cc595857e75279dccad13cc16e3bdbf90463de378e5dd15",
+      "job": "miw113-k5k-pool(5-nodes)",
+      "job_uid": "sharded-pool-25-slices",
+      "device": "NVIDIA A10",
+      "hostname": "miw113-k5k-w02-kr74q,miw113-k5k-w06-hppbk,miw113-k5k-w07-2kdqm,miw113-k5k-w19-bsnk2,miw113-k5k-w23-sgdsq",
+      "completion_time": "2026-12-05T12:21:12.148918+00:00",
+      "truncated_count": 15,
+      "max_tokens": 8192,
+      "predictions_gz_sha256": "d6c6e4e63cffa23130f788048f52d80878074c2cae51212490333870c0386df5"
+    },
+    "A-3407-64": {
+      "adapter_sha256": "be1d0212a0aa60639c1307a0132c540e5f4ae27a9d3a2c3daa1ea2fecd7e4797",
+      "scores_sha256": "114a5849963ae1103838ed4d38c3f8a079d4d081c55f427fa2fa1d1db95bb3fa",
+      "job": "miw113-k5k-pool(9-nodes)",
+      "job_uid": "sharded-pool-25-slices",
+      "device": "NVIDIA A10",
+      "hostname": "miw113-k5k-w02-bpwd9,miw113-k5k-w05-6xgdg,miw113-k5k-w09-4g266,miw113-k5k-w10-pw9mh,miw113-k5k-w12-2jxw6,miw113-k5k-w13-ghx4j,miw113-k5k-w17-hg7v6,miw113-k5k-w20-9t9lr,miw113-k5k-w26-s6vfl",
+      "completion_time": "2026-12-05T13:45:56.547874+00:00",
+      "truncated_count": 34,
+      "max_tokens": 8192,
+      "predictions_gz_sha256": "8c5685f4b98be8645c3d7170acf99a678cbf4776a0d3870e6fd25e62bef5bd99"
+    },
+    "A-3409-64": {
+      "adapter_sha256": "21c57d079e118e5d40a69e1a62f2dc67ee911960914e575ccd1f7d992c40fd05",
+      "scores_sha256": "f9161519c3c3284f76cb85ec07ad7b4909179154b155791e7e90119b9dee09e6",
+      "job": "miw113-k5k-pool(9-nodes)",
+      "job_uid": "sharded-pool-25-slices",
+      "device": "NVIDIA A10",
+      "hostname": "miw113-k5k-w01-pc468,miw113-k5k-w02-bpwd9,miw113-k5k-w06-hbrbf,miw113-k5k-w07-ln8c5,miw113-k5k-w08-8cw7s,miw113-k5k-w12-rc6pm,miw113-k5k-w14-lnlsg,miw113-k5k-w15-tvjkm,miw113-k5k-w17-ppp2p",
+      "completion_time": "2026-12-05T14:15:27.132926+00:00",
+      "truncated_count": 37,
+      "max_tokens": 8192,
+      "predictions_gz_sha256": "68ab64ecd5a372ad17a2803a3e7fc6ca5cf214e0b1ff550eb4ecd5b5267fb488"
+    },
+    "B-3407-64": {
+      "adapter_sha256": "ad1eb07d50c5e2864d72905f1875fd5dcc09dcc1893f234a8a2b2dcfad3584f4",
+      "scores_sha256": "11af271f4aff44301b37b3f3248fd0a2587b9cffc57a12c7e1369d8f2edb0503",
+      "job": "miw113-k5k-pool(7-nodes)",
+      "job_uid": "sharded-pool-25-slices",
+      "device": "NVIDIA A10",
+      "hostname": "miw113-k5k-w00-2rdmd,miw113-k5k-w04-99v2c,miw113-k5k-w14-sh95w,miw113-k5k-w15-k2szv,miw113-k5k-w18-mthvz,miw113-k5k-w20-gt24t,miw113-k5k-w23-2dtvf",
+      "completion_time": "2026-12-05T12:11:32.037154+00:00",
+      "truncated_count": 34,
+      "max_tokens": 8192,
+      "predictions_gz_sha256": "beb8fb7d6aa02a589393781541956ca8d6aef12cc4e76b1a408048d0e5ebfa24"
+    },
+    "B-3407-64-step48": {
+      "adapter_sha256": "520b1640306fae3e4a7b554c7dad700cb8af7d13544d162cabf60da3c0391a8e",
+      "scores_sha256": "094784da6a61ff20e3593c1e456c8d0e091491a4fe8a065821e4b8b1d967e355",
+      "job": "miw113-k5k-pool(14-nodes)",
+      "job_uid": "sharded-pool-25-slices",
+      "device": "NVIDIA A10",
+      "hostname": "miw113-k5k-w03-lf889,miw113-k5k-w05-6xgdg,miw113-k5k-w06-hbrbf,miw113-k5k-w08-f7qfc,miw113-k5k-w09-zxl9g,miw113-k5k-w10-7b7qr,miw113-k5k-w11-78m5h,miw113-k5k-w13-8rzvw,miw113-k5k-w18-7nz29,miw113-k5k-w19-4qcnb,miw113-k5k-w21-9h4kf,miw113-k5k-w23-6p8hq,miw113-k5k-w25-tg85k,miw113-k5k-w27-xlhp6",
+      "completion_time": "2026-12-05T14:39:26.896474+00:00",
+      "truncated_count": 42,
+      "max_tokens": 8192,
+      "predictions_gz_sha256": "a7a1c730fd446abaeb562ddbbba65110dec7671d547b299e8103fcdd3d5abc39"
+    },
+    "B-3409-64": {
+      "adapter_sha256": "28b1a0e26e30e96af6efd345ca02da449f868788b0ae7c39ba18764b76b61863",
+      "scores_sha256": "9a7ad9ef560adcb25926525c6b1136c8f35a9cde5f32c075ceaf80cf8f65c324",
+      "job": "miw113-k5k-pool(13-nodes)",
+      "job_uid": "sharded-pool-25-slices",
+      "device": "NVIDIA A10",
+      "hostname": "miw113-k5k-w00-rksfs,miw113-k5k-w02-bpwd9,miw113-k5k-w03-lf889,miw113-k5k-w06-hbrbf,miw113-k5k-w13-s8f65,miw113-k5k-w15-tvjkm,miw113-k5k-w16-7t779,miw113-k5k-w16-ljmdt,miw113-k5k-w18-7nz29,miw113-k5k-w19-qbvrf,miw113-k5k-w20-9t9lr,miw113-k5k-w22-mnnc8,miw113-k5k-w23-6p8hq",
+      "completion_time": "2026-12-05T15:13:44.142624+00:00",
+      "truncated_count": 33,
+      "max_tokens": 8192,
+      "predictions_gz_sha256": "2446d469f9c2458010cf87d278ad09aef9d8f6666dd235fd533ea1e6aa4dfee5"
+    },
+    "B-3409-64-step48": {
+      "adapter_sha256": "7e9a9ef8e5b7edc19f74fbc20ec50efed8ecd94fa70cea342b4eadfc41e80680",
+      "scores_sha256": "2def4e5a9b6675741f3eefe86550908ccb6599cfed671e85b5710f359e0406b9",
+      "job": "miw113-k5k-pool(11-nodes)",
+      "job_uid": "sharded-pool-25-slices",
+      "device": "NVIDIA A10",
+      "hostname": "miw113-k5k-w04-lhrp9,miw113-k5k-w06-hbrbf,miw113-k5k-w07-zkms7,miw113-k5k-w11-hbc9d,miw113-k5k-w11-r5kll,miw113-k5k-w14-9z4g2,miw113-k5k-w15-tvjkm,miw113-k5k-w17-hg7v6,miw113-k5k-w19-qbvrf,miw113-k5k-w21-9h4kf,miw113-k5k-w24-cx29r",
+      "completion_time": "2026-12-05T14:56:26.192965+00:00",
+      "truncated_count": 46,
+      "max_tokens": 8192,
+      "predictions_gz_sha256": "6ff1a03deef5f71bbe62c78850be1fbabeaead48e7c702faf1f3b2caae17b48f"
+    }
+  }
+}

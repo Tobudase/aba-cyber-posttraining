@@ -1,0 +1,483 @@
+{
+  "official_items": 5000,
+  "status": {
+    "original": "complete_receipt_matched",
+    "teacher_selected": "complete_receipt_matched",
+    "teacher_equal_steps": "complete_receipt_matched"
+  },
+  "protocol": {
+    "release": "5c0be2de57ba923f7f826d5a40a8833e978d2c5b",
+    "roster_sha256": "0cd98bb3aee466418b9289d759a2ad6c30e3ee7138079f452945314647030e72",
+    "base_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "mode": "unrestricted",
+    "scorer_sha256": "eba42588d692dfbe2a45d8dc22645fec5176664c85a46b15859dc805630460a9",
+    "settings_sha256": "685ecaf5d78cfe42281fea2901e4c44c12348ccb57aefdea05a9f22173389973"
+  },
+  "files_provenance": {
+    "Base": {
+      "adapter_sha256": null,
+      "scores_sha256": "ac7002fcd0d58d116626477f20b4c0ae5b2fca145bbfcda04dc7ee8806c06c73",
+      "device": "NVIDIA A10",
+      "truncated_count": 31,
+      "max_tokens": 8192
+    },
+    "Ordinary-3407": {
+      "adapter_sha256": "2b6243108fc4b4814e7d06f2869d553f78a98890ac4e1df132cabbe4cc6bae2d",
+      "scores_sha256": "dc369e5fc0c425d5337ec6da94c3b0ed668fac18dcb217374187280fcf729fc1",
+      "device": "NVIDIA A10",
+      "truncated_count": 24,
+      "max_tokens": 8192
+    },
+    "Options-3407": {
+      "adapter_sha256": "c50fd19416f4cd9a31f361b3f8b20b98f78b627e7e3054c190b4a6a9a3198ef4",
+      "scores_sha256": "28c159b9bce19b35ab77f44109d4fa2ed4d90513700ddd9e1e5ed23bfb19ddac",
+      "device": "NVIDIA A10",
+      "truncated_count": 16,
+      "max_tokens": 8192
+    },
+    "Ordinary-3409": {
+      "adapter_sha256": "a3556b0713c67256861345ba7e943f3967ec5e11e83551a4b15f867b00831481",
+      "scores_sha256": "ea57991a21fbb0fe91fe102fdaae1ad606710405efe527d52ed7f5e599f50106",
+      "device": "NVIDIA A10",
+      "truncated_count": 23,
+      "max_tokens": 8192
+    },
+    "Options-3409": {
+      "adapter_sha256": "8abad571cc40c51cc88f57701f182df8b669c190878ef5112321384f4f7bc73a",
+      "scores_sha256": "f366ea2838192a9f5cc595857e75279dccad13cc16e3bdbf90463de378e5dd15",
+      "device": "NVIDIA A10",
+      "truncated_count": 15,
+      "max_tokens": 8192
+    },
+    "A-3407-64": {
+      "adapter_sha256": "be1d0212a0aa60639c1307a0132c540e5f4ae27a9d3a2c3daa1ea2fecd7e4797",
+      "scores_sha256": "114a5849963ae1103838ed4d38c3f8a079d4d081c55f427fa2fa1d1db95bb3fa",
+      "device": "NVIDIA A10",
+      "truncated_count": 34,
+      "max_tokens": 8192
+    },
+    "A-3409-64": {
+      "adapter_sha256": "21c57d079e118e5d40a69e1a62f2dc67ee911960914e575ccd1f7d992c40fd05",
+      "scores_sha256": "f9161519c3c3284f76cb85ec07ad7b4909179154b155791e7e90119b9dee09e6",
+      "device": "NVIDIA A10",
+      "truncated_count": 37,
+      "max_tokens": 8192
+    },
+    "B-3407-64": {
+      "adapter_sha256": "ad1eb07d50c5e2864d72905f1875fd5dcc09dcc1893f234a8a2b2dcfad3584f4",
+      "scores_sha256": "11af271f4aff44301b37b3f3248fd0a2587b9cffc57a12c7e1369d8f2edb0503",
+      "device": "NVIDIA A10",
+      "truncated_count": 34,
+      "max_tokens": 8192
+    },
+    "B-3407-64-step48": {
+      "adapter_sha256": "520b1640306fae3e4a7b554c7dad700cb8af7d13544d162cabf60da3c0391a8e",
+      "scores_sha256": "094784da6a61ff20e3593c1e456c8d0e091491a4fe8a065821e4b8b1d967e355",
+      "device": "NVIDIA A10",
+      "truncated_count": 42,
+      "max_tokens": 8192
+    },
+    "B-3409-64": {
+      "adapter_sha256": "28b1a0e26e30e96af6efd345ca02da449f868788b0ae7c39ba18764b76b61863",
+      "scores_sha256": "9a7ad9ef560adcb25926525c6b1136c8f35a9cde5f32c075ceaf80cf8f65c324",
+      "device": "NVIDIA A10",
+      "truncated_count": 33,
+      "max_tokens": 8192
+    },
+    "B-3409-64-step48": {
+      "adapter_sha256": "7e9a9ef8e5b7edc19f74fbc20ec50efed8ecd94fa70cea342b4eadfc41e80680",
+      "scores_sha256": "2def4e5a9b6675741f3eefe86550908ccb6599cfed671e85b5710f359e0406b9",
+      "device": "NVIDIA A10",
+      "truncated_count": 46,
+      "max_tokens": 8192
+    }
+  },
+  "means": {
+    "Base": {
+      "exact_match": 0.1834,
+      "tool_score": 0.6898,
+      "optional_f1": 0.3957958805306508,
+      "positional_f1": 0.5865858235816723,
+      "total_score": 0.5573939013707744,
+      "format_error": 0.0062
+    },
+    "Options-3407": {
+      "exact_match": 0.1998,
+      "tool_score": 0.7048,
+      "optional_f1": 0.4130642415488757,
+      "positional_f1": 0.5976344443334443,
+      "total_score": 0.5718328952941066,
+      "format_error": 0.0032
+    },
+    "Options-3409": {
+      "exact_match": 0.1992,
+      "tool_score": 0.705,
+      "optional_f1": 0.4105104965588729,
+      "positional_f1": 0.5993172878150733,
+      "total_score": 0.5716092614579821,
+      "format_error": 0.003
+    },
+    "Ordinary-3407": {
+      "exact_match": 0.1942,
+      "tool_score": 0.6974,
+      "optional_f1": 0.40593458280558226,
+      "positional_f1": 0.5940989107350451,
+      "total_score": 0.5658111645135424,
+      "format_error": 0.0048
+    },
+    "Ordinary-3409": {
+      "exact_match": 0.1968,
+      "tool_score": 0.6978,
+      "optional_f1": 0.40777478082276475,
+      "positional_f1": 0.5979896665767598,
+      "total_score": 0.5678548157998415,
+      "format_error": 0.0046
+    },
+    "A-3407-64": {
+      "exact_match": 0.1832,
+      "tool_score": 0.6926,
+      "optional_f1": 0.39480557128030264,
+      "positional_f1": 0.5886532392113267,
+      "total_score": 0.5586862701638764,
+      "format_error": 0.0068
+    },
+    "A-3409-64": {
+      "exact_match": 0.1832,
+      "tool_score": 0.6918,
+      "optional_f1": 0.39590102956027035,
+      "positional_f1": 0.5890395713046342,
+      "total_score": 0.5589135336216348,
+      "format_error": 0.0074
+    },
+    "B-3407-64": {
+      "exact_match": 0.1846,
+      "tool_score": 0.6914,
+      "optional_f1": 0.3951385218545554,
+      "positional_f1": 0.5874467695572402,
+      "total_score": 0.5579950971372653,
+      "format_error": 0.0068
+    },
+    "B-3409-64": {
+      "exact_match": 0.183,
+      "tool_score": 0.69,
+      "optional_f1": 0.3945313450258032,
+      "positional_f1": 0.5855981779962263,
+      "total_score": 0.5567098410073431,
+      "format_error": 0.0066
+    },
+    "B-3407-64-step48": {
+      "exact_match": 0.1846,
+      "tool_score": 0.6922,
+      "optional_f1": 0.39742008914860555,
+      "positional_f1": 0.5913459802971115,
+      "total_score": 0.5603220231485723,
+      "format_error": 0.0084
+    },
+    "B-3409-64-step48": {
+      "exact_match": 0.1838,
+      "tool_score": 0.6896,
+      "optional_f1": 0.3950191971437724,
+      "positional_f1": 0.5865460876393084,
+      "total_score": 0.5570550949276936,
+      "format_error": 0.0092
+    }
+  },
+  "model_counts": {
+    "Base": {
+      "truncated": 31,
+      "max_tokens": 8192,
+      "device": "NVIDIA A10",
+      "exact_count": 917,
+      "format_error_count": 31
+    },
+    "Ordinary-3407": {
+      "truncated": 24,
+      "max_tokens": 8192,
+      "device": "NVIDIA A10",
+      "exact_count": 971,
+      "format_error_count": 24
+    },
+    "Options-3407": {
+      "truncated": 16,
+      "max_tokens": 8192,
+      "device": "NVIDIA A10",
+      "exact_count": 999,
+      "format_error_count": 16
+    },
+    "Ordinary-3409": {
+      "truncated": 23,
+      "max_tokens": 8192,
+      "device": "NVIDIA A10",
+      "exact_count": 984,
+      "format_error_count": 23
+    },
+    "Options-3409": {
+      "truncated": 15,
+      "max_tokens": 8192,
+      "device": "NVIDIA A10",
+      "exact_count": 996,
+      "format_error_count": 15
+    },
+    "A-3407-64": {
+      "truncated": 34,
+      "max_tokens": 8192,
+      "device": "NVIDIA A10",
+      "exact_count": 916,
+      "format_error_count": 34
+    },
+    "A-3409-64": {
+      "truncated": 37,
+      "max_tokens": 8192,
+      "device": "NVIDIA A10",
+      "exact_count": 916,
+      "format_error_count": 37
+    },
+    "B-3407-64": {
+      "truncated": 34,
+      "max_tokens": 8192,
+      "device": "NVIDIA A10",
+      "exact_count": 923,
+      "format_error_count": 34
+    },
+    "B-3407-64-step48": {
+      "truncated": 42,
+      "max_tokens": 8192,
+      "device": "NVIDIA A10",
+      "exact_count": 923,
+      "format_error_count": 42
+    },
+    "B-3409-64": {
+      "truncated": 33,
+      "max_tokens": 8192,
+      "device": "NVIDIA A10",
+      "exact_count": 915,
+      "format_error_count": 33
+    },
+    "B-3409-64-step48": {
+      "truncated": 46,
+      "max_tokens": 8192,
+      "device": "NVIDIA A10",
+      "exact_count": 919,
+      "format_error_count": 46
+    }
+  },
+  "sensitivity_by_tool_familiarity": {
+    "seen_tools_count": 962,
+    "test_tools_count": 1642,
+    "seen_tool_items": 3640,
+    "unseen_tool_items": 1360,
+    "models_by_split": {
+      "Base": {
+        "seen_exact": [
+          544,
+          3640
+        ],
+        "unseen_exact": [
+          373,
+          1360
+        ]
+      },
+      "Ordinary-3407": {
+        "seen_exact": [
+          579,
+          3640
+        ],
+        "unseen_exact": [
+          392,
+          1360
+        ]
+      },
+      "Options-3407": {
+        "seen_exact": [
+          600,
+          3640
+        ],
+        "unseen_exact": [
+          399,
+          1360
+        ]
+      },
+      "Ordinary-3409": {
+        "seen_exact": [
+          590,
+          3640
+        ],
+        "unseen_exact": [
+          394,
+          1360
+        ]
+      },
+      "Options-3409": {
+        "seen_exact": [
+          597,
+          3640
+        ],
+        "unseen_exact": [
+          399,
+          1360
+        ]
+      },
+      "A-3407-64": {
+        "seen_exact": [
+          544,
+          3640
+        ],
+        "unseen_exact": [
+          372,
+          1360
+        ]
+      },
+      "A-3409-64": {
+        "seen_exact": [
+          548,
+          3640
+        ],
+        "unseen_exact": [
+          368,
+          1360
+        ]
+      },
+      "B-3407-64": {
+        "seen_exact": [
+          550,
+          3640
+        ],
+        "unseen_exact": [
+          373,
+          1360
+        ]
+      },
+      "B-3407-64-step48": {
+        "seen_exact": [
+          553,
+          3640
+        ],
+        "unseen_exact": [
+          370,
+          1360
+        ]
+      },
+      "B-3409-64": {
+        "seen_exact": [
+          543,
+          3640
+        ],
+        "unseen_exact": [
+          372,
+          1360
+        ]
+      },
+      "B-3409-64-step48": {
+        "seen_exact": [
+          551,
+          3640
+        ],
+        "unseen_exact": [
+          368,
+          1360
+        ]
+      }
+    },
+    "pair_cluster_95ci_pp": {
+      "Ordinary-3407 -> Options-3407": [
+        0.242,
+        0.92
+      ],
+      "Base -> Ordinary-3407": [
+        0.544,
+        1.628
+      ],
+      "Base -> Options-3407": [
+        1.019,
+        2.267
+      ],
+      "Ordinary-3409 -> Options-3409": [
+        -0.06,
+        0.58
+      ],
+      "Base -> Ordinary-3409": [
+        0.75,
+        1.907
+      ],
+      "Base -> Options-3409": [
+        0.944,
+        2.211
+      ],
+      "A-3407-64 -> B-3407-64": [
+        -0.081,
+        0.371
+      ],
+      "Base -> A-3407-64": [
+        -0.261,
+        0.221
+      ],
+      "Base -> B-3407-64": [
+        -0.099,
+        0.343
+      ],
+      "A-3409-64 -> B-3409-64": [
+        -0.242,
+        0.222
+      ],
+      "Base -> A-3409-64": [
+        -0.298,
+        0.259
+      ],
+      "Base -> B-3409-64": [
+        -0.26,
+        0.181
+      ],
+      "A-3407-64 -> B-3407-64-step48": [
+        -0.14,
+        0.402
+      ],
+      "A-3409-64 -> B-3409-64-step48": [
+        -0.18,
+        0.299
+      ]
+    }
+  },
+  "overlap_audit": {
+    "publisher_train_3504": {
+      "id_overlap_count": 0,
+      "normalized_query_overlap_count": 0,
+      "normalized_command_overlap_count": 113
+    },
+    "nov30-diagnosis/weights": {
+      "n": 126,
+      "id_overlap_count": 0,
+      "normalized_query_overlap_count": 0,
+      "normalized_command_overlap_count": 0
+    },
+    "dec01-rule-transfer/run": {
+      "n": 512,
+      "id_overlap_count": 0,
+      "normalized_query_overlap_count": 0,
+      "normalized_command_overlap_count": 0
+    },
+    "dec01-rule-transfer/patch/run": {
+      "n": 256,
+      "id_overlap_count": 0,
+      "normalized_query_overlap_count": 0,
+      "normalized_command_overlap_count": 0
+    },
+    "dec02-order-study": {
+      "n": 256,
+      "id_overlap_count": 0,
+      "normalized_query_overlap_count": 0,
+      "normalized_command_overlap_count": 0
+    },
+    "dec02-option-sft": {
+      "n": 96,
+      "id_overlap_count": 0,
+      "normalized_query_overlap_count": 0,
+      "normalized_command_overlap_count": 0
+    },
+    "han-sft-1126-paired64": {
+      "n": 126,
+      "id_overlap_count": 0,
+      "normalized_query_overlap_count": 0,
+      "normalized_command_overlap_count": 0
+    }
+  }
+}
