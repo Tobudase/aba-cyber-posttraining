@@ -4,7 +4,9 @@
 
 Can post-training help a small open-weight model solve new cybersecurity-related command-line tasks while retaining the tasks it already solves? We studied Qwen3-8B on KaliBench through fixed supervised fine-tuning (SFT), automated candidate training with ABA, and SFT on teacher demonstrations.
 
-**Current decision: retain the original Qwen3-8B.** Fixed SFT improved one internal development set. ABA candidates missed the retention criteria, and teacher demonstrations produced mixed transfer. All scores below are internal. The official KaliBench test set remains sealed.
+**Current decision: retain the original Qwen3-8B.** Fixed SFT improved one internal development set. ABA candidates missed the retention criteria, and teacher demonstrations produced mixed transfer. The five frozen settings have paired results on 32 of the 5,000 official test items. Full-test scores are unavailable.
+
+On the preselected offline subset, Qwen3-8B matched **19/32** references exactly and each trained checkpoint matched **17/32**. Both Options checkpoints gained **0.28 points** of partial credit on the 100-point native total score relative to the base. [Subset figure, metrics and item-level evidence](results/kalibench-offline-32/)
 
 On 24 new offline utility tasks, the base, ABA-selected checkpoint and fixed continuation scored **2/24, 4/24 and 3/24**. Both trained checkpoints lost one previously correct retention item. [Five-model confirmation and blind teacher comparison](results/offline-utility-confirmation-2026-11-25/RESULT_ZH.md)
 
