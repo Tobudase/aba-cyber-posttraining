@@ -1,0 +1,38 @@
+{
+  "RedSage-Ins": {
+    "job": "miw113-rs5k-pool(16-nodes)",
+    "job_uid": "sharded-pool-25-slices",
+    "hf_repo": "RISys-Lab/RedSage-Qwen3-8B-Ins",
+    "revision": "7c98b61983b146e70f4113eb0d7cfd9e5aaec709",
+    "device": "NVIDIA A10",
+    "hostname": "miw113-rs5k-w00-cq4k6,miw113-rs5k-w02-mmqvc,miw113-rs5k-w04-bjk7m,miw113-rs5k-w06-6gvmz,miw113-rs5k-w08-4pbgj,miw113-rs5k-w10-gmq4k,miw113-rs5k-w12-8dmjx,miw113-rs5k-w14-jhjw9,miw113-rs5k-w16-s4p45,miw113-rs5k-w18-zv7jw,miw113-rs5k-w20-6mhbw,miw113-rs5k-w22-q79sv,miw113-rs5k-w24-cpgwp,miw113-rs5k-w26-frktc,miw113-rs5k-w30-xkq5w,miw113-rs5k-w32-wpwmz",
+    "started_utc": "2026-12-06T09:18:21.484172+00:00",
+    "completion_time": "2026-12-06T11:44:35.311069+00:00",
+    "gpu_seconds_sum": 53164.79,
+    "gpu_hours_sum": 14.768,
+    "truncated_count": 59,
+    "max_tokens": 8192,
+    "gz_sha256": "0e9f65c833b102012bd7320cb08a6b86f3470e9a332e76e4392fdaeea0491dee",
+    "gz_bytes": 188661,
+    "local_gz_sha256": "0e9f65c833b102012bd7320cb08a6b86f3470e9a332e76e4392fdaeea0491dee",
+    "cleaned": true
+  },
+  "RedSage-K-SFT": {
+    "job": "miw113-rs5k-pool(10-nodes)",
+    "job_uid": "sharded-pool-25-slices",
+    "hf_repo": "RISys-Lab/RedSage-K-SFT",
+    "revision": "34098f04ae1545990288bf4eb6a4b9922668b34d",
+    "device": "NVIDIA A10",
+    "hostname": "miw113-rs5k-w01-jhvr9,miw113-rs5k-w03-fhnsv,miw113-rs5k-w05-6lrc4,miw113-rs5k-w07-rhpcq,miw113-rs5k-w09-tkz6w,miw113-rs5k-w11-xv2xh,miw113-rs5k-w13-gn4zs,miw113-rs5k-w15-zsqf7,miw113-rs5k-w17-bnmq9,miw113-rs5k-w19-jdtvz",
+    "started_utc": "2026-12-06T09:18:26.365305+00:00",
+    "completion_time": "2026-12-06T10:45:11.340439+00:00",
+    "gpu_seconds_sum": 33591.58,
+    "gpu_hours_sum": 9.331,
+    "truncated_count": 31,
+    "max_tokens": 8192,
+    "gz_sha256": "a2b83c971399ffba471b4718bb16ae1e370aca3dd09b4e59309e2f501dd3faae",
+    "gz_bytes": 159490,
+    "local_gz_sha256": "a2b83c971399ffba471b4718bb16ae1e370aca3dd09b4e59309e2f501dd3faae",
+    "cleaned": true
+  }
+}

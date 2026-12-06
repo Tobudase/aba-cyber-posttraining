@@ -1,0 +1,61 @@
+{
+  "schema": "sources-and-licenses-v1",
+  "study_id": "study-2026-12-06-redsage-mechanism",
+  "generated_at": "2026-12-06",
+  "evaluated_open_weight_models": [
+    {
+      "arm": "RedSage-Ins",
+      "hf_repo": "RISys-Lab/RedSage-Qwen3-8B-Ins",
+      "url": "https://huggingface.co/RISys-Lab/RedSage-Qwen3-8B-Ins",
+      "revision": "7c98b61983b146e70f4113eb0d7cfd9e5aaec709",
+      "predictions_gz_sha256": "0e9f65c833b102012bd7320cb08a6b86f3470e9a332e76e4392fdaeea0491dee",
+      "scores_jsonl_sha256": "e1d8265bab3393706ff1495ef9605ae9d24a04f7b88136afbe04aeec28030112",
+      "public_gated": false,
+      "github_publication_policy": "Model weights and raw generated command strings are excluded from GitHub; only pinned revision SHA-1, file SHA-256 digests, numeric item-level score/state ledgers, and aggregate paired statistics are published."
+    },
+    {
+      "arm": "RedSage-K-SFT",
+      "hf_repo": "RISys-Lab/RedSage-K-SFT",
+      "url": "https://huggingface.co/RISys-Lab/RedSage-K-SFT",
+      "revision": "34098f04ae1545990288bf4eb6a4b9922668b34d",
+      "predictions_gz_sha256": "a2b83c971399ffba471b4718bb16ae1e370aca3dd09b4e59309e2f501dd3faae",
+      "scores_jsonl_sha256": "ea75916af0b2e9774b7b2f16fd6a420dae08a8ef27d93ade43e90b4903519bf3",
+      "public_gated": false,
+      "github_publication_policy": "Model weights and raw generated command strings are excluded from GitHub; only pinned revision SHA-1, file SHA-256 digests, numeric item-level score/state ledgers, and aggregate paired statistics are published."
+    }
+  ],
+  "reused_local_audited_models": [
+    {
+      "arm": "Base",
+      "hf_repo": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "scores_jsonl_sha256": "ac7002fcd0d58d116626477f20b4c0ae5b2fca145bbfcda04dc7ee8806c06c73"
+    },
+    {
+      "arm": "Options-3407",
+      "adapter_sha256": "c50fd19416f4cd9a31f361b3f8b20b98f78b627e7e3054c190b4a6a9a3198ef4",
+      "scores_jsonl_sha256": "28c159b9bce19b35ab77f44109d4fa2ed4d90513700ddd9e1e5ed23bfb19ddac"
+    },
+    {
+      "arm": "Options-3409",
+      "adapter_sha256": "8abad571cc40c51cc88f57701f182df8b669c190878ef5112321384f4f7bc73a",
+      "scores_jsonl_sha256": "f366ea2838192a9f5cc595857e75279dccad13cc16e3bdbf90463de378e5dd15"
+    }
+  ],
+  "benchmark_and_scorer": {
+    "dataset": "RISys-Lab/KaliBench (KaliBench-Verified TEST 5,000 items & TRAIN 3,504 tool-field roster)",
+    "url": "https://huggingface.co/datasets/RISys-Lab/KaliBench",
+    "paper_url": "https://arxiv.org/html/2610.02206v1",
+    "redsage_paper_url": "https://arxiv.org/abs/2601.22159",
+    "scorer_sha256": "eba42588d692dfbe2a45d8dc22645fec5176664c85a46b15859dc805630460a9",
+    "commands_executed": 0,
+    "github_publication_policy": "Excluded raw benchmark queries, ground-truth commands, raw model command predictions, and third-party scorer code."
+  },
+  "pending_unrun_stages": [
+    {
+      "stage": "阶段 3：2×2 防御性漏洞根因受控 SFT 实验（Qwen3-8B / RedSage-Ins × 重复原始描述 / 题面检索分类资料）",
+      "status": "待完成",
+      "reason": "按计划先行完成并核验阶段 1（发布方工具覆盖分层增益）与阶段 2（①/②/③ 三态错误转移分解）；阶段 3 训练算力留待本轮机制定位审阅后再启动。"
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "schema": "redsage-kalibench-mechanism-stage1-stage2-v1",
+  "frozen_at": "2026-12-06",
+  "research_question": "Both chains start from an 8B Qwen3 architecture, yet RedSage-Ins -> RedSage-K-SFT lifts KaliBench unrestricted exact match from 19.7% to 30.6% (+10.9 pp) while Qwen3-8B -> Options lifts 18.34% to 19.98%/19.92% (+1.64/+1.58 pp). Using identical 5,000-item static evaluation on the public RedSage-Ins and RedSage-K-SFT weights alongside our audited local ledger: (Stage 1) how much of RedSage's SFT gain occurs on the 3,640 publisher-TRAIN-covered tool items vs the 1,360 uncovered tool items, and (Stage 2) how much comes from fixing tool selection (State 1 -> 2/3) vs completing argument/flag constraints when the tool is already right (State 2 -> 3)?",
+  "models": {
+    "local_frozen_reused": {
+      "Base": {
+        "hf_repo": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "adapter_sha256": null,
+        "scores_jsonl_sha256": "ac7002fcd0d58d116626477f20b4c0ae5b2fca145bbfcda04dc7ee8806c06c73"
+      },
+      "Options-3407": {
+        "hf_repo": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "adapter_sha256": "c50fd19416f4cd9a31f361b3f8b20b98f78b627e7e3054c190b4a6a9a3198ef4",
+        "scores_jsonl_sha256": "28c159b9bce19b35ab77f44109d4fa2ed4d90513700ddd9e1e5ed23bfb19ddac"
+      },
+      "Options-3409": {
+        "hf_repo": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "adapter_sha256": "8abad571cc40c51cc88f57701f182df8b669c190878ef5112321384f4f7bc73a",
+        "scores_jsonl_sha256": "f366ea2838192a9f5cc595857e75279dccad13cc16e3bdbf90463de378e5dd15"
+      }
+    },
+    "author_open_weights_evaluated": {
+      "RedSage-Ins": {
+        "hf_repo": "RISys-Lab/RedSage-Qwen3-8B-Ins",
+        "revision": "7c98b61983b146e70f4113eb0d7cfd9e5aaec709",
+        "paper_reported_unrestricted": {
+          "exact_match_pct": 19.7,
+          "tool_accuracy_pct": 67.9,
+          "optional_f1_pct": 42.4,
+          "positional_f1_pct": 58.8,
+          "total_score_pct": 56.4
+        },
+        "lfs_sha256": {
+          "model-00001-of-00004.safetensors": "1f93fc8ced8b79fccd15d0b6020b47bae514f13bd7a29c729bc9ca1f04efd069",
+          "model-00002-of-00004.safetensors": "b9a8039b34887d881a8350c3bd0a26a69b19c8c454ad53d08ed7d9f63abb2627",
+          "model-00003-of-00004.safetensors": "a65001b626453972464e1be2b24cda0fe992e4b9defe83787c136fead4fc0dde",
+          "model-00004-of-00004.safetensors": "a454d035afb73a54571ff983da21d03f57d8e017f78cdb13bdeb1f3167341cc9",
+          "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+        }
+      },
+      "RedSage-K-SFT": {
+        "hf_repo": "RISys-Lab/RedSage-K-SFT",
+        "revision": "34098f04ae1545990288bf4eb6a4b9922668b34d",
+        "paper_reported_unrestricted": {
+          "exact_match_pct": 30.6,
+          "tool_accuracy_pct": 78.1,
+          "optional_f1_pct": 52.8,
+          "positional_f1_pct": 66.9,
+          "total_score_pct": 65.9
+        },
+        "lfs_sha256": {
+          "model-00001-of-00004.safetensors": "db79443a8805fbe8b9e0cece32362b70a635fc3784682297ae30748afe73db94",
+          "model-00002-of-00004.safetensors": "d53ace241d240231b39d50e5c4f35f8d868391ab868a0aa537802d6a483b062f",
+          "model-00003-of-00004.safetensors": "a822f463781221a4b5f2c014b6af81dbf677636dc8fab252e9e29f6c0940481f",
+          "model-00004-of-00004.safetensors": "fc9d0570615cd883c3b80160af027829fc977e179dbebcfe0c94a7acc2f3a68c",
+          "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+        }
+      }
+    }
+  },
+  "evaluation_protocol": {
+    "dataset_release": "5c0be2de57ba923f7f826d5a40a8833e978d2c5b",
+    "roster_sha256": "0cd98bb3aee466418b9289d759a2ad6c30e3ee7138079f452945314647030e72",
+    "messages_sha256": "be899a90fb679bd1b3191deb129bc288037a3fc548e83a7b7e9b6d7671981b13",
+    "scorer_sha256": "eba42588d692dfbe2a45d8dc22645fec5176664c85a46b15859dc805630460a9",
+    "settings_sha256": "685ecaf5d78cfe42281fea2901e4c44c12348ccb57aefdea05a9f22173389973",
+    "mode": "unrestricted",
+    "thinking_enabled": false,
+    "execute_predicted_commands": false,
+    "decoding": {
+      "dtype": "bfloat16",
+      "attn_implementation": "sdpa",
+      "temperature": 0.2,
+      "top_p": 1.0,
+      "top_k": 0,
+      "repetition_penalty": 1.0,
+      "do_sample": true,
+      "batch_size": 4,
+      "batch_seed_formula": "3407 + i // 4",
+      "max_input_tokens": 8192,
+      "max_new_tokens": 8192,
+      "eos_token_ids": [
+        151645,
+        151643
+      ],
+      "eos_note": "Stop on <|im_end|> (151645) or <|endoftext|> (151643) to match vLLM behavior and guard against RedSage-Qwen3-8B-Ins generation_config.json listing only 151643."
+    }
+  },
+  "acceptance_gate": {
+    "require_exact_5000_unique_ids": true,
+    "require_dual_scorer_equivalence": true,
+    "paper_parity_checks": {
+      "one_decimal_exact_match": "Check whether round(em_pct, 1) equals 19.7 for RedSage-Ins and 30.6 for RedSage-K-SFT",
+      "engine_sampling_tolerance_pp": 0.6,
+      "provenance_labeling_rule": "Always label local evaluations of public RedSage checkpoints as '公开权重本地同协议静态评测 (5,000/5,000)' alongside paper Table 1 numbers ('论文报告'), reporting exact observed discrepancy before downstream stratified analysis."
+    }
+  },
+  "stage1_stratification_plan": {
+    "primary_strata_by_publisher_train_3504": {
+      "publisher_train_sha256_source": "RISys-Lab/KaliBench data/train.jsonl (3,504 rows, 962 TEST-overlapping tools)",
+      "covered_stratum": "3,640 TEST items whose tool_name appears in publisher TRAIN (962 tools)",
+      "uncovered_stratum": "1,360 TEST items whose tool_name does NOT appear in publisher TRAIN (680 tools)"
+    },
+    "four_way_cross_strata": {
+      "both_covered": "18 items (report exact counts only)",
+      "publisher_only_covered": "3,622 items",
+      "local_only_covered": "4 items (report exact counts only)",
+      "neither_covered": "1,356 items"
+    },
+    "interpretation_rules": {
+      "rule_covered_only": "If RedSage-Ins -> RedSage-K-SFT gains concentrate in the 3,640 covered items while the 1,360 uncovered items show ~0 or non-significant change, evidence supports same-tool new-item adaptation.",
+      "rule_uncovered_positive": "If the 1,360 uncovered items also show a clear positive paired gain (tool-clustered 95% CI > 0), evidence supports cross-tool generalization in addition to in-tool adaptation.",
+      "rule_both": "If both strata improve, quantify both net item counts and percentage-point lifts separately; treat observational stratum differences as localization of gains rather than causal proof without controlled training."
+    }
+  },
+  "stage2_three_state_plan": {
+    "mutually_exclusive_states": {
+      "state_1_tool_wrong": "exact_match == 0.0 and tool_score == 0.0",
+      "state_2_tool_right_incomplete": "exact_match == 0.0 and tool_score == 1.0",
+      "state_3_exact_match": "exact_match == 1.0"
+    },
+    "package_subtool_edge_case_audit": "Explicitly track the ~31 package/subtool items where official model_score.py assigns exact_match == 1.0 and tool_score == 0.0, reporting both full 5,000-item mutually exclusive transitions and 4,969-item sensitivity.",
+    "transitions_and_submetrics": [
+      "Full 3x3 transition counts for Base -> Options-3407, Base -> Options-3409, and RedSage-Ins -> RedSage-K-SFT (overall 5,000 and within 3,640 covered / 1,360 uncovered strata)",
+      "Net tool-selection lift and net exact-match lift with 1,642-tool (and 962 / 680) clustered 95% bootstrap CIs (2,000 replicates, fixed RNG seed)",
+      "Optional-argument F1 and positional-argument F1 deltas within 2->3 completions vs persistent 2->2 items, plus 3->2 and 3->1 regressions"
+    ]
+  },
+  "deferred_stage3_status": "Stage 3 (2x2 Qwen3-8B / RedSage-Ins x repeat / retrieved-documentation defensive CWE SFT) deferred until Stage 1 + Stage 2 findings are reviewed."
+}

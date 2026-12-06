@@ -6,6 +6,7 @@ The chapters below preserve the original dated entries, figures, amendments and 
 
 | Period in 2026 | Research question and records |
 | --- | --- |
+| Dec 6 | [5,000-item paired mechanism audit of `RedSage-Ins -> RedSage-K-SFT` vs. `Qwen3-8B -> Options`](results/redsage-mechanism-5000-2026-12-06/). Verbatim static reproduction (`19.76% -> 30.58%`), `3,640` covered vs. `1,360` uncovered tool stratification (`+11.24 pp` and `+9.71 pp`), and three-state transition decomposition (`[2]->[3]` constraint completion vs. `[1]->[3]` tool recovery). |
 | Dec 5 | [KaliBench 5,000-item gap audit & controlled multi-presentation defensive SFT (`CTI-RCM` + `CTI-MCQ`)](results/kalibench-gap-and-cti-sft-2026-12-05/). Static lineage stratification (`7/1,642` project-seen tools = `0.44%` of TEST) plus two-seed `A/B/C` SFT testing 3-presentation diversity vs. `3×` exact repetition across `1,000` `CTI-RCM` and `2,500` `CTI-MCQ` items. |
 | Dec 5 | [Full 5,000-item official KaliBench TEST paired evaluation](results/kalibench-official-5000/). Nine frozen primary settings plus two equal-step sensitivity checkpoints (`55,000` model–item evaluations), receipt-verified against the [Dec 3 32-item offline subset](results/kalibench-offline-32/). |
 | Nov 25 | [Offline checkpoint confirmation and blind teacher comparison](results/offline-utility-confirmation-2026-11-25/RESULT_ZH.md). Five models, 37 paired evaluations per model, plus repeated draws on the screened teacher–student gaps. |
