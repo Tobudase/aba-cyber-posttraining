@@ -1,0 +1,216 @@
+{
+  "schema": "stage2-defensive-cti-sft-formal-v1",
+  "generation_version": "defensive-cti-rcm-v1.0-2026-12-05",
+  "created_at": "2026-12-05",
+  "sources": [
+    {
+      "name": "NVD API 2.0 Snapshot (NVD-2025-07-01..07-20)",
+      "path": "<LOCAL_ARCHIVE_ROOT>/dec05-kalibench-gap-and-cti-sft/raw_nvd_snapshot/nvd-2025-07-01-to-07-20.json",
+      "sha256": "58d33c843758d2d82e19a9abceb601ab1e93c80dea74ffa59ddf069cdde86b45",
+      "records": 2571,
+      "license": "U.S. Government Public Domain (17 U.S.C. 105); NVD API attribution retained"
+    },
+    {
+      "name": "NVD API 2.0 Snapshot (NVD-2025-07-21..08-14)",
+      "path": "<LOCAL_ARCHIVE_ROOT>/dec05-kalibench-gap-and-cti-sft/raw_nvd_snapshot/nvd-2025-07-21-to-08-14.json",
+      "sha256": "af0f1c4434fbc8f6c79ffe6b3609d0641b3066ac6bea423e267c95df45826b64",
+      "records": 3147,
+      "license": "U.S. Government Public Domain (17 U.S.C. 105); NVD API attribution retained"
+    },
+    {
+      "name": "NVD API 2.0 Snapshot (NVD-2025-08-15..08-31)",
+      "path": "<LOCAL_ARCHIVE_ROOT>/dec05-kalibench-gap-and-cti-sft/raw_nvd_snapshot/nvd-2025-08-15-to-08-31.json",
+      "sha256": "dde46e0322738b87a47fb9210fdd48bfc8fc04c210a90cb83fa58a04a01d1e3d",
+      "records": 1952,
+      "license": "U.S. Government Public Domain (17 U.S.C. 105); NVD API attribution retained"
+    },
+    {
+      "name": "NVD API 2.0 Snapshot (NVD-2025-09-01..09-12)",
+      "path": "<LOCAL_ARCHIVE_ROOT>/dec05-kalibench-gap-and-cti-sft/raw_nvd_snapshot/nvd-2025-09-01-to-09-12.json",
+      "sha256": "672e10e0aebb16af47ca2659d8c9f93f5719a94b2e334775703cbdb8ef199d50",
+      "records": 1729,
+      "license": "U.S. Government Public Domain (17 U.S.C. 105); NVD API attribution retained"
+    },
+    {
+      "name": "NVD API 2.0 Snapshot (NVD-2025-09-13..09-30)",
+      "path": "<LOCAL_ARCHIVE_ROOT>/dec05-kalibench-gap-and-cti-sft/raw_nvd_snapshot/nvd-2025-09-13-to-09-30.json",
+      "sha256": "f7bace152e7cf38d47df7eb37db12ac44cd3e648b4f5601e9d6e4c16dee7b9f1",
+      "records": 2714,
+      "license": "U.S. Government Public Domain (17 U.S.C. 105); NVD API attribution retained"
+    },
+    {
+      "name": "NVD API 2.0 Snapshot (NVD-2026-10-01..10-08)",
+      "path": "<LOCAL_ARCHIVE_ROOT>/.tools/cti-review/nvd-week-raw.json",
+      "sha256": "de8e21f53ef15676960ac481637513b4fa35870bfc39d16a540cbbf89bd1555d",
+      "records": 2743,
+      "license": "U.S. Government Public Domain (17 U.S.C. 105); NVD API attribution retained"
+    },
+    {
+      "name": "MITRE CWE Taxonomy v4.20",
+      "path": "<LOCAL_ARCHIVE_ROOT>/.tools/cti-review/cwec_v4.20.xml.zip",
+      "sha256": "3976f599e5e5200219a3108bb896d06e2a88fbb293369e1883cb423a5e9d7d50",
+      "license": "MITRE CWE Terms of Use (free for research/evaluation with attribution)"
+    }
+  ],
+  "deduplication_against_official_benchmarks": {
+    "cti_rcm_sha256": "ed7d7fa79fc912c627f96e229eaa38b3c4b6be813d834d434580be6d4703d700",
+    "cti_rcm_rows": 1000,
+    "cti_mcq_sha256": "11e0af8db2dae9706c6e79901d2390bcdf9746e8feccbd9ba10682df649bcc6a",
+    "cti_mcq_rows": 2500,
+    "candidates_checked": 14856,
+    "overlapping_quarantined": 3649,
+    "official_test_text_exposed_to_generator": false
+  },
+  "counts": {
+    "raw_unique_cves": 14856,
+    "incident_clusters_total": 2369,
+    "qualified_incidents_before_class_cap": 279,
+    "quarantined_clusters": 2090,
+    "excess_capped_held_unused": 19,
+    "formal_train_incidents": 207,
+    "formal_train_rows_per_arm": 621,
+    "formal_dev_incidents": 53,
+    "distinct_cwes_train": 31,
+    "distinct_cwes_dev": 29
+  },
+  "status_breakdown": {
+    "QUARANTINED_CONFLICTING_SOURCE_CWES": 263,
+    "QUARANTINED_REJECTED_CVE": 259,
+    "QUARANTINED_INSUFFICIENT_OR_AMBIGUOUS_EVIDENCE": 374,
+    "QUARANTINED_MISSING_NUMERIC_CWE": 17,
+    "QUARANTINED_TOO_SHORT_DESCRIPTION": 123,
+    "QUARANTINED_UNSUPPORTED_RARE_CWE_RULE": 481,
+    "QUARANTINED_PRE_2025_CVE_ID": 239,
+    "QUARANTINED_DISCOURAGED_OR_ABSTRACT_CWE": 205,
+    "QUARANTINED_PRIOR_DEBUG_EXPOSURE": 11,
+    "ACCEPTED_QUALIFIED": 280,
+    "QUARANTINED_REWRITE_DISTORTION_LOST_EVIDENCE": 37,
+    "QUARANTINED_INSUFFICIENT_VARIANT_DIVERSITY": 19,
+    "QUARANTINED_CROSS_BENCHMARK_OVERLAP": 55,
+    "QUARANTINED_REWRITE_LEAKAGE": 6,
+    "QUARANTINED_EXCEEDS_512_TOKENS": 1
+  },
+  "train_cwe_distribution": {
+    "CWE-78": 24,
+    "CWE-79": 24,
+    "CWE-22": 15,
+    "CWE-639": 14,
+    "CWE-295": 13,
+    "CWE-306": 9,
+    "CWE-601": 9,
+    "CWE-77": 9,
+    "CWE-918": 8,
+    "CWE-770": 7,
+    "CWE-121": 6,
+    "CWE-89": 6,
+    "CWE-863": 6,
+    "CWE-502": 6,
+    "CWE-125": 6,
+    "CWE-434": 5,
+    "CWE-476": 4,
+    "CWE-362": 4,
+    "CWE-319": 4,
+    "CWE-94": 4,
+    "CWE-122": 3,
+    "CWE-347": 3,
+    "CWE-532": 3,
+    "CWE-787": 3,
+    "CWE-862": 3,
+    "CWE-798": 3,
+    "CWE-369": 2,
+    "CWE-1333": 1,
+    "CWE-416": 1,
+    "CWE-98": 1,
+    "CWE-611": 1
+  },
+  "dev_cwe_distribution": {
+    "CWE-79": 6,
+    "CWE-78": 6,
+    "CWE-22": 4,
+    "CWE-639": 3,
+    "CWE-295": 3,
+    "CWE-770": 2,
+    "CWE-306": 2,
+    "CWE-863": 2,
+    "CWE-601": 2,
+    "CWE-502": 2,
+    "CWE-77": 2,
+    "CWE-918": 2,
+    "CWE-1333": 1,
+    "CWE-787": 1,
+    "CWE-532": 1,
+    "CWE-122": 1,
+    "CWE-94": 1,
+    "CWE-125": 1,
+    "CWE-121": 1,
+    "CWE-434": 1,
+    "CWE-862": 1,
+    "CWE-89": 1,
+    "CWE-416": 1,
+    "CWE-319": 1,
+    "CWE-347": 1,
+    "CWE-798": 1,
+    "CWE-476": 1,
+    "CWE-369": 1,
+    "CWE-362": 1
+  },
+  "token_and_truncation_audit_train": {
+    "B": {
+      "presentations_count": 621,
+      "max_seq_len_cap": 512,
+      "truncated_count": 0,
+      "truncation_rate": 0.0,
+      "total_input_prompt_tokens": 68679,
+      "total_supervised_tokens": 4722,
+      "total_sequence_tokens": 73401,
+      "median_sequence_tokens": 116,
+      "p95_sequence_tokens": 158,
+      "max_sequence_tokens": 215
+    },
+    "C": {
+      "presentations_count": 621,
+      "max_seq_len_cap": 512,
+      "truncated_count": 0,
+      "truncation_rate": 0.0,
+      "total_input_prompt_tokens": 94878,
+      "total_supervised_tokens": 4722,
+      "total_sequence_tokens": 99600,
+      "median_sequence_tokens": 138,
+      "p95_sequence_tokens": 279,
+      "max_sequence_tokens": 451
+    }
+  },
+  "artifacts": {
+    "train_incidents_jsonl": {
+      "path": "<LOCAL_ARCHIVE_ROOT>/dec05-kalibench-gap-and-cti-sft/formal_data/train-incidents.jsonl",
+      "sha256": "1447920f5839de4c5f9e0bda554afb2b52aa853e6a6640fbadfe0b92d4ce80b3",
+      "rows": 207
+    },
+    "dev_incidents_jsonl": {
+      "path": "<LOCAL_ARCHIVE_ROOT>/dec05-kalibench-gap-and-cti-sft/formal_data/dev-incidents.jsonl",
+      "sha256": "14e135ce5ea6797172728d61047401f11dc2e7f34f3ef73b39e7ed878e02b4fb",
+      "rows": 53
+    },
+    "quarantined_incidents_jsonl": {
+      "path": "<LOCAL_ARCHIVE_ROOT>/dec05-kalibench-gap-and-cti-sft/formal_data/quarantined-incidents.jsonl",
+      "sha256": "8b002c2e1393dbab07dac83c07c1a45930704c26f9e6b4a63738da605a9fd24c",
+      "rows": 2090
+    },
+    "train_arm_B_jsonl": {
+      "path": "<LOCAL_ARCHIVE_ROOT>/dec05-kalibench-gap-and-cti-sft/formal_data/train-arm-B.jsonl",
+      "sha256": "c23224c245cd41e76e15089d00c865d70f48fafd84c17edc9db4c0dbbcd8a716",
+      "rows": 621
+    },
+    "train_arm_C_jsonl": {
+      "path": "<LOCAL_ARCHIVE_ROOT>/dec05-kalibench-gap-and-cti-sft/formal_data/train-arm-C.jsonl",
+      "sha256": "7012ca7350f9263d46a3d6041aa39b9027876d89f936d90d3a2607e86d794985",
+      "rows": 621
+    },
+    "dev_eval_jsonl": {
+      "path": "<LOCAL_ARCHIVE_ROOT>/dec05-kalibench-gap-and-cti-sft/formal_data/dev-eval.jsonl",
+      "sha256": "7862a518358416c6207d6d286680937993d08a24838826b6e557227e64031d32",
+      "rows": 53
+    }
+  },
+  "cpu_build_seconds": 39.574
+}

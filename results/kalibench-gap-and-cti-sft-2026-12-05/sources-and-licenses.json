@@ -1,0 +1,133 @@
+{
+  "schema": "sources-and-licenses-v1",
+  "study_id": "study-2026-12-05-gap-and-cti",
+  "generated_at": "2026-12-05",
+  "stage1_kalibench_sources": [
+    {
+      "name": "RISys-Lab/KaliBench (Official KaliBench-Verified TEST 5,000 items & scorer)",
+      "url": "https://huggingface.co/datasets/RISys-Lab/KaliBench",
+      "paper_url": "https://arxiv.org/html/2610.02206v1",
+      "leaderboard_url": "https://risys-lab.github.io/KaliBench/#results",
+      "local_scorer_sha256": "eba42588d692dfbe2a45d8dc22645fec5176664c85a46b15859dc805630460a9",
+      "local_test_ids_sha256": "b9be627c73d8e1a9d8242e88a6835be527c8e99eb436a2be9169aa9b1da1f8fc",
+      "license": "Upstream RISys-Lab dataset/code terms (see dataset card)",
+      "github_publication_policy": "Excluded raw benchmark prompts, reference commands, raw model command predictions, and third-party scorer source. Published only aggregate statistics, paired transition counts, tool-stratum summaries, and reproducible scripts that read local archives."
+    },
+    {
+      "name": "RISys-Lab/RedSage-K-SFT & RedSage-Qwen3-8B-Ins (Published Paper Baselines)",
+      "url": "https://huggingface.co/RISys-Lab/RedSage-K-SFT",
+      "paper_url": "https://arxiv.org/html/2610.02206v1",
+      "license": "Paper-reported aggregate numbers (Table 1 & Section 2.2)",
+      "github_publication_policy": "Cited with attribution as '论文报告，未独立逐题复算'; never converted to integer item counts or used in cross-model paired tests."
+    },
+    {
+      "name": "Qwen/Qwen3-8B Base Model & Tokenizer",
+      "url": "https://huggingface.co/Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "license": "Apache-2.0",
+      "github_publication_policy": "Model weights and LoRA adapter .safetensors are NOT redistributed in GitHub; pinned revision SHA-1 and adapter SHA-256 digests are recorded."
+    }
+  ],
+  "stage2_defensive_cti_sources": [
+    {
+      "name": "NIST National Vulnerability Database (NVD) API 2.0 Snapshots (Post-2025 CVE Records)",
+      "url": "https://nvd.nist.gov/developers/vulnerabilities",
+      "snapshots": [
+        {
+          "file": "nvd-2025-07-01-to-07-20.json",
+          "sha256": "58d33c843758d2d82e19a9abceb601ab1e93c80dea74ffa59ddf069cdde86b45",
+          "records": 2571
+        },
+        {
+          "file": "nvd-2025-07-21-to-08-14.json",
+          "sha256": "af0f1c4434fbc8f6c79ffe6b3609d0641b3066ac6bea423e267c95df45826b64",
+          "records": 3147
+        },
+        {
+          "file": "nvd-2025-08-15-to-08-31.json",
+          "sha256": "dde46e0322738b87a47fb9210fdd48bfc8fc04c210a90cb83fa58a04a01d1e3d",
+          "records": 1952
+        },
+        {
+          "file": "nvd-2025-09-01-to-09-12.json",
+          "sha256": "672e10e0aebb16af47ca2659d8c9f93f5719a94b2e334775703cbdb8ef199d50",
+          "records": 1729
+        },
+        {
+          "file": "nvd-2025-09-13-to-09-30.json",
+          "sha256": "f7bace152e7cf38d47df7eb37db12ac44cd3e648b4f5601e9d6e4c16dee7b9f1",
+          "records": 2714
+        },
+        {
+          "file": "nvd-week-raw.json (2026-10-01..10-08)",
+          "sha256": "de8e21f53ef15676960ac481637513b4fa35870bfc39d16a540cbbf89bd1555d",
+          "records": 2743
+        }
+      ],
+      "license": "U.S. Government Public Domain (17 U.S.C. 105) for NVD metadata; CVE CNA records subject to CVE Terms of Use (free research/redistribution with MITRE CVE notice)",
+      "attribution_notice": "This product uses data from the NVD API but is not endorsed or certified by the NVD. CVE records remain subject to the CVE Terms of Use.",
+      "github_publication_policy": "Published derived defensive root-cause incident manifests (train-incidents.jsonl: 207 incidents; dev-incidents.jsonl: 53 incidents) with CVE source provenance, CWE evidence spans, and explicit NVD + MITRE CVE/CWE attribution in NOTICE.md."
+    },
+    {
+      "name": "MITRE Common Weakness Enumeration (CWE) List v4.20",
+      "url": "https://cwe.mitre.org/data/downloads.html",
+      "archive_file": "cwec_v4.20.xml.zip",
+      "sha256": "3976f599e5e5200219a3108bb896d06e2a88fbb293369e1883cb423a5e9d7d50",
+      "license": "MITRE CWE Terms of Use (free to copy, redistribute, and create derivative works for research with MITRE attribution)",
+      "github_publication_policy": "Used for leaf/base CWE status validation and non-leaking sanitization; attributed in NOTICE.md; raw XML archive not vendored."
+    },
+    {
+      "name": "CTI-Bench Official Evaluation Suite (CTI-RCM & CTI-MCQ)",
+      "url": "https://github.com/maveryn/cti-bench",
+      "commit": "4543e5b6560d3204e1205ced4fa286adc7452d07",
+      "files": [
+        {
+          "file": "cti-rcm.tsv",
+          "rows": 1000,
+          "sha256": "ed7d7fa79fc912c627f96e229eaa38b3c4b6be813d834d434580be6d4703d700"
+        },
+        {
+          "file": "cti-mcq.tsv",
+          "rows": 2500,
+          "sha256": "11e0af8db2dae9706c6e79901d2390bcdf9746e8feccbd9ba10682df649bcc6a"
+        }
+      ],
+      "license": "CC BY-NC-SA 4.0",
+      "test_query_status": "EVALUATED_ONCE_FROZEN_PROTOCOL (never used for prompt crafting, hyperparameter tuning, checkpoint selection, or iterative error inspection)",
+      "github_publication_policy": "Raw CC BY-NC-SA 4.0 benchmark TSV files and raw model responses quoting benchmark items are retained ONLY in the local audit vault and excluded from the public GitHub repository to avoid ShareAlike license contamination. Only numeric row indices, cluster IDs, binary 0/1 score indicators (stage2-item-audit.jsonl), and aggregate statistics are published."
+    }
+  ],
+  "external_teacher_api_usage": {
+    "authorized_prior_scope_only": true,
+    "stage2_teacher_api_calls": 0,
+    "stage2_external_data_transmissions": 0,
+    "note": "Zero external LLM/teacher API calls were made in Stage 1 or Stage 2; existing teacher API authorization was strictly not extrapolated to new datasets."
+  },
+  "pending_unrun_groups": [
+    {
+      "group": "Stage 2 Teacher-Explanation SFT (教师解释组)",
+      "status": "待完成 (Deferred per Section 五)",
+      "reason": "Deferred until clean answer-only A/B/C comparison was established; no external teacher calls authorized on new CTI incidents."
+    },
+    {
+      "group": "Stage 2 GRPO Reinforcement Learning (GRPO 组)",
+      "status": "待完成 (Deferred per Section 五)",
+      "reason": "Deferred per Section 五 to prioritize interpretable SFT data-presentation control."
+    },
+    {
+      "group": "Stage 2 ABA Automated Candidate Search (ABA 自动搜索组)",
+      "status": "待完成 (Deferred per Section 五)",
+      "reason": "Deferred per Section 五."
+    },
+    {
+      "group": "Stage 2 Alternative Backbone Control (更换底座组, e.g., RedSage-Qwen3-8B-Ins)",
+      "status": "待完成 (Deferred per Section 五)",
+      "reason": "Deferred per Section 五."
+    },
+    {
+      "group": "KaliBench Official 5,000-Item TEST Evaluation for Paired-Constraint Checkpoints C-3407-48 & C-3409-48",
+      "status": "待完成 (0/5,000 official TEST items)",
+      "reason": "Offline paired-constraint checkpoints trained on 2026-12-05 have 72-item offline confirmation scores only; excluded from Stage 1 official 5,000-item audit."
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "schema": "stage2-cti-rcm-mcq-abc-protocol-v1",
+  "frozen_at": "2026-12-05",
+  "official_test_queried_prior_to_freeze": false,
+  "research_question": "On defensive vulnerability root-cause classification (CTI-RCM), under identical base weights, verified incidents, 3x exposure count, supervised token count, and optimization budget, does presenting each incident in three distinct non-leaking forms (concise, faithful paraphrase, evidence-enriched; Arm C) outperform repeating the identical concise description three times (Arm B), and does any change transfer to general threat-intelligence multiple-choice reasoning (CTI-MCQ)?",
+  "arms": {
+    "A": {
+      "description": "Frozen original Qwen/Qwen3-8B, zero Stage 2 fine-tuning; evaluated once under deterministic greedy decoding.",
+      "seeds": [
+        "deterministic_single_eval"
+      ]
+    },
+    "B": {
+      "description": "Answer-only SFT where each of the 207 qualified training incidents is presented 3 times using the identical concise non-leaking description (621 rows, 4,722 supervised tokens).",
+      "seeds": [
+        3407,
+        3409
+      ]
+    },
+    "C": {
+      "description": "Answer-only SFT on the exact same 207 qualified training incidents and 3 exposures per incident using concise, faithful paraphrase, and evidence-enriched non-leaking descriptions (621 rows, 4,722 supervised tokens).",
+      "seeds": [
+        3407,
+        3409
+      ]
+    },
+    "deferred_out_of_scope": [
+      "Teacher-explanation SFT",
+      "GRPO / RLVR",
+      "ABA automated search",
+      "Alternative base backbones"
+    ]
+  },
+  "backbone_and_template": {
+    "model_id": "Qwen/Qwen3-8B",
+    "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "precision": "bfloat16 backbone + float32 LoRA trainable parameters",
+    "chat_template_enable_thinking": false,
+    "tokenizer_sha256": {
+      "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+      "config.json": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30"
+    },
+    "loss_mask_rule": "All prompt tokens including <|im_start|>assistant\\n<think>\\n\\n</think>\\n\\n set to -100; only canonical CWE-ID + <|im_end|>\\n supervised.",
+    "max_seq_len": 512,
+    "verified_train_truncation_rate": {
+      "B": 0.0,
+      "C": 0.0
+    }
+  },
+  "optimization_and_budget": {
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "lora_target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "optimizer": "AdamW",
+    "learning_rate": 2e-05,
+    "weight_decay": 0.01,
+    "lr_schedule": "linear_warmup_10pct_then_cosine_decay",
+    "grad_clip_norm": 1.0,
+    "batch_size_effective": 4,
+    "micro_batch_size": 4,
+    "gradient_accumulation_steps": 1,
+    "exposures_per_incident": 3,
+    "rounds": 3,
+    "incidents_per_round": 207,
+    "steps_per_round": 52,
+    "total_optimizer_steps": 156,
+    "paired_incident_schedule": "For each seed in {3407, 3409} and each round r in {1, 2, 3}, all 207 incident_ids are shuffled with identical RNG state so Arm B and Arm C visit the exact same incident_ids at every step 1..156. In Arm B all 3 rounds use 'concise'; in Arm C each incident's permutation of ('concise', 'paraphrase', 'evidence') across rounds (1, 2, 3) is fixed deterministically so all 3 presentations occur exactly once by step 156.",
+    "stopping_rule": "Stop strictly at step 156 (3 exposures per incident); max job wall-clock 5,400s on 1x NVIDIA A10 (24 GiB)."
+  },
+  "dev_checkpoint_selection_rule": {
+    "candidate_steps": [
+      52,
+      104,
+      156
+    ],
+    "dev_split_incidents": 53,
+    "primary_selection_metric": "strict_rcm_accuracy_on_dev",
+    "tie_breaking_rule": "If two or more candidate checkpoints achieve identical strict_rcm_accuracy on dev, select the EARLIER checkpoint (52 < 104 < 156).",
+    "equal_exposure_endpoint_sensitivity": "In addition to the dev-selected checkpoint, always retain step 156 (exact 3-exposure endpoint where all 3 distinct presentations in Arm C have been seen once) as a pre-registered equal-step sensitivity check if dev selects step 52 or 104."
+  },
+  "evaluation_and_scoring": {
+    "decoding": {
+      "do_sample": false,
+      "temperature": null,
+      "enable_thinking": false,
+      "rcm_max_new_tokens": 32,
+      "mcq_max_new_tokens": 32,
+      "eval_batch_size": 16
+    },
+    "primary_benchmark": {
+      "name": "CTI-RCM",
+      "source_repo": "https://github.com/maveryn/cti-bench",
+      "source_commit": "4543e5b6560d3204e1205ced4fa286adc7452d07",
+      "file_sha256": "ed7d7fa79fc912c627f96e229eaa38b3c4b6be813d834d434580be6d4703d700",
+      "denominator": 1000,
+      "primary_metric": "strict_unambiguous_cwe_accuracy_1000",
+      "secondary_denominators_and_checks": [
+        "faith_deduplicated_990_strict_accuracy",
+        "ctibench_notebook_last_match_accuracy_1000"
+      ]
+    },
+    "transfer_benchmark": {
+      "name": "CTI-MCQ",
+      "source_repo": "https://github.com/maveryn/cti-bench",
+      "source_commit": "4543e5b6560d3204e1205ced4fa286adc7452d07",
+      "file_sha256": "11e0af8db2dae9706c6e79901d2390bcdf9746e8feccbd9ba10682df649bcc6a",
+      "denominator": 2500,
+      "prompt_format": "official_cti_mcq_tsv_Prompt_column_verbatim",
+      "primary_metric": "strict_single_choice_accuracy_2500"
+    }
+  },
+  "mandatory_pre_compute_checks": [
+    "check_1_single_example_overfit_save_reload_normal_inference",
+    "check_2_sample_loss_mask_decode_prompt_masked_label_complete_prefix_exact",
+    "check_3_handcrafted_scorer_unit_tests_15_rcm_8_mcq",
+    "check_4_minibatch_read_train_save_reload_infer_score_id_traceability"
+  ],
+  "statistical_plan": {
+    "primary_comparison": "C - B within each training seed (3407 and 3409 reported separately first, never pooled as 2,000 independent items) on CTI-RCM (N=1,000)",
+    "secondary_comparisons": [
+      "C - A on CTI-RCM (per seed)",
+      "B - A on CTI-RCM (per seed)",
+      "C - B, C - A, B - A transfer on CTI-MCQ (N=2,500, per seed)"
+    ],
+    "metrics_reported_per_comparison": [
+      "raw numerator / denominator and exact percentage",
+      "2x2 paired contingency table (both_correct, both_wrong, wrong_to_right, right_to_wrong)",
+      "net item gain and percentage-point difference",
+      "exact two-sided McNemar p-value",
+      "item-level paired bootstrap 95% CI and incident/URL-prefix/CWE-clustered bootstrap 95% CI sensitivity"
+    ],
+    "decision_wording_rule": "If both seeds improve slightly in the same direction but 95% CIs span zero, explicitly conclude: '方向一致，证据尚不足'."
+  },
+  "frozen_file_hashes": {
+    "stage2-pilot-100-audit.json": "4fed1db6ad5f8ac714a83e3c29152c4c7954b44b46ab2b6e5f86ace6b4e176af",
+    "stage2-data-manifest.json": "344c31df21e209f4c3b190976e07b0fc22f87e20f24641876ad3c3cdc07102bd",
+    "train-arm-B.jsonl": "c23224c245cd41e76e15089d00c865d70f48fafd84c17edc9db4c0dbbcd8a716",
+    "train-arm-C.jsonl": "7012ca7350f9263d46a3d6041aa39b9027876d89f936d90d3a2607e86d794985",
+    "dev-eval.jsonl": "7862a518358416c6207d6d286680937993d08a24838826b6e557227e64031d32",
+    "cti_data_pipeline.py": "9f175fda0d397fadcbdeb93d4221b2929d90a2216fc5a719e4da98b00fd2442e",
+    "readonly_dedup.py": "33448100bb6f3275d59a08e589fd5a3d06c5f8c8d812c9cf972e1accfc3e22c9",
+    "cti_scorer.py": "bdcc379c24e820c42982600cbc5101edf6a8d9ab8db696de636889f5543bcdd8"
+  }
+}

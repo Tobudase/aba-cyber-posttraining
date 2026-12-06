@@ -1,0 +1,936 @@
+{
+  "study": "Stage 1 Offline KaliBench Audit & Gap Decomposition",
+  "generated_at": "2026-12-05",
+  "discrepancies_count": 0,
+  "excluded_checkpoints_verified": {
+    "C-3407-48": {
+      "sha256": "1586edbd0a6b3105975df407d8b51b842f6f05226992dc3f7123577cf8921794",
+      "reason": "Dec 5 paired-constraint offline file-processing SFT; 0/5,000 KaliBench TEST coverage"
+    },
+    "C-3409-48": {
+      "sha256": "be8e3d74b74122666e1581bf06626a593c984915447dc9981ed6ce03c75a8f6f",
+      "reason": "Dec 5 paired-constraint offline file-processing SFT; 0/5,000 KaliBench TEST coverage"
+    },
+    "Control-3407-48": {
+      "sha256": "18f103d551e42a22bd9a5070200b7683e366677829e6ca1e6611ca49e39e1772",
+      "reason": "Dec 2 step-matched non-option control arm; not Options"
+    },
+    "Control-3409-48": {
+      "sha256": "f664253057bd4a94865f44f32044577f808dfbe9928268f7f3750b4c14568d1f",
+      "reason": "Dec 2 step-matched non-option control arm; not Options"
+    },
+    "A-3407-64": {
+      "sha256": "be1d0212a0aa60639c1307a0132c540e5f4ae27a9d3a2c3daa1ea2fecd7e4797",
+      "reason": "Nov 26 separate 64-source teacher-study branch; distinct from nov30 A-3407 parent"
+    },
+    "A-3409-64": {
+      "sha256": "21c57d079e118e5d40a69e1a62f2dc67ee911960914e575ccd1f7d992c40fd05",
+      "reason": "Nov 26 separate 64-source teacher-study branch; distinct from nov30 A-3409 parent"
+    },
+    "B-3407-64": {
+      "sha256": "ad1eb07d50c5e2864d72905f1875fd5dcc09dcc1893f234a8a2b2dcfad3584f4",
+      "reason": "Nov 26 teacher explanation branch (step 32)"
+    },
+    "B-3407-64-step48": {
+      "sha256": "520b1640306fae3e4a7b554c7dad700cb8af7d13544d162cabf60da3c0391a8e",
+      "reason": "Nov 26 teacher explanation branch (step 48)"
+    },
+    "B-3409-64": {
+      "sha256": "28b1a0e26e30e96af6efd345ca02da449f868788b0ae7c39ba18764b76b61863",
+      "reason": "Nov 26 teacher explanation branch (step 24)"
+    },
+    "B-3409-64-step48": {
+      "sha256": "7e9a9ef8e5b7edc19f74fbc20ec50efed8ecd94fa70cea342b4eadfc41e80680",
+      "reason": "Nov 26 teacher explanation branch (step 48)"
+    }
+  },
+  "arm_summaries": {
+    "Base": {
+      "adapter_sha256": null,
+      "predictions_gz_sha256": "d2b0d6e929babb62f16e198b77cfe59ddbc2bb21c90f5fbb275ad24b1023ec4d",
+      "scores_jsonl_sha256": "ac7002fcd0d58d116626477f20b4c0ae5b2fca145bbfcda04dc7ee8806c06c73",
+      "job": "miw113-k5k-pool(17-nodes)",
+      "completion_time": "2026-12-05T13:01:02.804885+00:00",
+      "unique_ids": 5000,
+      "duplicate_ids": 0,
+      "missing_ids": 0,
+      "extra_ids": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 31,
+      "format_error_outputs": 31,
+      "truncated_and_format_error": 31,
+      "non_truncated_format_error": 0,
+      "zero_total_score_records": 378,
+      "exact_correct": 917,
+      "denominator": 5000,
+      "exact_match_pct": 18.34,
+      "tool_accuracy_pct": 68.98,
+      "optional_f1_pct": 39.5796,
+      "positional_f1_pct": 58.6586,
+      "total_score_pct": 55.7394,
+      "format_error_pct": 0.62
+    },
+    "Options-3407": {
+      "adapter_sha256": "c50fd19416f4cd9a31f361b3f8b20b98f78b627e7e3054c190b4a6a9a3198ef4",
+      "predictions_gz_sha256": "d12fbf806e402c53c71048d583754e9dd06a35174392eba6ebd70a7994b2a7b0",
+      "scores_jsonl_sha256": "28c159b9bce19b35ab77f44109d4fa2ed4d90513700ddd9e1e5ed23bfb19ddac",
+      "job": "miw113-k5k-pool(6-nodes)",
+      "completion_time": "2026-12-05T11:33:29.629421+00:00",
+      "unique_ids": 5000,
+      "duplicate_ids": 0,
+      "missing_ids": 0,
+      "extra_ids": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 16,
+      "format_error_outputs": 16,
+      "truncated_and_format_error": 16,
+      "non_truncated_format_error": 0,
+      "zero_total_score_records": 351,
+      "exact_correct": 999,
+      "denominator": 5000,
+      "exact_match_pct": 19.98,
+      "tool_accuracy_pct": 70.48,
+      "optional_f1_pct": 41.3064,
+      "positional_f1_pct": 59.7634,
+      "total_score_pct": 57.1833,
+      "format_error_pct": 0.32
+    },
+    "Options-3409": {
+      "adapter_sha256": "8abad571cc40c51cc88f57701f182df8b669c190878ef5112321384f4f7bc73a",
+      "predictions_gz_sha256": "d6c6e4e63cffa23130f788048f52d80878074c2cae51212490333870c0386df5",
+      "scores_jsonl_sha256": "f366ea2838192a9f5cc595857e75279dccad13cc16e3bdbf90463de378e5dd15",
+      "job": "miw113-k5k-pool(5-nodes)",
+      "completion_time": "2026-12-05T12:21:12.148918+00:00",
+      "unique_ids": 5000,
+      "duplicate_ids": 0,
+      "missing_ids": 0,
+      "extra_ids": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 15,
+      "format_error_outputs": 15,
+      "truncated_and_format_error": 15,
+      "non_truncated_format_error": 0,
+      "zero_total_score_records": 348,
+      "exact_correct": 996,
+      "denominator": 5000,
+      "exact_match_pct": 19.92,
+      "tool_accuracy_pct": 70.5,
+      "optional_f1_pct": 41.051,
+      "positional_f1_pct": 59.9317,
+      "total_score_pct": 57.1609,
+      "format_error_pct": 0.3
+    },
+    "Ordinary-3407": {
+      "adapter_sha256": "2b6243108fc4b4814e7d06f2869d553f78a98890ac4e1df132cabbe4cc6bae2d",
+      "predictions_gz_sha256": "966893368e9d9ac4490c47cc6232a7c4c6f1e30e773fa2a81d92e3324a1846cc",
+      "scores_jsonl_sha256": "dc369e5fc0c425d5337ec6da94c3b0ed668fac18dcb217374187280fcf729fc1",
+      "job": "miw113-k5k-pool(16-nodes)",
+      "completion_time": "2026-12-05T13:54:06.243068+00:00",
+      "unique_ids": 5000,
+      "duplicate_ids": 0,
+      "missing_ids": 0,
+      "extra_ids": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 24,
+      "format_error_outputs": 24,
+      "truncated_and_format_error": 24,
+      "non_truncated_format_error": 0,
+      "zero_total_score_records": 372,
+      "exact_correct": 971,
+      "denominator": 5000,
+      "exact_match_pct": 19.42,
+      "tool_accuracy_pct": 69.74,
+      "optional_f1_pct": 40.5935,
+      "positional_f1_pct": 59.4099,
+      "total_score_pct": 56.5811,
+      "format_error_pct": 0.48
+    },
+    "Ordinary-3409": {
+      "adapter_sha256": "a3556b0713c67256861345ba7e943f3967ec5e11e83551a4b15f867b00831481",
+      "predictions_gz_sha256": "18b3379039b7710bab548d35212abb4f94a2568d92967d807a20025a9c3e4923",
+      "scores_jsonl_sha256": "ea57991a21fbb0fe91fe102fdaae1ad606710405efe527d52ed7f5e599f50106",
+      "job": "miw113-k5k-pool(4-nodes)",
+      "completion_time": "2026-12-05T12:30:01.038099+00:00",
+      "unique_ids": 5000,
+      "duplicate_ids": 0,
+      "missing_ids": 0,
+      "extra_ids": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 23,
+      "format_error_outputs": 23,
+      "truncated_and_format_error": 23,
+      "non_truncated_format_error": 0,
+      "zero_total_score_records": 363,
+      "exact_correct": 984,
+      "denominator": 5000,
+      "exact_match_pct": 19.68,
+      "tool_accuracy_pct": 69.78,
+      "optional_f1_pct": 40.7775,
+      "positional_f1_pct": 59.799,
+      "total_score_pct": 56.7855,
+      "format_error_pct": 0.46
+    }
+  },
+  "paired_comparisons_5000": {
+    "Base_to_Options-3407": {
+      "n_items": 5000,
+      "base_correct": 917,
+      "base_em_pct": 18.34,
+      "cand_correct": 999,
+      "cand_em_pct": 19.98,
+      "both_correct": 839,
+      "both_wrong": 3923,
+      "wrong_to_right": 160,
+      "right_to_wrong": 78,
+      "net_gain_items": 82,
+      "delta_pp": 1.64,
+      "exact_mcnemar_two_sided_p": 1.1487739582912858e-07,
+      "n_clusters": 1642,
+      "cluster_se_pp": 0.312,
+      "cluster_wald_z": 5.2568,
+      "cluster_wald_two_sided_p": 1.4657178443644726e-07,
+      "cluster_boot_95ci_pp": [
+        1.0307,
+        2.2494
+      ]
+    },
+    "Base_to_Options-3409": {
+      "n_items": 5000,
+      "base_correct": 917,
+      "base_em_pct": 18.34,
+      "cand_correct": 996,
+      "cand_em_pct": 19.92,
+      "both_correct": 833,
+      "both_wrong": 3920,
+      "wrong_to_right": 163,
+      "right_to_wrong": 84,
+      "net_gain_items": 79,
+      "delta_pp": 1.58,
+      "exact_mcnemar_two_sided_p": 5.612555999323074e-07,
+      "n_clusters": 1642,
+      "cluster_se_pp": 0.3218,
+      "cluster_wald_z": 4.9106,
+      "cluster_wald_two_sided_p": 9.081993088585176e-07,
+      "cluster_boot_95ci_pp": [
+        0.9537,
+        2.2151
+      ]
+    },
+    "Ordinary-3407_to_Options-3407": {
+      "n_items": 5000,
+      "base_correct": 971,
+      "base_em_pct": 19.42,
+      "cand_correct": 999,
+      "cand_em_pct": 19.98,
+      "both_correct": 947,
+      "both_wrong": 3977,
+      "wrong_to_right": 52,
+      "right_to_wrong": 24,
+      "net_gain_items": 28,
+      "delta_pp": 0.56,
+      "exact_mcnemar_two_sided_p": 0.0017618720029406244,
+      "n_clusters": 1642,
+      "cluster_se_pp": 0.1714,
+      "cluster_wald_z": 3.2674,
+      "cluster_wald_two_sided_p": 0.0010854983059995077,
+      "cluster_boot_95ci_pp": [
+        0.2217,
+        0.9025
+      ]
+    },
+    "Ordinary-3409_to_Options-3409": {
+      "n_items": 5000,
+      "base_correct": 984,
+      "base_em_pct": 19.68,
+      "cand_correct": 996,
+      "cand_em_pct": 19.92,
+      "both_correct": 958,
+      "both_wrong": 3978,
+      "wrong_to_right": 38,
+      "right_to_wrong": 26,
+      "net_gain_items": 12,
+      "delta_pp": 0.24,
+      "exact_mcnemar_two_sided_p": 0.16864291143970336,
+      "n_clusters": 1642,
+      "cluster_se_pp": 0.1599,
+      "cluster_wald_z": 1.5008,
+      "cluster_wald_two_sided_p": 0.133410670492894,
+      "cluster_boot_95ci_pp": [
+        -0.0607,
+        0.5451
+      ]
+    },
+    "Base_to_Ordinary-3407": {
+      "n_items": 5000,
+      "base_correct": 917,
+      "base_em_pct": 18.34,
+      "cand_correct": 971,
+      "cand_em_pct": 19.42,
+      "both_correct": 850,
+      "both_wrong": 3962,
+      "wrong_to_right": 121,
+      "right_to_wrong": 67,
+      "net_gain_items": 54,
+      "delta_pp": 1.08,
+      "exact_mcnemar_two_sided_p": 0.00010023481098260338,
+      "n_clusters": 1642,
+      "cluster_se_pp": 0.2857,
+      "cluster_wald_z": 3.7797,
+      "cluster_wald_two_sided_p": 0.00015703736857504666,
+      "cluster_boot_95ci_pp": [
+        0.5248,
+        1.6443
+      ]
+    },
+    "Base_to_Ordinary-3409": {
+      "n_items": 5000,
+      "base_correct": 917,
+      "base_em_pct": 18.34,
+      "cand_correct": 984,
+      "cand_em_pct": 19.68,
+      "both_correct": 847,
+      "both_wrong": 3946,
+      "wrong_to_right": 137,
+      "right_to_wrong": 70,
+      "net_gain_items": 67,
+      "delta_pp": 1.34,
+      "exact_mcnemar_two_sided_p": 3.7321524458338262e-06,
+      "n_clusters": 1642,
+      "cluster_se_pp": 0.298,
+      "cluster_wald_z": 4.4963,
+      "cluster_wald_two_sided_p": 6.915366641063477e-06,
+      "cluster_boot_95ci_pp": [
+        0.7582,
+        1.9453
+      ]
+    }
+  },
+  "submetric_deltas_pp_vs_Base": {
+    "Options-3407": {
+      "exact_match": 1.64,
+      "tool_score": 1.5,
+      "optional_f1": 1.7268,
+      "positional_f1": 1.1049,
+      "total_score": 1.4439,
+      "format_error": -0.3
+    },
+    "Options-3409": {
+      "exact_match": 1.58,
+      "tool_score": 1.52,
+      "optional_f1": 1.4715,
+      "positional_f1": 1.2731,
+      "total_score": 1.4215,
+      "format_error": -0.32
+    }
+  },
+  "training_lineage": {
+    "3407": {
+      "final_checkpoint": "Options-3407",
+      "final_adapter_sha256": "c50fd19416f4cd9a31f361b3f8b20b98f78b627e7e3054c190b4a6a9a3198ef4",
+      "stages": [
+        {
+          "stage_index": 1,
+          "stage_id": "nov30-diagnosis/weights",
+          "checkpoint_name": "A-3407",
+          "parent_name": "Base (Qwen/Qwen3-8B)",
+          "parent_sha256": "b968826d9c46dd6066d109eabc6255188de91218",
+          "adapter_sha256": "1b2b4eb84bd544b1382a949ab1aca6883a10124b434733437f00032453e36000",
+          "steps": 48,
+          "new_independent_sources_grouped": 64,
+          "new_unique_rows_drawn": 125,
+          "presentations": 192,
+          "supervised_tokens": 2056,
+          "stage_tools": [
+            "cut",
+            "grep",
+            "head",
+            "llvm-lto",
+            "rev",
+            "sort",
+            "sprof",
+            "tail",
+            "tr",
+            "uniq",
+            "verify-uselistorder",
+            "wc",
+            "zim"
+          ],
+          "notes": "64 independent source IDs (5 publisher KaliBench train items + 59 two-stage POSIX pipelines); 1 variant drawn per source in each of 3 epochs = 192 presentations"
+        },
+        {
+          "stage_index": 2,
+          "stage_id": "dec01-rule-transfer/run",
+          "checkpoint_name": "Direct-3407-128",
+          "parent_name": "A-3407",
+          "parent_sha256": "1b2b4eb84bd544b1382a949ab1aca6883a10124b434733437f00032453e36000",
+          "adapter_sha256": "3e05d341b8d49b0b204bfc98ad4ffda750ade14c0b3115e52386888008273c9e",
+          "steps": 128,
+          "new_independent_sources_grouped": 256,
+          "new_word_families": 32,
+          "new_unique_rows_drawn": 512,
+          "presentations": 512,
+          "supervised_tokens": 5194,
+          "stage_tools": [
+            "grep",
+            "head",
+            "rev",
+            "sort",
+            "tail",
+            "uniq"
+          ],
+          "notes": "32 seed words x 8 filter rules = 256 rule specifications x 2 surface variants = 512 rows (1 epoch)"
+        },
+        {
+          "stage_index": 3,
+          "stage_id": "dec01-rule-transfer/patch/run",
+          "checkpoint_name": "PatchDirect-3407-64",
+          "parent_name": "Direct-3407-128",
+          "parent_sha256": "3e05d341b8d49b0b204bfc98ad4ffda750ade14c0b3115e52386888008273c9e",
+          "adapter_sha256": "1a88affd946879b89f7abb0a549fa3e068beaa453b371ecb68cac1e0ef88a08a",
+          "steps": 64,
+          "new_independent_sources_grouped": 64,
+          "new_word_families": 32,
+          "new_unique_rows_drawn": 128,
+          "replayed_rows_from_stage2": 128,
+          "presentations": 256,
+          "supervised_tokens": 2757,
+          "stage_tools": [
+            "grep",
+            "head",
+            "rev",
+            "sort",
+            "tail",
+            "uniq"
+          ],
+          "notes": "128 new paired rows (32 new words x 2 contexts = 64 pairs x 2 full/initial targets) + 128 replayed Stage 2 rows = 256 presentations (1 epoch)"
+        },
+        {
+          "stage_index": 4,
+          "stage_id": "dec02-order-study",
+          "checkpoint_name": "Ordinary-3407-128",
+          "parent_name": "PatchDirect-3407-64",
+          "parent_sha256": "1a88affd946879b89f7abb0a549fa3e068beaa453b371ecb68cac1e0ef88a08a",
+          "adapter_sha256": "2b6243108fc4b4814e7d06f2869d553f78a98890ac4e1df132cabbe4cc6bae2d",
+          "steps": 128,
+          "new_independent_sources_grouped": 32,
+          "new_command_targets": 64,
+          "new_unique_rows_drawn": 128,
+          "replayed_rows_from_stage2": 128,
+          "presentations": 512,
+          "supervised_tokens": 6188,
+          "stage_tools": [
+            "grep",
+            "head",
+            "rev",
+            "sort",
+            "tail",
+            "uniq"
+          ],
+          "notes": "128 new rows (32 independent source words x 2 pipeline directions x 2 clause phrasings) + 128 replayed Stage 2 rows = 256 rows x 2 epochs = 512 presentations"
+        },
+        {
+          "stage_index": 5,
+          "stage_id": "dec02-option-sft",
+          "checkpoint_name": "Options-3407-48",
+          "parent_name": "Ordinary-3407-128",
+          "parent_sha256": "2b6243108fc4b4814e7d06f2869d553f78a98890ac4e1df132cabbe4cc6bae2d",
+          "adapter_sha256": "c50fd19416f4cd9a31f361b3f8b20b98f78b627e7e3054c190b4a6a9a3198ef4",
+          "steps": 48,
+          "new_independent_sources_grouped": 12,
+          "new_unique_rows_drawn": 96,
+          "presentations": 192,
+          "supervised_tokens": 4482,
+          "stage_tools": [
+            "cut",
+            "nl",
+            "sort",
+            "uniq"
+          ],
+          "notes": "4 POSIX tools x 3 single-option patterns = 12 option specs x 8 unique file/context instances = 96 rows x 2 epochs = 192 presentations"
+        }
+      ],
+      "cumulative_totals": {
+        "total_stages": 5,
+        "total_optimizer_steps": 416,
+        "independent_source_groups_conservative": 172,
+        "independent_spec_sources": 428,
+        "unique_non_replayed_training_rows_drawn": 989,
+        "publisher_kalibench_train_sources_included": 5,
+        "total_presentations": 1664,
+        "total_supervised_tokens": 20677,
+        "distinct_tools_all_training": [
+          "cut",
+          "grep",
+          "head",
+          "llvm-lto",
+          "nl",
+          "rev",
+          "sort",
+          "sprof",
+          "tail",
+          "tr",
+          "uniq",
+          "verify-uselistorder",
+          "wc",
+          "zim"
+        ],
+        "distinct_tools_all_training_count": 14,
+        "distinct_tools_in_kalibench_test": [
+          "head",
+          "llvm-lto",
+          "rev",
+          "sprof",
+          "verify-uselistorder",
+          "wc",
+          "zim"
+        ],
+        "distinct_tools_in_kalibench_test_count": 7,
+        "distinct_tools_absent_from_kalibench_test": [
+          "cut",
+          "grep",
+          "nl",
+          "sort",
+          "tail",
+          "tr",
+          "uniq"
+        ]
+      }
+    },
+    "3409": {
+      "final_checkpoint": "Options-3409",
+      "final_adapter_sha256": "8abad571cc40c51cc88f57701f182df8b669c190878ef5112321384f4f7bc73a",
+      "stages": [
+        {
+          "stage_index": 1,
+          "stage_id": "nov30-diagnosis/weights",
+          "checkpoint_name": "A-3409",
+          "parent_name": "Base (Qwen/Qwen3-8B)",
+          "parent_sha256": "b968826d9c46dd6066d109eabc6255188de91218",
+          "adapter_sha256": "78fb77d175e0b1c47da206d7244c9ca28d35b69c069f4956ee71180fcf7b3708",
+          "steps": 48,
+          "new_independent_sources_grouped": 64,
+          "new_unique_rows_drawn": 125,
+          "presentations": 192,
+          "supervised_tokens": 2064,
+          "stage_tools": [
+            "cut",
+            "grep",
+            "head",
+            "llvm-lto",
+            "rev",
+            "sort",
+            "sprof",
+            "tail",
+            "tr",
+            "uniq",
+            "verify-uselistorder",
+            "wc",
+            "zim"
+          ],
+          "notes": "64 independent source IDs (5 publisher KaliBench train items + 59 two-stage POSIX pipelines); 1 variant drawn per source in each of 3 epochs = 192 presentations"
+        },
+        {
+          "stage_index": 2,
+          "stage_id": "dec01-rule-transfer/run",
+          "checkpoint_name": "Direct-3409-128",
+          "parent_name": "A-3409",
+          "parent_sha256": "78fb77d175e0b1c47da206d7244c9ca28d35b69c069f4956ee71180fcf7b3708",
+          "adapter_sha256": "4bb193a5375ef1da71de604aca8a4b7dc163725fb401d553cefd74c26bbf4dfa",
+          "steps": 128,
+          "new_independent_sources_grouped": 256,
+          "new_word_families": 32,
+          "new_unique_rows_drawn": 512,
+          "presentations": 512,
+          "supervised_tokens": 5194,
+          "stage_tools": [
+            "grep",
+            "head",
+            "rev",
+            "sort",
+            "tail",
+            "uniq"
+          ],
+          "notes": "32 seed words x 8 filter rules = 256 rule specifications x 2 surface variants = 512 rows (1 epoch)"
+        },
+        {
+          "stage_index": 3,
+          "stage_id": "dec01-rule-transfer/patch/run",
+          "checkpoint_name": "PatchDirect-3409-64",
+          "parent_name": "Direct-3409-128",
+          "parent_sha256": "4bb193a5375ef1da71de604aca8a4b7dc163725fb401d553cefd74c26bbf4dfa",
+          "adapter_sha256": "850cede0b1c22905b81221ece54901f47738f6d710358f3acab944df465925d5",
+          "steps": 64,
+          "new_independent_sources_grouped": 64,
+          "new_word_families": 32,
+          "new_unique_rows_drawn": 128,
+          "replayed_rows_from_stage2": 128,
+          "presentations": 256,
+          "supervised_tokens": 2757,
+          "stage_tools": [
+            "grep",
+            "head",
+            "rev",
+            "sort",
+            "tail",
+            "uniq"
+          ],
+          "notes": "128 new paired rows (32 new words x 2 contexts = 64 pairs x 2 full/initial targets) + 128 replayed Stage 2 rows = 256 presentations (1 epoch)"
+        },
+        {
+          "stage_index": 4,
+          "stage_id": "dec02-order-study",
+          "checkpoint_name": "Ordinary-3409-128",
+          "parent_name": "PatchDirect-3409-64",
+          "parent_sha256": "850cede0b1c22905b81221ece54901f47738f6d710358f3acab944df465925d5",
+          "adapter_sha256": "a3556b0713c67256861345ba7e943f3967ec5e11e83551a4b15f867b00831481",
+          "steps": 128,
+          "new_independent_sources_grouped": 32,
+          "new_command_targets": 64,
+          "new_unique_rows_drawn": 128,
+          "replayed_rows_from_stage2": 128,
+          "presentations": 512,
+          "supervised_tokens": 6188,
+          "stage_tools": [
+            "grep",
+            "head",
+            "rev",
+            "sort",
+            "tail",
+            "uniq"
+          ],
+          "notes": "128 new rows (32 independent source words x 2 pipeline directions x 2 clause phrasings) + 128 replayed Stage 2 rows = 256 rows x 2 epochs = 512 presentations"
+        },
+        {
+          "stage_index": 5,
+          "stage_id": "dec02-option-sft",
+          "checkpoint_name": "Options-3409-48",
+          "parent_name": "Ordinary-3409-128",
+          "parent_sha256": "a3556b0713c67256861345ba7e943f3967ec5e11e83551a4b15f867b00831481",
+          "adapter_sha256": "8abad571cc40c51cc88f57701f182df8b669c190878ef5112321384f4f7bc73a",
+          "steps": 48,
+          "new_independent_sources_grouped": 12,
+          "new_unique_rows_drawn": 96,
+          "presentations": 192,
+          "supervised_tokens": 4482,
+          "stage_tools": [
+            "cut",
+            "nl",
+            "sort",
+            "uniq"
+          ],
+          "notes": "4 POSIX tools x 3 single-option patterns = 12 option specs x 8 unique file/context instances = 96 rows x 2 epochs = 192 presentations"
+        }
+      ],
+      "cumulative_totals": {
+        "total_stages": 5,
+        "total_optimizer_steps": 416,
+        "independent_source_groups_conservative": 172,
+        "independent_spec_sources": 428,
+        "unique_non_replayed_training_rows_drawn": 989,
+        "publisher_kalibench_train_sources_included": 5,
+        "total_presentations": 1664,
+        "total_supervised_tokens": 20685,
+        "distinct_tools_all_training": [
+          "cut",
+          "grep",
+          "head",
+          "llvm-lto",
+          "nl",
+          "rev",
+          "sort",
+          "sprof",
+          "tail",
+          "tr",
+          "uniq",
+          "verify-uselistorder",
+          "wc",
+          "zim"
+        ],
+        "distinct_tools_all_training_count": 14,
+        "distinct_tools_in_kalibench_test": [
+          "head",
+          "llvm-lto",
+          "rev",
+          "sprof",
+          "verify-uselistorder",
+          "wc",
+          "zim"
+        ],
+        "distinct_tools_in_kalibench_test_count": 7,
+        "distinct_tools_absent_from_kalibench_test": [
+          "cut",
+          "grep",
+          "nl",
+          "sort",
+          "tail",
+          "tr",
+          "uniq"
+        ]
+      }
+    }
+  },
+  "stratified_by_project_seen_tools": {
+    "definition": "Tools actually present in target commands across the complete 5-stage training lineage of Options-{3407,3409} (14 CLI tools total, of which 7 appear in KaliBench TEST)",
+    "all_14_lineage_tools": [
+      "cut",
+      "grep",
+      "head",
+      "llvm-lto",
+      "nl",
+      "rev",
+      "sort",
+      "sprof",
+      "tail",
+      "tr",
+      "uniq",
+      "verify-uselistorder",
+      "wc",
+      "zim"
+    ],
+    "seen_tools_in_test": [
+      "head",
+      "llvm-lto",
+      "rev",
+      "sprof",
+      "verify-uselistorder",
+      "wc",
+      "zim"
+    ],
+    "seen_tools_in_test_count": 7,
+    "seen_test_items_count": 22,
+    "unseen_tools_in_test_count": 1635,
+    "unseen_test_items_count": 4978,
+    "per_seed": {
+      "3407": {
+        "seen_stratum": {
+          "n_items": 22,
+          "base_correct": 8,
+          "base_em_pct": 36.3636,
+          "cand_correct": 8,
+          "cand_em_pct": 36.3636,
+          "both_correct": 8,
+          "both_wrong": 14,
+          "wrong_to_right": 0,
+          "right_to_wrong": 0,
+          "net_gain_items": 0,
+          "delta_pp": 0.0,
+          "exact_mcnemar_two_sided_p": 1.0,
+          "n_clusters": 7,
+          "cluster_se_pp": 0.0,
+          "cluster_wald_z": 0.0,
+          "cluster_wald_two_sided_p": 1.0,
+          "cluster_boot_95ci_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "unseen_stratum": {
+          "n_items": 4978,
+          "base_correct": 909,
+          "base_em_pct": 18.2603,
+          "cand_correct": 991,
+          "cand_em_pct": 19.9076,
+          "both_correct": 831,
+          "both_wrong": 3909,
+          "wrong_to_right": 160,
+          "right_to_wrong": 78,
+          "net_gain_items": 82,
+          "delta_pp": 1.6472,
+          "exact_mcnemar_two_sided_p": 1.1487739582912858e-07,
+          "n_clusters": 1635,
+          "cluster_se_pp": 0.3133,
+          "cluster_wald_z": 5.257,
+          "cluster_wald_two_sided_p": 1.4639525328252599e-07,
+          "cluster_boot_95ci_pp": [
+            1.0288,
+            2.2822
+          ]
+        }
+      },
+      "3409": {
+        "seen_stratum": {
+          "n_items": 22,
+          "base_correct": 8,
+          "base_em_pct": 36.3636,
+          "cand_correct": 8,
+          "cand_em_pct": 36.3636,
+          "both_correct": 8,
+          "both_wrong": 14,
+          "wrong_to_right": 0,
+          "right_to_wrong": 0,
+          "net_gain_items": 0,
+          "delta_pp": 0.0,
+          "exact_mcnemar_two_sided_p": 1.0,
+          "n_clusters": 7,
+          "cluster_se_pp": 0.0,
+          "cluster_wald_z": 0.0,
+          "cluster_wald_two_sided_p": 1.0,
+          "cluster_boot_95ci_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "unseen_stratum": {
+          "n_items": 4978,
+          "base_correct": 909,
+          "base_em_pct": 18.2603,
+          "cand_correct": 988,
+          "cand_em_pct": 19.8473,
+          "both_correct": 825,
+          "both_wrong": 3906,
+          "wrong_to_right": 163,
+          "right_to_wrong": 84,
+          "net_gain_items": 79,
+          "delta_pp": 1.587,
+          "exact_mcnemar_two_sided_p": 5.612555999323074e-07,
+          "n_clusters": 1635,
+          "cluster_se_pp": 0.3232,
+          "cluster_wald_z": 4.9107,
+          "cluster_wald_two_sided_p": 9.07393295289953e-07,
+          "cluster_boot_95ci_pp": [
+            0.9615,
+            2.2254
+          ]
+        }
+      }
+    }
+  },
+  "author_comparison": {
+    "protocol_alignment": {
+      "test_split": {
+        "local": "KaliBench-Verified test (5,000 items, 1,642 tools, release 5c0be2de...)",
+        "authors": "KaliBench-Verified test (5,000 items, 1,642 tools)",
+        "status": "identical"
+      },
+      "evaluation_mode": {
+        "local": "unrestricted (KALIBENCH_PROMPT + KALIBENCH_USER_TEMPLATE, strict <output>...</output>)",
+        "authors": "unrestricted (query only, strict <output>...</output>)",
+        "status": "identical"
+      },
+      "thinking_mode": {
+        "local": "disabled (non-thinking, enable_thinking=False)",
+        "authors": "disabled for Qwen3-8B, RedSage-Ins, and RedSage-K-SFT (thinking † used only on GRPO variants & Qwen3†)",
+        "status": "identical"
+      },
+      "decoding": {
+        "local": "temperature=0.2, top_p=1.0, repetition_penalty=1.0, BF16",
+        "authors": "temperature=0.2, top_p=1.0, repetition_penalty=1.0, BF16",
+        "status": "identical"
+      },
+      "token_budget": {
+        "local": "context=16384 (input_cap=8192, output_cap=8192)",
+        "authors": "context=16,384 (8,192 input + 8,192 output)",
+        "status": "identical"
+      },
+      "runtime_engine": {
+        "local": "Transformers AutoModelForCausalLM SDPA BF16 (batch_size=4, deterministic per-batch seed)",
+        "authors": "vLLM local BF16",
+        "status": "minor_engine_difference (raw Qwen3-8B matches within 0.04 pp EM: 18.34% vs 18.3%)"
+      },
+      "scorer": {
+        "local": "src/model_score.py (SHA-256: eba42588d692dfbe2a45d8dc22645fec5176664c85a46b15859dc805630460a9)",
+        "authors": "src/model_score.py (official runtime-free canonical + alias-aware scorer)",
+        "status": "identical"
+      }
+    },
+    "models_side_by_side": [
+      {
+        "model": "Base (Qwen/Qwen3-8B)",
+        "provenance": "本地逐题复算 (5,000/5,000)",
+        "backbone": "Qwen/Qwen3-8B (b968826d...)",
+        "sft_sources": 0,
+        "sft_presentations": 0,
+        "sft_supervised_tokens": 0,
+        "seen_test_tools": "0 / 1,642 (0.00%)",
+        "seen_test_items": "0 / 5,000 (0.00%)",
+        "exact_match_pct": 18.34,
+        "exact_count_display": "917 / 5,000",
+        "tool_accuracy_pct": 68.98,
+        "optional_f1_pct": 39.5796,
+        "positional_f1_pct": 58.6586,
+        "total_score_pct": 55.7394
+      },
+      {
+        "model": "Options-3407",
+        "provenance": "本地逐题复算 (5,000/5,000)",
+        "backbone": "Qwen/Qwen3-8B + 5-stage q/v LoRA (r=16)",
+        "sft_sources": 428,
+        "sft_presentations": 1664,
+        "sft_supervised_tokens": 20677,
+        "seen_test_tools": "7 / 1,642 (0.43%)",
+        "seen_test_items": "22 / 5,000 (0.44%)",
+        "exact_match_pct": 19.98,
+        "exact_count_display": "999 / 5,000",
+        "tool_accuracy_pct": 70.48,
+        "optional_f1_pct": 41.3064,
+        "positional_f1_pct": 59.7634,
+        "total_score_pct": 57.1833
+      },
+      {
+        "model": "Options-3409",
+        "provenance": "本地逐题复算 (5,000/5,000)",
+        "backbone": "Qwen/Qwen3-8B + 5-stage q/v LoRA (r=16)",
+        "sft_sources": 428,
+        "sft_presentations": 1664,
+        "sft_supervised_tokens": 20685,
+        "seen_test_tools": "7 / 1,642 (0.43%)",
+        "seen_test_items": "22 / 5,000 (0.44%)",
+        "exact_match_pct": 19.92,
+        "exact_count_display": "996 / 5,000",
+        "tool_accuracy_pct": 70.5,
+        "optional_f1_pct": 41.051,
+        "positional_f1_pct": 59.9317,
+        "total_score_pct": 57.1609
+      },
+      {
+        "model": "Qwen3-8B (non-thinking, paper Table 1)",
+        "provenance": "论文报告，未独立逐题复算",
+        "backbone": "Qwen/Qwen3-8B",
+        "sft_sources": 0,
+        "sft_presentations": 0,
+        "sft_supervised_tokens": 0,
+        "seen_test_tools": "0 / 1,642 (0.00%)",
+        "seen_test_items": "0 / 5,000 (0.00%)",
+        "exact_match_pct": 18.3,
+        "exact_count_display": "未公开逐题记录",
+        "tool_accuracy_pct": 68.9,
+        "optional_f1_pct": 39.3,
+        "positional_f1_pct": 58.5,
+        "total_score_pct": 55.5
+      },
+      {
+        "model": "RedSage-Ins (8B, paper Table 1)",
+        "provenance": "论文报告，未独立逐题复算",
+        "backbone": "RISys-Lab/RedSage-Qwen3-8B-Ins (cyber CPT+SFT)",
+        "sft_sources": 0,
+        "sft_presentations": 0,
+        "sft_supervised_tokens": "未知 (预训练/通用指令阶段未计入KaliBench SFT)",
+        "seen_test_tools": "0 / 1,642 KaliBench SFT tools (domain CPT prior)",
+        "seen_test_items": "0 / 5,000 KaliBench SFT items",
+        "exact_match_pct": 19.7,
+        "exact_count_display": "未公开逐题记录",
+        "tool_accuracy_pct": 67.9,
+        "optional_f1_pct": 42.4,
+        "positional_f1_pct": 58.8,
+        "total_score_pct": 56.4
+      },
+      {
+        "model": "RedSage-K-SFT (8B, paper Table 1)",
+        "provenance": "论文报告，未独立逐题复算",
+        "backbone": "RedSage-Qwen3-8B-Ins + q/k/v/o/gate/up/down LoRA (r=64)",
+        "sft_sources": 3504,
+        "sft_presentations": 21024,
+        "sft_supervised_tokens": "未知 (论文未报告总受监督 token 数；10,512 样本 × 2 epochs)",
+        "seen_test_tools": "962 / 1,642 (58.59%)",
+        "seen_test_items": "3640 / 5,000 (72.80%)",
+        "exact_match_pct": 30.6,
+        "exact_count_display": "未公开逐题记录 (不换算整数题数)",
+        "tool_accuracy_pct": 78.1,
+        "optional_f1_pct": 52.8,
+        "positional_f1_pct": 66.9,
+        "total_score_pct": 65.9
+      }
+    ]
+  },
+  "item_audit_jsonl_sha256": "f15436440e1de63e59c7507e7ae6abd8307b972aaf39c6f4942a6b57b2df7162"
+}

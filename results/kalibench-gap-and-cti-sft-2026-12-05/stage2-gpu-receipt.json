@@ -1,0 +1,61 @@
+{
+  "jobs_executed": [
+    {
+      "job": "miw113-cti2-a10-7653f7660a",
+      "uid": "17935044-2572-4360-9775-41a56992d954",
+      "node": "hcc-nrp-shor-c5813.unl.edu",
+      "submitted_at_utc": "2026-12-06T03:09:07.357487+00:00",
+      "role": "Primary NVIDIA-A10 run (completed Arm A, all 4 B/C training runs, and 4 checkpoint evaluations before 90m pod deadline)"
+    },
+    {
+      "job": "miw113-cti2-gpu24g-7653f7660a",
+      "uid": "281cb6b1-c0de-4a06-979a-20b102d2b56f",
+      "node": "ry-gpu-08.sdsc.optiputer.net",
+      "submitted_at_utc": "2026-12-06T04:39:55.553195+00:00",
+      "completed_at_utc": "2026-12-06T04:51:57.690403+00:00",
+      "role": "Seamless checkpoint-resumed completion of final C-3409 evaluation and bundle emission"
+    }
+  ],
+  "status": "SUCCEEDED",
+  "protocol_sha256": "526aea0080e629825d7cd0b4234bfebb50efeab5879689f971fc3d12efbb88ae",
+  "environment_final_stage": {
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "total_vram_bytes": 25351356416,
+    "total_job_wall_seconds": 556.737,
+    "total_job_gpu_hours": 0.154649,
+    "versions": {
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.6",
+      "peft": "0.17.1",
+      "safetensors": "0.6.2"
+    }
+  },
+  "raw_bundle_path": "<LOCAL_ARCHIVE_ROOT>/dec05-kalibench-gap-and-cti-sft/stage2-complete-bundle.json.gz",
+  "raw_bundle_sha256": "662d702d290386c0cb9e6062f55e7c368203aefbcbfca845dbe469df222dadf8",
+  "fetched_adapters": {
+    "B-3407-step156.safetensors": {
+      "sha256": "dcf8ca338a7c4850b0ba89dd38bc47fa69fc27d7ccc6f95a599b433e3052eb6d",
+      "bytes": 61382704
+    },
+    "B-3409-step156.safetensors": {
+      "sha256": "a0ae4f2dd022b1fb59f14f7eddb908b3adea66dbcde0bbbbc94a01488a60324e",
+      "bytes": 61382704
+    },
+    "C-3407-step104.safetensors": {
+      "sha256": "ae0cf47d2cb8e45d6ce03a9cdb554b762eb65322d6a0834305daccb001d72d1b",
+      "bytes": 61382704
+    },
+    "C-3407-step156.safetensors": {
+      "sha256": "d442341c962de978e3c22da2a666a19b1501c28b2604def2a523e44fef99a72d",
+      "bytes": 61382704
+    },
+    "C-3409-step156.safetensors": {
+      "sha256": "87b1f5d2333a7949ad71d259d325bb1ee69f5e3c6e43d944dfc2eb21d5c06b47",
+      "bytes": 61382704
+    }
+  },
+  "cluster_resources_cleaned": true,
+  "remaining_owned_pods": 0,
+  "remaining_owned_jobs": 0,
+  "remaining_owned_configmaps": 0
+}
