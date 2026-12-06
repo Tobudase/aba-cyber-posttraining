@@ -1,0 +1,59 @@
+{
+  "study": "KaliBench Shared-Error Audit, Uncovered-Tool Similarity Audit & Controlled 2x2 Defensive CWE SFT Workshop Package",
+  "date": "2026-12-06",
+  "data_and_model_sources": [
+    {
+      "name": "KaliBench Official Dataset & Scorer (RISys-Lab/KaliBench)",
+      "url": "https://huggingface.co/datasets/RISys-Lab/KaliBench",
+      "paper_url": "https://arxiv.org/html/2610.02206v1",
+      "leaderboard_url": "https://risys-lab.github.io/KaliBench/#results",
+      "redistribution_rule": "Only non-executable item IDs, tool names, similarity scores, and static evaluation scores are published in public ledgers; zero benchmark prompts or shell commands are redistributed."
+    },
+    {
+      "name": "Qwen/Qwen3-8B",
+      "url": "https://huggingface.co/Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "RISys-Lab/RedSage-Qwen3-8B-Ins",
+      "url": "https://huggingface.co/RISys-Lab/RedSage-Qwen3-8B-Ins",
+      "revision": "7c98b61983b146e70f4113eb0d7cfd9e5aaec709",
+      "paper_url": "https://arxiv.org/abs/2601.22159",
+      "license": "Apache-2.0 / Open Weights per model card"
+    },
+    {
+      "name": "RISys-Lab/RedSage-K-SFT",
+      "url": "https://huggingface.co/RISys-Lab/RedSage-K-SFT",
+      "revision": "34098f04ae1545990288bf4eb6a4b9922668b34d",
+      "license": "Apache-2.0 / Open Weights per model card"
+    },
+    {
+      "name": "NIST National Vulnerability Database (NVD) API 2.0 Snapshots (2025-10-01 .. 2026-09-30)",
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0",
+      "license": "U.S. Government Public Domain (17 U.S.C. 105); NVD attribution retained"
+    },
+    {
+      "name": "MITRE Common Weakness Enumeration (CWE) v4.20 XML Catalog (including View-1003)",
+      "url": "https://cwe.mitre.org/data/archive.html",
+      "sha256": "3976f599e5e5200219a3108bb896d06e2a88fbb293369e1883cb423a5e9d7d50",
+      "license": "MITRE CWE Terms of Use (free for research, evaluation, and attribution)"
+    },
+    {
+      "name": "CTI-Bench (cti-rcm.tsv external reference benchmark)",
+      "url": "https://github.com/maveryn/cti-bench",
+      "commit": "4543e5b6560d3204e1205ced4fa286adc7452d07",
+      "redistribution_rule": "Evaluated in-memory only; raw benchmark TSV text is NOT redistributed in the public GitHub package."
+    }
+  ],
+  "methodology_references": [
+    {
+      "citation": "Ribeiro et al., 'Beyond Accuracy: Behavioral Testing of NLP Models with CheckList', ACL 2020",
+      "url": "https://aclanthology.org/2020.acl-main.442/"
+    },
+    {
+      "citation": "Singh et al., 'Evaluation Data Contamination in LLMs: How Do We Measure It and (When) Does It Matter? (ConTAM)', 2024",
+      "url": "https://arxiv.org/abs/2411.03923"
+    }
+  ]
+}

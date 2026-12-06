@@ -1,0 +1,19 @@
+{
+  "locked_from": "kalibench_verified_train_3504.jsonl leave-same-tool-out nearest-neighbor distribution (zero TEST items or scores accessed)",
+  "train_rows": 3504,
+  "train_distinct_tools": 962,
+  "raw_lexical_tfidf_cosine": {
+    "train_lsto_min": 0.0935,
+    "train_lsto_p33_cut": 0.1963,
+    "train_lsto_median": 0.2281,
+    "train_lsto_p67_cut": 0.2725,
+    "train_lsto_max": 0.919
+  },
+  "masked_structural_tfidf_cosine": {
+    "train_lsto_min": 0.0847,
+    "train_lsto_p33_cut": 0.2374,
+    "train_lsto_median": 0.2751,
+    "train_lsto_p67_cut": 0.3204,
+    "train_lsto_max": 1.0
+  }
+}

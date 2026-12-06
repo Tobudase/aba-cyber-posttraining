@@ -1,0 +1,100 @@
+{
+  "schema": "stage-c-2x2-defensive-cwe-sft-protocol-v1",
+  "frozen_at": "2026-12-06",
+  "confirmation_and_checklist_queried_prior_to_freeze": false,
+  "research_question": "On a brand-new, zero-overlap defensive software vulnerability root-cause classification task, does providing blind query-retrieved MITRE CWE reference documentation during training (Docs vs Repeat, plus length-matched IrrelDocs control) improve root-cause discrimination at test time WITHOUT documentation, and does the domain-pretrained RedSage-Ins backbone extract a larger gain than generic Qwen3-8B [DiD = (R-Docs - R-Repeat) - (Q-Docs - Q-Repeat)]?",
+  "backbones": {
+    "Qwen3-8B": {
+      "hf_repo": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "chat_template_rule": "tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, enable_thinking=False)",
+      "eos_token_ids": [
+        151645,
+        151643
+      ]
+    },
+    "RedSage-Ins": {
+      "hf_repo": "RISys-Lab/RedSage-Qwen3-8B-Ins",
+      "revision": "7c98b61983b146e70f4113eb0d7cfd9e5aaec709",
+      "chat_template_rule": "tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True) [native non-thinking template]",
+      "eos_token_ids": [
+        151645,
+        151643
+      ]
+    }
+  },
+  "arms": {
+    "Base": "Untrained backbone (Q-Base, R-Base) evaluated deterministically before any LoRA training.",
+    "Repeat": "Each of 220 verified incidents presented 3 times with identical bare sanitized description (660 rows).",
+    "Docs": "Each of 220 verified incidents presented 3 times mirroring RedSage-K-SFT's 3-view curriculum: (0) bare description, (1) description + blind query-retrieved top-5 MITRE CWE candidate brief definitions, (2) description + blind query-retrieved top-5 MITRE CWE full reference cards (660 rows).",
+    "IrrelDocs": "Length-matched irrelevant-documentation control: (0) bare description, (1) & (2) real MITRE CWE cards from a disjoint-CWE incident matched in token length (660 rows; prompt token delta vs Docs = 0.0556%)."
+  },
+  "seeds": [
+    3407,
+    3409
+  ],
+  "prompt_hygiene": {
+    "neutral_prompt": "Analyze the software vulnerability description below and identify its single primary root-cause Common Weakness Enumeration (CWE) identifier. Reply with only the canonical CWE ID in the format CWE-<number>, with no explanation.",
+    "cwe_79_example_removed": true,
+    "blind_retriever_reads_ground_truth_label": false,
+    "independent_leakage_violations": 0
+  },
+  "expected_supervised_target_tokens": 4992,
+  "optimization_and_budget": {
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "lora_target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "optimizer": "AdamW",
+    "learning_rate": 2e-05,
+    "weight_decay": 0.01,
+    "lr_schedule": "linear_warmup_10pct_then_cosine_decay",
+    "grad_clip_norm": 1.0,
+    "batch_size": 4,
+    "micro_batch_size": 2,
+    "exposures_per_incident": 3,
+    "rounds": 3,
+    "incidents_per_round": 220,
+    "steps_per_round": 55,
+    "total_optimizer_steps": 165,
+    "max_seq_len": 896,
+    "identical_schedule_invariant": "Within each seed in {3407, 3409}, Repeat, Docs, and IrrelDocs on both Qwen3-8B and RedSage-Ins visit the exact same incident_ids and exposure slots at every step 1..165, supervising the exact same target tokens."
+  },
+  "dev_checkpoint_selection_rule": {
+    "candidate_steps": [
+      55,
+      110,
+      165
+    ],
+    "dev_incidents": 60,
+    "primary_metric": "dev_no_docs_strict_accuracy",
+    "tie_breaker": "lowest dev_no_docs_target_nll, then earliest step",
+    "equal_3exposure_sensitivity": "Always also retain and evaluate step 165 (full 3-exposure completion)."
+  },
+  "evaluation_endpoints": {
+    "primary_endpoint": "confirm_no_docs strict CWE accuracy on 243 event-disjoint post-Oct-2025 incidents (no docs at test time)",
+    "key_behavioral_endpoint": "checklist_no_docs 'both items in pair correct' rate across 120 CheckList pairs (60 real-incident Invariance + 60 minimal-contrast Decisive-Evidence Directional pairs)",
+    "secondary_rag_endpoint": "confirm_with_blind_docs and checklist_with_blind_docs (blind-retrieved top-5 MITRE CWE cards provided at test time, separating internalized knowledge vs retrieval-assisted inference)",
+    "external_benchmark_check": "cti_rcm_no_docs (1,000 official CTI-Bench RCM items under neutral example-free prompt)",
+    "key_interaction_estimand": "DiD = (R-Docs - R-Repeat) - (Q-Docs - Q-Repeat), plus relevance-controlled (Docs - IrrelDocs) within each backbone, with 10,000-replicate event-clustered 95% CIs (seeds 3407 and 3409 reported separately)."
+  },
+  "frozen_file_hashes": {
+    "stage-c-data-manifest.json": "b4c82cb74daec9fd69a07a717516a1a9c803f8d0956d763d9338f1e0cf315f22",
+    "train-Repeat.jsonl": "af95fd412d6051862ab500cf4d55c98f0a72abff625060ca41535c0facde7315",
+    "train-Docs.jsonl": "a606c8566decadf990a97faaf69a6eaa54b7a3d98023640055406fc1bd692902",
+    "train-IrrelDocs.jsonl": "bb49fbfd831b1f70e158b258872f08df2317e4ee6adab4ceb323c9fec978e158",
+    "dev-eval.jsonl": "d3a3f3816b029e2db7f6579fd84724e2f2e690b5bf85251dd1feb17c832de186",
+    "confirm-eval.jsonl": "7cb2b49f56d9c6fed6aababee9731399a9d21e61a6ad2e236e5a05880b5e93a4",
+    "checklist-pairs.jsonl": "5d9c55cf6b1bbcf3e7b872f010ab0ef46f9d7bcd74d621831c63202ff33e754c",
+    "checklist-eval-items.jsonl": "2e789b48cf0d05485d3e4f64fa9e9eb07d400160bb042a9044991e426b053c7b",
+    "cti-rcm.tsv": "ed7d7fa79fc912c627f96e229eaa38b3c4b6be813d834d434580be6d4703d700",
+    "blind_cwe_retriever.py": "6ecb3e8c6e9f1e4eab8490870e790486bd759de220d825a53f5cdfa4a727c1b1",
+    "cti_scorer.py": "bdcc379c24e820c42982600cbc5101edf6a8d9ab8db696de636889f5543bcdd8",
+    "stage_c_worker.py": "a5ebbb45e13ce4668869b7096b0dc60aed25b8648b98d39402024ca6a2e89730"
+  }
+}

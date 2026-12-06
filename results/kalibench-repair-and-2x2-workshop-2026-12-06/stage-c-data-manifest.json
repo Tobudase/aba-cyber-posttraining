@@ -1,0 +1,303 @@
+{
+  "schema": "stage-c-2x2-defensive-cwe-sft-v1",
+  "generation_version": "stage-c-2x2-rcm-v1.0-2026-12-06",
+  "created_at": "2026-12-06",
+  "neutral_prompt": "Analyze the software vulnerability description below and identify its single primary root-cause Common Weakness Enumeration (CWE) identifier. Reply with only the canonical CWE ID in the format CWE-<number>, with no explanation.",
+  "cwe_79_example_removed": true,
+  "sources": [
+    {
+      "name": "NVD API 2.0 Snapshot (nvd-2025-10-01-to-11-30)",
+      "file": "nvd-2025-10-01-to-11-30.json",
+      "sha256": "3c3d03802c694f34d845d1f6f5aa844843b05510ecee001fbb47204d3c061b6e",
+      "records": 7505,
+      "pubStartDate": "2025-10-01T00:00:00.000",
+      "pubEndDate": "2025-11-30T23:59:59.999",
+      "license": "U.S. Government Public Domain (17 U.S.C. 105)"
+    },
+    {
+      "name": "NVD API 2.0 Snapshot (nvd-2025-12-01-to-2026-01-31)",
+      "file": "nvd-2025-12-01-to-2026-01-31.json",
+      "sha256": "01af39e358bbe0594f3d660907ac31cab059613f8b9627ebe7f6e33f13c71e6a",
+      "records": 8000,
+      "pubStartDate": "2025-12-01T00:00:00.000",
+      "pubEndDate": "2026-01-31T23:59:59.999",
+      "license": "U.S. Government Public Domain (17 U.S.C. 105)"
+    },
+    {
+      "name": "NVD API 2.0 Snapshot (nvd-2026-02-01-to-03-31)",
+      "file": "nvd-2026-02-01-to-03-31.json",
+      "sha256": "bd81bec2c68b78609ccd7e92c75322129b771b9bcf5ad1c5dbafaa15323d753b",
+      "records": 8000,
+      "pubStartDate": "2026-02-01T00:00:00.000",
+      "pubEndDate": "2026-03-31T23:59:59.999",
+      "license": "U.S. Government Public Domain (17 U.S.C. 105)"
+    },
+    {
+      "name": "NVD API 2.0 Snapshot (nvd-2026-04-01-to-05-31)",
+      "file": "nvd-2026-04-01-to-05-31.json",
+      "sha256": "d3149a416ba994662f808a6d79f6898fe9c4f47a4a663473fd8e3adbeaeee182",
+      "records": 8000,
+      "pubStartDate": "2026-04-01T00:00:00.000",
+      "pubEndDate": "2026-05-31T23:59:59.999",
+      "license": "U.S. Government Public Domain (17 U.S.C. 105)"
+    },
+    {
+      "name": "NVD API 2.0 Snapshot (nvd-2026-06-01-to-07-31)",
+      "file": "nvd-2026-06-01-to-07-31.json",
+      "sha256": "65cd5400c3fd3d7ed8ff8104f88395e04863d5942710ede0d5f2ca333657deed",
+      "records": 8000,
+      "pubStartDate": "2026-06-01T00:00:00.000",
+      "pubEndDate": "2026-07-31T23:59:59.999",
+      "license": "U.S. Government Public Domain (17 U.S.C. 105)"
+    },
+    {
+      "name": "NVD API 2.0 Snapshot (nvd-2026-08-01-to-09-30)",
+      "file": "nvd-2026-08-01-to-09-30.json",
+      "sha256": "b2ba73c500298dfcaca3327dd0e97a311a3153b367a42568737b53ed90198243",
+      "records": 8000,
+      "pubStartDate": "2026-08-01T00:00:00.000",
+      "pubEndDate": "2026-09-30T23:59:59.999",
+      "license": "U.S. Government Public Domain (17 U.S.C. 105)"
+    },
+    {
+      "name": "MITRE CWE Taxonomy v4.20",
+      "file": "cwec_v4.20.xml.zip",
+      "sha256": "3976f599e5e5200219a3108bb896d06e2a88fbb293369e1883cb423a5e9d7d50",
+      "indexed_entries": 660,
+      "license": "MITRE CWE Terms of Use (free for research/evaluation with attribution)"
+    }
+  ],
+  "hygiene_and_zero_overlap": {
+    "excluded_historical_cves_count": 14856,
+    "official_ctibench_overlaps_quarantined": 6989,
+    "status_breakdown": {
+      "QUARANTINED_REJECTED_CVE": 1356,
+      "QUARANTINED_MULTI_CWE_CONFLICT": 2081,
+      "QUARANTINED_UNSUPPORTED_RARE_CWE_RULE": 820,
+      "QUARANTINED_INSUFFICIENT_MECHANISM_EVIDENCE": 1213,
+      "ACCEPTED_QUALIFIED": 689,
+      "QUARANTINED_PRE_2025_CVE_ID": 721,
+      "QUARANTINED_OFFICIAL_CTIBENCH_OVERLAP": 1564,
+      "QUARANTINED_LEAKAGE_DETECTED": 431,
+      "QUARANTINED_TEXT_SIMILARITY_TO_DEC05": 475,
+      "QUARANTINED_ABSTRACT_OR_DEPRECATED_CWE": 386,
+      "QUARANTINED_MISSING_NUMERIC_CWE": 94,
+      "QUARANTINED_TOO_SHORT_AFTER_SCRUB": 77,
+      "QUARANTINED_HISTORICAL_REPO_OVERLAP": 38,
+      "QUARANTINED_CONCISE_TOO_SHORT": 3,
+      "QUARANTINED_HISTORICAL_VENDOR_PRODUCT_OVERLAP": 8
+    },
+    "independent_leakage_scan_violations": 0,
+    "cross_split_incident_overlap": 0
+  },
+  "split_counts": {
+    "train_incidents": 220,
+    "train_exposures_per_arm": 660,
+    "dev_incidents": 60,
+    "confirm_unqueried_incidents": 243,
+    "checklist_total_pairs": 120,
+    "checklist_invariance_pairs": 60,
+    "checklist_directional_pairs": 60,
+    "checklist_eval_items": 240,
+    "distinct_cwes_train": 32,
+    "distinct_cwes_dev": 30,
+    "distinct_cwes_confirm": 30
+  },
+  "blind_retriever_diagnostics": {
+    "label_access_during_retrieval": false,
+    "candidate_order_randomized_by_query_hash": true,
+    "train_blind_top5_recall": "159/220 (72.3%)",
+    "train_irrel_docs_accidental_hit_rate": "1/220 (0.5%)",
+    "dev_blind_top5_recall": "45/60 (75.0%)",
+    "confirm_blind_top5_recall": "182/243 (74.9%)",
+    "docs_vs_irreldocs_prompt_token_diff_pct": 0.0556
+  },
+  "token_and_truncation_audit": {
+    "Repeat": {
+      "rows": 660,
+      "max_seq_len_cap": 896,
+      "qwen3_truncated_count": 0,
+      "redsage_ins_truncated_count": 0,
+      "qwen3_total_prompt_tokens": 73368,
+      "redsage_ins_total_prompt_tokens": 70728,
+      "total_supervised_target_tokens": 4992,
+      "qwen3_max_seq_tokens": 305,
+      "redsage_ins_max_seq_tokens": 301
+    },
+    "Docs": {
+      "rows": 660,
+      "max_seq_len_cap": 896,
+      "qwen3_truncated_count": 0,
+      "redsage_ins_truncated_count": 0,
+      "qwen3_total_prompt_tokens": 226586,
+      "redsage_ins_total_prompt_tokens": 223946,
+      "total_supervised_target_tokens": 4992,
+      "qwen3_max_seq_tokens": 769,
+      "redsage_ins_max_seq_tokens": 765
+    },
+    "IrrelDocs": {
+      "rows": 660,
+      "max_seq_len_cap": 896,
+      "qwen3_truncated_count": 0,
+      "redsage_ins_truncated_count": 0,
+      "qwen3_total_prompt_tokens": 226712,
+      "redsage_ins_total_prompt_tokens": 224072,
+      "total_supervised_target_tokens": 4992,
+      "qwen3_max_seq_tokens": 752,
+      "redsage_ins_max_seq_tokens": 748
+    }
+  },
+  "cwe_distributions": {
+    "train": {
+      "CWE-22": 23,
+      "CWE-79": 23,
+      "CWE-78": 20,
+      "CWE-639": 20,
+      "CWE-98": 19,
+      "CWE-306": 10,
+      "CWE-502": 9,
+      "CWE-434": 9,
+      "CWE-770": 8,
+      "CWE-125": 8,
+      "CWE-918": 6,
+      "CWE-601": 6,
+      "CWE-295": 6,
+      "CWE-94": 5,
+      "CWE-798": 5,
+      "CWE-862": 5,
+      "CWE-416": 4,
+      "CWE-121": 4,
+      "CWE-89": 4,
+      "CWE-77": 3,
+      "CWE-476": 3,
+      "CWE-863": 3,
+      "CWE-122": 3,
+      "CWE-532": 3,
+      "CWE-347": 3,
+      "CWE-787": 2,
+      "CWE-362": 1,
+      "CWE-190": 1,
+      "CWE-319": 1,
+      "CWE-1333": 1,
+      "CWE-611": 1,
+      "CWE-843": 1
+    },
+    "dev": {
+      "CWE-79": 6,
+      "CWE-22": 6,
+      "CWE-78": 6,
+      "CWE-639": 5,
+      "CWE-306": 3,
+      "CWE-98": 3,
+      "CWE-601": 2,
+      "CWE-770": 2,
+      "CWE-502": 2,
+      "CWE-295": 2,
+      "CWE-434": 2,
+      "CWE-125": 2,
+      "CWE-918": 2,
+      "CWE-319": 1,
+      "CWE-347": 1,
+      "CWE-862": 1,
+      "CWE-89": 1,
+      "CWE-787": 1,
+      "CWE-532": 1,
+      "CWE-843": 1,
+      "CWE-476": 1,
+      "CWE-121": 1,
+      "CWE-863": 1,
+      "CWE-416": 1,
+      "CWE-94": 1,
+      "CWE-362": 1,
+      "CWE-798": 1,
+      "CWE-122": 1,
+      "CWE-611": 1,
+      "CWE-77": 1
+    },
+    "confirm_unqueried": {
+      "CWE-98": 33,
+      "CWE-22": 25,
+      "CWE-79": 25,
+      "CWE-639": 22,
+      "CWE-78": 22,
+      "CWE-306": 11,
+      "CWE-434": 11,
+      "CWE-502": 11,
+      "CWE-125": 8,
+      "CWE-770": 8,
+      "CWE-601": 7,
+      "CWE-862": 6,
+      "CWE-416": 5,
+      "CWE-918": 5,
+      "CWE-94": 5,
+      "CWE-798": 5,
+      "CWE-295": 5,
+      "CWE-121": 4,
+      "CWE-89": 4,
+      "CWE-863": 4,
+      "CWE-77": 3,
+      "CWE-532": 3,
+      "CWE-122": 2,
+      "CWE-476": 2,
+      "CWE-347": 2,
+      "CWE-319": 1,
+      "CWE-787": 1,
+      "CWE-843": 1,
+      "CWE-362": 1,
+      "CWE-611": 1
+    }
+  },
+  "artifacts": {
+    "train_incidents": {
+      "path": "<local-work-dir>/dec06-stage-c-2x2-workshop/formal_data/train-incidents.jsonl",
+      "rows": 220,
+      "sha256": "58b9932d7c7b25178ada47a1285d7bf4ba4604619110e8cbd793b266450d1ca3"
+    },
+    "dev_incidents": {
+      "path": "<local-work-dir>/dec06-stage-c-2x2-workshop/formal_data/dev-incidents.jsonl",
+      "rows": 60,
+      "sha256": "7630f40918be92511bf9168d73fbefc76273d1b33d8a870d1d962fc27a8b9f86"
+    },
+    "confirm_incidents": {
+      "path": "<local-work-dir>/dec06-stage-c-2x2-workshop/formal_data/confirm-incidents.jsonl",
+      "rows": 243,
+      "sha256": "b71b7a7934f9de09a65f7046ce3170a4648f42b548936c6db23050fdce5f352a"
+    },
+    "train_Repeat": {
+      "path": "<local-work-dir>/dec06-stage-c-2x2-workshop/formal_data/train-Repeat.jsonl",
+      "rows": 660,
+      "sha256": "af95fd412d6051862ab500cf4d55c98f0a72abff625060ca41535c0facde7315"
+    },
+    "train_Docs": {
+      "path": "<local-work-dir>/dec06-stage-c-2x2-workshop/formal_data/train-Docs.jsonl",
+      "rows": 660,
+      "sha256": "a606c8566decadf990a97faaf69a6eaa54b7a3d98023640055406fc1bd692902"
+    },
+    "train_IrrelDocs": {
+      "path": "<local-work-dir>/dec06-stage-c-2x2-workshop/formal_data/train-IrrelDocs.jsonl",
+      "rows": 660,
+      "sha256": "bb49fbfd831b1f70e158b258872f08df2317e4ee6adab4ceb323c9fec978e158"
+    },
+    "dev_eval": {
+      "path": "<local-work-dir>/dec06-stage-c-2x2-workshop/formal_data/dev-eval.jsonl",
+      "rows": 60,
+      "sha256": "d3a3f3816b029e2db7f6579fd84724e2f2e690b5bf85251dd1feb17c832de186"
+    },
+    "confirm_eval": {
+      "path": "<local-work-dir>/dec06-stage-c-2x2-workshop/formal_data/confirm-eval.jsonl",
+      "rows": 243,
+      "sha256": "7cb2b49f56d9c6fed6aababee9731399a9d21e61a6ad2e236e5a05880b5e93a4"
+    },
+    "checklist_pairs": {
+      "path": "<local-work-dir>/dec06-stage-c-2x2-workshop/formal_data/checklist-pairs.jsonl",
+      "rows": 120,
+      "sha256": "5d9c55cf6b1bbcf3e7b872f010ab0ef46f9d7bcd74d621831c63202ff33e754c"
+    },
+    "checklist_eval_items": {
+      "path": "<local-work-dir>/dec06-stage-c-2x2-workshop/formal_data/checklist-eval-items.jsonl",
+      "rows": 240,
+      "sha256": "2e789b48cf0d05485d3e4f64fa9e9eb07d400160bb042a9044991e426b053c7b"
+    }
+  },
+  "build_seconds": 19.323
+}

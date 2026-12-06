@@ -1,0 +1,1438 @@
+{
+  "study": "Stage A Offline Error & Counterexample Audit on 2,127 Shared State-2 Items",
+  "generated_at": "2026-12-06",
+  "bootstrap_replicates": 10000,
+  "headline_cohorts": {
+    "shared_state2_2127": {
+      "n_items": 2127,
+      "n_tools": 1072,
+      "RedSage-K-SFT": {
+        "repaired": 365,
+        "pct": 17.16
+      },
+      "Options-3407": {
+        "repaired": 80,
+        "pct": 3.76
+      },
+      "Options-3409": {
+        "repaired": 81,
+        "pct": 3.81
+      },
+      "comparisons": {
+        "RedSage-K-SFT_minus_Options-3407": {
+          "both_repaired": 44,
+          "redsage_only_repaired": 321,
+          "options_only_repaired": 36,
+          "neither_repaired": 1726,
+          "net_item_advantage": 285,
+          "delta_pp": 13.4,
+          "exact_mcnemar_two_sided_p": 2.6119991499110772e-58,
+          "n_tool_clusters": 1072,
+          "cluster_se_pp": 0.9958,
+          "cluster_boot_95ci_pp": [
+            11.45,
+            15.38
+          ]
+        },
+        "RedSage-K-SFT_minus_Options-3409": {
+          "both_repaired": 47,
+          "redsage_only_repaired": 318,
+          "options_only_repaired": 34,
+          "neither_repaired": 1728,
+          "net_item_advantage": 284,
+          "delta_pp": 13.35,
+          "exact_mcnemar_two_sided_p": 6.085298462704027e-59,
+          "n_tool_clusters": 1072,
+          "cluster_se_pp": 0.988,
+          "cluster_boot_95ci_pp": [
+            11.5,
+            15.32
+          ]
+        }
+      }
+    },
+    "matched_initial_f1_1156": {
+      "n_items": 1156,
+      "n_tools": 753,
+      "RedSage-K-SFT": {
+        "repaired": 242,
+        "pct": 20.93
+      },
+      "Options-3407": {
+        "repaired": 52,
+        "pct": 4.5
+      },
+      "Options-3409": {
+        "repaired": 53,
+        "pct": 4.58
+      },
+      "comparisons": {
+        "RedSage-K-SFT_minus_Options-3407": {
+          "both_repaired": 34,
+          "redsage_only_repaired": 208,
+          "options_only_repaired": 18,
+          "neither_repaired": 896,
+          "net_item_advantage": 190,
+          "delta_pp": 16.44,
+          "exact_mcnemar_two_sided_p": 3.739692525237447e-42,
+          "n_tool_clusters": 753,
+          "cluster_se_pp": 1.4535,
+          "cluster_boot_95ci_pp": [
+            13.55,
+            19.36
+          ]
+        },
+        "RedSage-K-SFT_minus_Options-3409": {
+          "both_repaired": 36,
+          "redsage_only_repaired": 206,
+          "options_only_repaired": 17,
+          "neither_repaired": 897,
+          "net_item_advantage": 189,
+          "delta_pp": 16.35,
+          "exact_mcnemar_two_sided_p": 2.0267871128529346e-42,
+          "n_tool_clusters": 753,
+          "cluster_se_pp": 1.438,
+          "cluster_boot_95ci_pp": [
+            13.56,
+            19.18
+          ]
+        }
+      }
+    },
+    "shared_state3_retention_694": {
+      "n_items": 694,
+      "n_tools": 493,
+      "RedSage-K-SFT": {
+        "repaired": 643,
+        "pct": 92.65
+      },
+      "Options-3407": {
+        "repaired": 658,
+        "pct": 94.81
+      },
+      "Options-3409": {
+        "repaired": 656,
+        "pct": 94.52
+      },
+      "comparisons": {
+        "RedSage-K-SFT_minus_Options-3407": {
+          "both_repaired": 615,
+          "redsage_only_repaired": 28,
+          "options_only_repaired": 43,
+          "neither_repaired": 8,
+          "net_item_advantage": -15,
+          "delta_pp": -2.16,
+          "exact_mcnemar_two_sided_p": 0.09592363141082272,
+          "n_tool_clusters": 493,
+          "cluster_se_pp": 1.2626,
+          "cluster_boot_95ci_pp": [
+            -4.69,
+            0.29
+          ]
+        },
+        "RedSage-K-SFT_minus_Options-3409": {
+          "both_repaired": 614,
+          "redsage_only_repaired": 29,
+          "options_only_repaired": 42,
+          "neither_repaired": 9,
+          "net_item_advantage": -13,
+          "delta_pp": -1.87,
+          "exact_mcnemar_two_sided_p": 0.15391276932645453,
+          "n_tool_clusters": 493,
+          "cluster_se_pp": 1.2631,
+          "cluster_boot_95ci_pp": [
+            -4.34,
+            0.58
+          ]
+        }
+      }
+    }
+  },
+  "stratified_2127_by_joint_pre_error": {
+    "opt_loss_only": {
+      "n_items": 630,
+      "n_tools": 430,
+      "RedSage-K-SFT": {
+        "repaired": 194,
+        "pct": 30.79
+      },
+      "Options-3407": {
+        "repaired": 47,
+        "pct": 7.46
+      },
+      "Options-3409": {
+        "repaired": 45,
+        "pct": 7.14
+      },
+      "comparisons": {
+        "RedSage-K-SFT_minus_Options-3407": {
+          "both_repaired": 30,
+          "redsage_only_repaired": 164,
+          "options_only_repaired": 17,
+          "neither_repaired": 419,
+          "net_item_advantage": 147,
+          "delta_pp": 23.33,
+          "exact_mcnemar_two_sided_p": 2.2605436756084114e-31,
+          "n_tool_clusters": 430,
+          "cluster_se_pp": 2.2662,
+          "cluster_boot_95ci_pp": [
+            19.06,
+            27.88
+          ]
+        },
+        "RedSage-K-SFT_minus_Options-3409": {
+          "both_repaired": 30,
+          "redsage_only_repaired": 164,
+          "options_only_repaired": 15,
+          "neither_repaired": 421,
+          "net_item_advantage": 149,
+          "delta_pp": 23.65,
+          "exact_mcnemar_two_sided_p": 7.449301288142504e-33,
+          "n_tool_clusters": 430,
+          "cluster_se_pp": 2.2217,
+          "cluster_boot_95ci_pp": [
+            19.26,
+            28.08
+          ]
+        }
+      }
+    },
+    "both_loss": {
+      "n_items": 1114,
+      "n_tools": 687,
+      "RedSage-K-SFT": {
+        "repaired": 95,
+        "pct": 8.53
+      },
+      "Options-3407": {
+        "repaired": 17,
+        "pct": 1.53
+      },
+      "Options-3409": {
+        "repaired": 18,
+        "pct": 1.62
+      },
+      "comparisons": {
+        "RedSage-K-SFT_minus_Options-3407": {
+          "both_repaired": 6,
+          "redsage_only_repaired": 89,
+          "options_only_repaired": 11,
+          "neither_repaired": 1008,
+          "net_item_advantage": 78,
+          "delta_pp": 7.0,
+          "exact_mcnemar_two_sided_p": 2.5408533354923175e-16,
+          "n_tool_clusters": 687,
+          "cluster_se_pp": 0.9337,
+          "cluster_boot_95ci_pp": [
+            5.27,
+            8.87
+          ]
+        },
+        "RedSage-K-SFT_minus_Options-3409": {
+          "both_repaired": 8,
+          "redsage_only_repaired": 87,
+          "options_only_repaired": 10,
+          "neither_repaired": 1009,
+          "net_item_advantage": 77,
+          "delta_pp": 6.91,
+          "exact_mcnemar_two_sided_p": 1.7877527700123057e-16,
+          "n_tool_clusters": 687,
+          "cluster_se_pp": 0.9205,
+          "cluster_boot_95ci_pp": [
+            5.14,
+            8.74
+          ]
+        }
+      }
+    },
+    "pos_loss_only": {
+      "n_items": 26,
+      "n_tools": 23,
+      "RedSage-K-SFT": {
+        "repaired": 8,
+        "pct": 30.77
+      },
+      "Options-3407": {
+        "repaired": 0,
+        "pct": 0.0
+      },
+      "Options-3409": {
+        "repaired": 0,
+        "pct": 0.0
+      },
+      "comparisons": {
+        "RedSage-K-SFT_minus_Options-3407": {
+          "both_repaired": 0,
+          "redsage_only_repaired": 8,
+          "options_only_repaired": 0,
+          "neither_repaired": 18,
+          "net_item_advantage": 8,
+          "delta_pp": 30.77,
+          "exact_mcnemar_two_sided_p": 0.007812500000000002,
+          "n_tool_clusters": 23,
+          "cluster_se_pp": 8.1171,
+          "cluster_boot_95ci_pp": [
+            15.38,
+            46.15
+          ]
+        },
+        "RedSage-K-SFT_minus_Options-3409": {
+          "both_repaired": 0,
+          "redsage_only_repaired": 8,
+          "options_only_repaired": 0,
+          "neither_repaired": 18,
+          "net_item_advantage": 8,
+          "delta_pp": 30.77,
+          "exact_mcnemar_two_sided_p": 0.007812500000000002,
+          "n_tool_clusters": 23,
+          "cluster_se_pp": 8.1171,
+          "cluster_boot_95ci_pp": [
+            15.38,
+            46.43
+          ]
+        }
+      }
+    },
+    "submetrics_1_em_0": {
+      "n_items": 1,
+      "n_tools": 1,
+      "RedSage-K-SFT": {
+        "repaired": 0,
+        "pct": 0.0
+      },
+      "Options-3407": {
+        "repaired": 0,
+        "pct": 0.0
+      },
+      "Options-3409": {
+        "repaired": 0,
+        "pct": 0.0
+      },
+      "comparisons": {
+        "RedSage-K-SFT_minus_Options-3407": {
+          "both_repaired": 0,
+          "redsage_only_repaired": 0,
+          "options_only_repaired": 0,
+          "neither_repaired": 1,
+          "net_item_advantage": 0,
+          "delta_pp": 0.0,
+          "exact_mcnemar_two_sided_p": 1.0,
+          "n_tool_clusters": 1,
+          "cluster_se_pp": 0.0,
+          "cluster_boot_95ci_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "RedSage-K-SFT_minus_Options-3409": {
+          "both_repaired": 0,
+          "redsage_only_repaired": 0,
+          "options_only_repaired": 0,
+          "neither_repaired": 1,
+          "net_item_advantage": 0,
+          "delta_pp": 0.0,
+          "exact_mcnemar_two_sided_p": 1.0,
+          "n_tool_clusters": 1,
+          "cluster_se_pp": 0.0,
+          "cluster_boot_95ci_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "discordant_bases": {
+      "n_items": 356,
+      "n_tools": 298,
+      "RedSage-K-SFT": {
+        "repaired": 68,
+        "pct": 19.1
+      },
+      "Options-3407": {
+        "repaired": 16,
+        "pct": 4.49
+      },
+      "Options-3409": {
+        "repaired": 18,
+        "pct": 5.06
+      },
+      "comparisons": {
+        "RedSage-K-SFT_minus_Options-3407": {
+          "both_repaired": 8,
+          "redsage_only_repaired": 60,
+          "options_only_repaired": 8,
+          "neither_repaired": 280,
+          "net_item_advantage": 52,
+          "delta_pp": 14.61,
+          "exact_mcnemar_two_sided_p": 5.747760931486606e-11,
+          "n_tool_clusters": 298,
+          "cluster_se_pp": 2.2007,
+          "cluster_boot_95ci_pp": [
+            10.34,
+            19.08
+          ]
+        },
+        "RedSage-K-SFT_minus_Options-3409": {
+          "both_repaired": 9,
+          "redsage_only_repaired": 59,
+          "options_only_repaired": 9,
+          "neither_repaired": 279,
+          "net_item_advantage": 50,
+          "delta_pp": 14.04,
+          "exact_mcnemar_two_sided_p": 3.914123197106845e-10,
+          "n_tool_clusters": 298,
+          "cluster_se_pp": 2.215,
+          "cluster_boot_95ci_pp": [
+            9.76,
+            18.41
+          ]
+        }
+      }
+    }
+  },
+  "stratified_1156_by_exact_matched_pre_error": {
+    "opt_loss_only": {
+      "n_items": 522,
+      "n_tools": 371,
+      "RedSage-K-SFT": {
+        "repaired": 178,
+        "pct": 34.1
+      },
+      "Options-3407": {
+        "repaired": 43,
+        "pct": 8.24
+      },
+      "Options-3409": {
+        "repaired": 42,
+        "pct": 8.05
+      },
+      "comparisons": {
+        "RedSage-K-SFT_minus_Options-3407": {
+          "both_repaired": 29,
+          "redsage_only_repaired": 149,
+          "options_only_repaired": 14,
+          "neither_repaired": 330,
+          "net_item_advantage": 135,
+          "delta_pp": 25.86,
+          "exact_mcnemar_two_sided_p": 1.137933626511797e-29,
+          "n_tool_clusters": 371,
+          "cluster_se_pp": 2.588,
+          "cluster_boot_95ci_pp": [
+            20.88,
+            30.93
+          ]
+        },
+        "RedSage-K-SFT_minus_Options-3409": {
+          "both_repaired": 29,
+          "redsage_only_repaired": 149,
+          "options_only_repaired": 13,
+          "neither_repaired": 331,
+          "net_item_advantage": 136,
+          "delta_pp": 26.05,
+          "exact_mcnemar_two_sided_p": 1.9406055016484696e-30,
+          "n_tool_clusters": 371,
+          "cluster_se_pp": 2.5397,
+          "cluster_boot_95ci_pp": [
+            21.17,
+            31.02
+          ]
+        }
+      }
+    },
+    "both_loss": {
+      "n_items": 610,
+      "n_tools": 446,
+      "RedSage-K-SFT": {
+        "repaired": 58,
+        "pct": 9.51
+      },
+      "Options-3407": {
+        "repaired": 9,
+        "pct": 1.48
+      },
+      "Options-3409": {
+        "repaired": 11,
+        "pct": 1.8
+      },
+      "comparisons": {
+        "RedSage-K-SFT_minus_Options-3407": {
+          "both_repaired": 5,
+          "redsage_only_repaired": 53,
+          "options_only_repaired": 4,
+          "neither_repaired": 548,
+          "net_item_advantage": 49,
+          "delta_pp": 8.03,
+          "exact_mcnemar_two_sided_p": 5.910882894255584e-12,
+          "n_tool_clusters": 446,
+          "cluster_se_pp": 1.2564,
+          "cluster_boot_95ci_pp": [
+            5.7,
+            10.59
+          ]
+        },
+        "RedSage-K-SFT_minus_Options-3409": {
+          "both_repaired": 7,
+          "redsage_only_repaired": 51,
+          "options_only_repaired": 4,
+          "neither_repaired": 548,
+          "net_item_advantage": 47,
+          "delta_pp": 7.7,
+          "exact_mcnemar_two_sided_p": 2.0474233419776178e-11,
+          "n_tool_clusters": 446,
+          "cluster_se_pp": 1.2373,
+          "cluster_boot_95ci_pp": [
+            5.31,
+            10.26
+          ]
+        }
+      }
+    },
+    "pos_loss_only": {
+      "n_items": 23,
+      "n_tools": 21,
+      "RedSage-K-SFT": {
+        "repaired": 6,
+        "pct": 26.09
+      },
+      "Options-3407": {
+        "repaired": 0,
+        "pct": 0.0
+      },
+      "Options-3409": {
+        "repaired": 0,
+        "pct": 0.0
+      },
+      "comparisons": {
+        "RedSage-K-SFT_minus_Options-3407": {
+          "both_repaired": 0,
+          "redsage_only_repaired": 6,
+          "options_only_repaired": 0,
+          "neither_repaired": 17,
+          "net_item_advantage": 6,
+          "delta_pp": 26.09,
+          "exact_mcnemar_two_sided_p": 0.031250000000000014,
+          "n_tool_clusters": 21,
+          "cluster_se_pp": 8.5274,
+          "cluster_boot_95ci_pp": [
+            9.52,
+            42.31
+          ]
+        },
+        "RedSage-K-SFT_minus_Options-3409": {
+          "both_repaired": 0,
+          "redsage_only_repaired": 6,
+          "options_only_repaired": 0,
+          "neither_repaired": 17,
+          "net_item_advantage": 6,
+          "delta_pp": 26.09,
+          "exact_mcnemar_two_sided_p": 0.031250000000000014,
+          "n_tool_clusters": 21,
+          "cluster_se_pp": 8.5274,
+          "cluster_boot_95ci_pp": [
+            9.09,
+            42.86
+          ]
+        }
+      }
+    },
+    "submetrics_1_em_0": {
+      "n_items": 1,
+      "n_tools": 1,
+      "RedSage-K-SFT": {
+        "repaired": 0,
+        "pct": 0.0
+      },
+      "Options-3407": {
+        "repaired": 0,
+        "pct": 0.0
+      },
+      "Options-3409": {
+        "repaired": 0,
+        "pct": 0.0
+      },
+      "comparisons": {
+        "RedSage-K-SFT_minus_Options-3407": {
+          "both_repaired": 0,
+          "redsage_only_repaired": 0,
+          "options_only_repaired": 0,
+          "neither_repaired": 1,
+          "net_item_advantage": 0,
+          "delta_pp": 0.0,
+          "exact_mcnemar_two_sided_p": 1.0,
+          "n_tool_clusters": 1,
+          "cluster_se_pp": 0.0,
+          "cluster_boot_95ci_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "RedSage-K-SFT_minus_Options-3409": {
+          "both_repaired": 0,
+          "redsage_only_repaired": 0,
+          "options_only_repaired": 0,
+          "neither_repaired": 1,
+          "net_item_advantage": 0,
+          "delta_pp": 0.0,
+          "exact_mcnemar_two_sided_p": 1.0,
+          "n_tool_clusters": 1,
+          "cluster_se_pp": 0.0,
+          "cluster_boot_95ci_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "stratified_2127_by_base_pre_error": {
+    "opt_loss_only": {
+      "n_items": 773,
+      "n_tools": 505,
+      "RedSage-K-SFT": {
+        "repaired": 224,
+        "pct": 28.98
+      },
+      "Options-3407": {
+        "repaired": 56,
+        "pct": 7.24
+      },
+      "Options-3409": {
+        "repaired": 55,
+        "pct": 7.12
+      },
+      "comparisons": {
+        "RedSage-K-SFT_minus_Options-3407": {
+          "both_repaired": 36,
+          "redsage_only_repaired": 188,
+          "options_only_repaired": 20,
+          "neither_repaired": 529,
+          "net_item_advantage": 168,
+          "delta_pp": 21.73,
+          "exact_mcnemar_two_sided_p": 1.997352459617276e-35,
+          "n_tool_clusters": 505,
+          "cluster_se_pp": 1.9796,
+          "cluster_boot_95ci_pp": [
+            17.97,
+            25.67
+          ]
+        },
+        "RedSage-K-SFT_minus_Options-3409": {
+          "both_repaired": 36,
+          "redsage_only_repaired": 188,
+          "options_only_repaired": 19,
+          "neither_repaired": 530,
+          "net_item_advantage": 169,
+          "delta_pp": 21.86,
+          "exact_mcnemar_two_sided_p": 3.81865709928368e-36,
+          "n_tool_clusters": 505,
+          "cluster_se_pp": 1.9535,
+          "cluster_boot_95ci_pp": [
+            17.99,
+            25.69
+          ]
+        }
+      }
+    },
+    "both_loss": {
+      "n_items": 1296,
+      "n_tools": 772,
+      "RedSage-K-SFT": {
+        "repaired": 122,
+        "pct": 9.41
+      },
+      "Options-3407": {
+        "repaired": 22,
+        "pct": 1.7
+      },
+      "Options-3409": {
+        "repaired": 23,
+        "pct": 1.77
+      },
+      "comparisons": {
+        "RedSage-K-SFT_minus_Options-3407": {
+          "both_repaired": 7,
+          "redsage_only_repaired": 115,
+          "options_only_repaired": 15,
+          "neither_repaired": 1159,
+          "net_item_advantage": 100,
+          "delta_pp": 7.72,
+          "exact_mcnemar_two_sided_p": 2.848560580320778e-20,
+          "n_tool_clusters": 772,
+          "cluster_se_pp": 0.9092,
+          "cluster_boot_95ci_pp": [
+            5.94,
+            9.55
+          ]
+        },
+        "RedSage-K-SFT_minus_Options-3409": {
+          "both_repaired": 9,
+          "redsage_only_repaired": 113,
+          "options_only_repaired": 14,
+          "neither_repaired": 1160,
+          "net_item_advantage": 99,
+          "delta_pp": 7.64,
+          "exact_mcnemar_two_sided_p": 2.072390949180932e-20,
+          "n_tool_clusters": 772,
+          "cluster_se_pp": 0.8991,
+          "cluster_boot_95ci_pp": [
+            5.92,
+            9.43
+          ]
+        }
+      }
+    },
+    "pos_loss_only": {
+      "n_items": 55,
+      "n_tools": 44,
+      "RedSage-K-SFT": {
+        "repaired": 18,
+        "pct": 32.73
+      },
+      "Options-3407": {
+        "repaired": 2,
+        "pct": 3.64
+      },
+      "Options-3409": {
+        "repaired": 3,
+        "pct": 5.45
+      },
+      "comparisons": {
+        "RedSage-K-SFT_minus_Options-3407": {
+          "both_repaired": 1,
+          "redsage_only_repaired": 17,
+          "options_only_repaired": 1,
+          "neither_repaired": 36,
+          "net_item_advantage": 16,
+          "delta_pp": 29.09,
+          "exact_mcnemar_two_sided_p": 0.0001449584960937499,
+          "n_tool_clusters": 44,
+          "cluster_se_pp": 6.3635,
+          "cluster_boot_95ci_pp": [
+            17.24,
+            41.67
+          ]
+        },
+        "RedSage-K-SFT_minus_Options-3409": {
+          "both_repaired": 2,
+          "redsage_only_repaired": 16,
+          "options_only_repaired": 1,
+          "neither_repaired": 36,
+          "net_item_advantage": 15,
+          "delta_pp": 27.27,
+          "exact_mcnemar_two_sided_p": 0.0002746582031249999,
+          "n_tool_clusters": 44,
+          "cluster_se_pp": 6.4193,
+          "cluster_boot_95ci_pp": [
+            15.09,
+            40.0
+          ]
+        }
+      }
+    },
+    "submetrics_1_em_0": {
+      "n_items": 3,
+      "n_tools": 3,
+      "RedSage-K-SFT": {
+        "repaired": 1,
+        "pct": 33.33
+      },
+      "Options-3407": {
+        "repaired": 0,
+        "pct": 0.0
+      },
+      "Options-3409": {
+        "repaired": 0,
+        "pct": 0.0
+      },
+      "comparisons": {
+        "RedSage-K-SFT_minus_Options-3407": {
+          "both_repaired": 0,
+          "redsage_only_repaired": 1,
+          "options_only_repaired": 0,
+          "neither_repaired": 2,
+          "net_item_advantage": 1,
+          "delta_pp": 33.33,
+          "exact_mcnemar_two_sided_p": 1.0,
+          "n_tool_clusters": 3,
+          "cluster_se_pp": 33.3333,
+          "cluster_boot_95ci_pp": [
+            0.0,
+            100.0
+          ]
+        },
+        "RedSage-K-SFT_minus_Options-3409": {
+          "both_repaired": 0,
+          "redsage_only_repaired": 1,
+          "options_only_repaired": 0,
+          "neither_repaired": 2,
+          "net_item_advantage": 1,
+          "delta_pp": 33.33,
+          "exact_mcnemar_two_sided_p": 1.0,
+          "n_tool_clusters": 3,
+          "cluster_se_pp": 33.3333,
+          "cluster_boot_95ci_pp": [
+            0.0,
+            100.0
+          ]
+        }
+      }
+    }
+  },
+  "stratified_2127_by_redsage_ins_pre_error": {
+    "opt_loss_only": {
+      "n_items": 800,
+      "n_tools": 536,
+      "RedSage-K-SFT": {
+        "repaired": 221,
+        "pct": 27.62
+      },
+      "Options-3407": {
+        "repaired": 51,
+        "pct": 6.38
+      },
+      "Options-3409": {
+        "repaired": 49,
+        "pct": 6.12
+      },
+      "comparisons": {
+        "RedSage-K-SFT_minus_Options-3407": {
+          "both_repaired": 30,
+          "redsage_only_repaired": 191,
+          "options_only_repaired": 21,
+          "neither_repaired": 558,
+          "net_item_advantage": 170,
+          "delta_pp": 21.25,
+          "exact_mcnemar_two_sided_p": 1.708327094656862e-35,
+          "n_tool_clusters": 536,
+          "cluster_se_pp": 1.9561,
+          "cluster_boot_95ci_pp": [
+            17.4,
+            25.12
+          ]
+        },
+        "RedSage-K-SFT_minus_Options-3409": {
+          "both_repaired": 30,
+          "redsage_only_repaired": 191,
+          "options_only_repaired": 19,
+          "neither_repaired": 560,
+          "net_item_advantage": 172,
+          "delta_pp": 21.5,
+          "exact_mcnemar_two_sided_p": 6.342404622181512e-37,
+          "n_tool_clusters": 536,
+          "cluster_se_pp": 1.9255,
+          "cluster_boot_95ci_pp": [
+            17.73,
+            25.26
+          ]
+        }
+      }
+    },
+    "both_loss": {
+      "n_items": 1272,
+      "n_tools": 760,
+      "RedSage-K-SFT": {
+        "repaired": 130,
+        "pct": 10.22
+      },
+      "Options-3407": {
+        "repaired": 27,
+        "pct": 2.12
+      },
+      "Options-3409": {
+        "repaired": 30,
+        "pct": 2.36
+      },
+      "comparisons": {
+        "RedSage-K-SFT_minus_Options-3407": {
+          "both_repaired": 12,
+          "redsage_only_repaired": 118,
+          "options_only_repaired": 15,
+          "neither_repaired": 1127,
+          "net_item_advantage": 103,
+          "delta_pp": 8.1,
+          "exact_mcnemar_two_sided_p": 5.094764728491517e-21,
+          "n_tool_clusters": 760,
+          "cluster_se_pp": 0.9375,
+          "cluster_boot_95ci_pp": [
+            6.29,
+            9.95
+          ]
+        },
+        "RedSage-K-SFT_minus_Options-3409": {
+          "both_repaired": 15,
+          "redsage_only_repaired": 115,
+          "options_only_repaired": 15,
+          "neither_repaired": 1127,
+          "net_item_advantage": 100,
+          "delta_pp": 7.86,
+          "exact_mcnemar_two_sided_p": 2.848560580320778e-20,
+          "n_tool_clusters": 760,
+          "cluster_se_pp": 0.9292,
+          "cluster_boot_95ci_pp": [
+            6.08,
+            9.68
+          ]
+        }
+      }
+    },
+    "pos_loss_only": {
+      "n_items": 50,
+      "n_tools": 42,
+      "RedSage-K-SFT": {
+        "repaired": 14,
+        "pct": 28.0
+      },
+      "Options-3407": {
+        "repaired": 2,
+        "pct": 4.0
+      },
+      "Options-3409": {
+        "repaired": 2,
+        "pct": 4.0
+      },
+      "comparisons": {
+        "RedSage-K-SFT_minus_Options-3407": {
+          "both_repaired": 2,
+          "redsage_only_repaired": 12,
+          "options_only_repaired": 0,
+          "neither_repaired": 36,
+          "net_item_advantage": 12,
+          "delta_pp": 24.0,
+          "exact_mcnemar_two_sided_p": 0.0004882812500000003,
+          "n_tool_clusters": 42,
+          "cluster_se_pp": 5.366,
+          "cluster_boot_95ci_pp": [
+            13.46,
+            34.04
+          ]
+        },
+        "RedSage-K-SFT_minus_Options-3409": {
+          "both_repaired": 2,
+          "redsage_only_repaired": 12,
+          "options_only_repaired": 0,
+          "neither_repaired": 36,
+          "net_item_advantage": 12,
+          "delta_pp": 24.0,
+          "exact_mcnemar_two_sided_p": 0.0004882812500000003,
+          "n_tool_clusters": 42,
+          "cluster_se_pp": 5.366,
+          "cluster_boot_95ci_pp": [
+            13.46,
+            34.55
+          ]
+        }
+      }
+    },
+    "submetrics_1_em_0": {
+      "n_items": 5,
+      "n_tools": 3,
+      "RedSage-K-SFT": {
+        "repaired": 0,
+        "pct": 0.0
+      },
+      "Options-3407": {
+        "repaired": 0,
+        "pct": 0.0
+      },
+      "Options-3409": {
+        "repaired": 0,
+        "pct": 0.0
+      },
+      "comparisons": {
+        "RedSage-K-SFT_minus_Options-3407": {
+          "both_repaired": 0,
+          "redsage_only_repaired": 0,
+          "options_only_repaired": 0,
+          "neither_repaired": 5,
+          "net_item_advantage": 0,
+          "delta_pp": 0.0,
+          "exact_mcnemar_two_sided_p": 1.0,
+          "n_tool_clusters": 3,
+          "cluster_se_pp": 0.0,
+          "cluster_boot_95ci_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "RedSage-K-SFT_minus_Options-3409": {
+          "both_repaired": 0,
+          "redsage_only_repaired": 0,
+          "options_only_repaired": 0,
+          "neither_repaired": 5,
+          "net_item_advantage": 0,
+          "delta_pp": 0.0,
+          "exact_mcnemar_two_sided_p": 1.0,
+          "n_tool_clusters": 3,
+          "cluster_se_pp": 0.0,
+          "cluster_boot_95ci_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "scorer_and_truncation_hygiene": {
+    "excluded_pkg_subtool_56_global_count": 56,
+    "excluded_any_truncated_global_count": 120,
+    "shared_s2_excluding_pkg_subtool": {
+      "n_items": 2127,
+      "n_tools": 1072,
+      "RedSage-K-SFT": {
+        "repaired": 365,
+        "pct": 17.16
+      },
+      "Options-3407": {
+        "repaired": 80,
+        "pct": 3.76
+      },
+      "Options-3409": {
+        "repaired": 81,
+        "pct": 3.81
+      },
+      "comparisons": {
+        "RedSage-K-SFT_minus_Options-3407": {
+          "both_repaired": 44,
+          "redsage_only_repaired": 321,
+          "options_only_repaired": 36,
+          "neither_repaired": 1726,
+          "net_item_advantage": 285,
+          "delta_pp": 13.4,
+          "exact_mcnemar_two_sided_p": 2.6119991499110772e-58,
+          "n_tool_clusters": 1072,
+          "cluster_se_pp": 0.9958,
+          "cluster_boot_95ci_pp": [
+            11.51,
+            15.41
+          ]
+        },
+        "RedSage-K-SFT_minus_Options-3409": {
+          "both_repaired": 47,
+          "redsage_only_repaired": 318,
+          "options_only_repaired": 34,
+          "neither_repaired": 1728,
+          "net_item_advantage": 284,
+          "delta_pp": 13.35,
+          "exact_mcnemar_two_sided_p": 6.085298462704027e-59,
+          "n_tool_clusters": 1072,
+          "cluster_se_pp": 0.988,
+          "cluster_boot_95ci_pp": [
+            11.4,
+            15.35
+          ]
+        }
+      }
+    },
+    "shared_s2_excluding_any_truncated": {
+      "n_items": 2117,
+      "n_tools": 1069,
+      "RedSage-K-SFT": {
+        "repaired": 365,
+        "pct": 17.24
+      },
+      "Options-3407": {
+        "repaired": 80,
+        "pct": 3.78
+      },
+      "Options-3409": {
+        "repaired": 81,
+        "pct": 3.83
+      },
+      "comparisons": {
+        "RedSage-K-SFT_minus_Options-3407": {
+          "both_repaired": 44,
+          "redsage_only_repaired": 321,
+          "options_only_repaired": 36,
+          "neither_repaired": 1716,
+          "net_item_advantage": 285,
+          "delta_pp": 13.46,
+          "exact_mcnemar_two_sided_p": 2.6119991499110772e-58,
+          "n_tool_clusters": 1069,
+          "cluster_se_pp": 0.9999,
+          "cluster_boot_95ci_pp": [
+            11.54,
+            15.44
+          ]
+        },
+        "RedSage-K-SFT_minus_Options-3409": {
+          "both_repaired": 47,
+          "redsage_only_repaired": 318,
+          "options_only_repaired": 34,
+          "neither_repaired": 1718,
+          "net_item_advantage": 284,
+          "delta_pp": 13.42,
+          "exact_mcnemar_two_sided_p": 6.085298462704027e-59,
+          "n_tool_clusters": 1069,
+          "cluster_se_pp": 0.9921,
+          "cluster_boot_95ci_pp": [
+            11.51,
+            15.35
+          ]
+        }
+      }
+    },
+    "shared_s2_excluding_both": {
+      "n_items": 2117,
+      "n_tools": 1069,
+      "RedSage-K-SFT": {
+        "repaired": 365,
+        "pct": 17.24
+      },
+      "Options-3407": {
+        "repaired": 80,
+        "pct": 3.78
+      },
+      "Options-3409": {
+        "repaired": 81,
+        "pct": 3.83
+      },
+      "comparisons": {
+        "RedSage-K-SFT_minus_Options-3407": {
+          "both_repaired": 44,
+          "redsage_only_repaired": 321,
+          "options_only_repaired": 36,
+          "neither_repaired": 1716,
+          "net_item_advantage": 285,
+          "delta_pp": 13.46,
+          "exact_mcnemar_two_sided_p": 2.6119991499110772e-58,
+          "n_tool_clusters": 1069,
+          "cluster_se_pp": 0.9999,
+          "cluster_boot_95ci_pp": [
+            11.51,
+            15.43
+          ]
+        },
+        "RedSage-K-SFT_minus_Options-3409": {
+          "both_repaired": 47,
+          "redsage_only_repaired": 318,
+          "options_only_repaired": 34,
+          "neither_repaired": 1718,
+          "net_item_advantage": 284,
+          "delta_pp": 13.42,
+          "exact_mcnemar_two_sided_p": 6.085298462704027e-59,
+          "n_tool_clusters": 1069,
+          "cluster_se_pp": 0.9921,
+          "cluster_boot_95ci_pp": [
+            11.52,
+            15.36
+          ]
+        }
+      }
+    },
+    "matched_1156_excluding_both": {
+      "n_items": 1153,
+      "n_tools": 751,
+      "RedSage-K-SFT": {
+        "repaired": 242,
+        "pct": 20.99
+      },
+      "Options-3407": {
+        "repaired": 52,
+        "pct": 4.51
+      },
+      "Options-3409": {
+        "repaired": 53,
+        "pct": 4.6
+      },
+      "comparisons": {
+        "RedSage-K-SFT_minus_Options-3407": {
+          "both_repaired": 34,
+          "redsage_only_repaired": 208,
+          "options_only_repaired": 18,
+          "neither_repaired": 893,
+          "net_item_advantage": 190,
+          "delta_pp": 16.48,
+          "exact_mcnemar_two_sided_p": 3.739692525237447e-42,
+          "n_tool_clusters": 751,
+          "cluster_se_pp": 1.4566,
+          "cluster_boot_95ci_pp": [
+            13.66,
+            19.32
+          ]
+        },
+        "RedSage-K-SFT_minus_Options-3409": {
+          "both_repaired": 36,
+          "redsage_only_repaired": 206,
+          "options_only_repaired": 17,
+          "neither_repaired": 894,
+          "net_item_advantage": 189,
+          "delta_pp": 16.39,
+          "exact_mcnemar_two_sided_p": 2.0267871128529346e-42,
+          "n_tool_clusters": 751,
+          "cluster_se_pp": 1.4411,
+          "cluster_boot_95ci_pp": [
+            13.56,
+            19.31
+          ]
+        }
+      }
+    }
+  },
+  "case_and_counterexample_symmetry": {
+    "redsage_consistent_unique_315": {
+      "n_items": 315,
+      "publisher_train_uncovered_count": 65,
+      "local_lineage_covered_count": 0,
+      "pre_sft_error_breakdown": {
+        "opt_loss_only": 189,
+        "both_loss": 114,
+        "pos_loss_only": 12
+      },
+      "post_sft_f1_change_breakdown": {
+        "opt_up_only": 190,
+        "both_up": 113,
+        "pos_up_only": 11,
+        "neither_f1_up_yet_em1": 1
+      },
+      "share_with_opt_f1_improvement_pct": 96.19,
+      "anomaly_item_ids": [
+        "sample_7588"
+      ],
+      "top_tools": [
+        {
+          "tool": "smbencrypt",
+          "count": 4
+        },
+        {
+          "tool": "smbtree",
+          "count": 3
+        },
+        {
+          "tool": "ridenum",
+          "count": 3
+        },
+        {
+          "tool": "tlssled",
+          "count": 3
+        },
+        {
+          "tool": "gophish",
+          "count": 3
+        },
+        {
+          "tool": "checkrad",
+          "count": 3
+        },
+        {
+          "tool": "afl-network-client",
+          "count": 3
+        },
+        {
+          "tool": "mdb-array",
+          "count": 3
+        },
+        {
+          "tool": "setterm",
+          "count": 3
+        },
+        {
+          "tool": "atk6-exploit6",
+          "count": 3
+        }
+      ]
+    },
+    "options_3407_unique_36": {
+      "n_items": 36,
+      "publisher_train_uncovered_count": 8,
+      "local_lineage_covered_count": 0,
+      "pre_sft_error_breakdown": {
+        "both_loss": 15,
+        "opt_loss_only": 20,
+        "pos_loss_only": 1
+      },
+      "post_sft_f1_change_breakdown": {
+        "opt_up_only": 21,
+        "both_up": 14,
+        "pos_up_only": 1,
+        "neither_f1_up_yet_em1": 0
+      },
+      "share_with_opt_f1_improvement_pct": 97.22,
+      "anomaly_item_ids": [],
+      "top_tools": [
+        {
+          "tool": "d2j-asm-verify",
+          "count": 2
+        },
+        {
+          "tool": "regdiff",
+          "count": 1
+        },
+        {
+          "tool": "expect_dislocate",
+          "count": 1
+        },
+        {
+          "tool": "qemu-system-aarch64",
+          "count": 1
+        },
+        {
+          "tool": "cadaver",
+          "count": 1
+        },
+        {
+          "tool": "hackrf_transfer",
+          "count": 1
+        },
+        {
+          "tool": "arp",
+          "count": 1
+        },
+        {
+          "tool": "mdb-sql",
+          "count": 1
+        },
+        {
+          "tool": "qemu-system-armel",
+          "count": 1
+        },
+        {
+          "tool": "sdptool",
+          "count": 1
+        }
+      ],
+      "why_redsage_missed_breakdown": {
+        "redsage_extra_or_mismatched_optional_flag": 19,
+        "redsage_both_opt_and_pos_mismatch": 15,
+        "redsage_positional_arg_or_subcommand_mismatch": 2
+      }
+    },
+    "options_3409_unique_34": {
+      "n_items": 34,
+      "publisher_train_uncovered_count": 7,
+      "local_lineage_covered_count": 0,
+      "pre_sft_error_breakdown": {
+        "both_loss": 14,
+        "opt_loss_only": 19,
+        "pos_loss_only": 1
+      },
+      "post_sft_f1_change_breakdown": {
+        "opt_up_only": 20,
+        "both_up": 13,
+        "pos_up_only": 1,
+        "neither_f1_up_yet_em1": 0
+      },
+      "share_with_opt_f1_improvement_pct": 97.06,
+      "anomaly_item_ids": [],
+      "top_tools": [
+        {
+          "tool": "regdiff",
+          "count": 1
+        },
+        {
+          "tool": "qemu-system-aarch64",
+          "count": 1
+        },
+        {
+          "tool": "cadaver",
+          "count": 1
+        },
+        {
+          "tool": "arp",
+          "count": 1
+        },
+        {
+          "tool": "silenttrinity",
+          "count": 1
+        },
+        {
+          "tool": "mdb-sql",
+          "count": 1
+        },
+        {
+          "tool": "svnmucc",
+          "count": 1
+        },
+        {
+          "tool": "qemu-system-armel",
+          "count": 1
+        },
+        {
+          "tool": "sdptool",
+          "count": 1
+        },
+        {
+          "tool": "sqlmap",
+          "count": 1
+        }
+      ],
+      "why_redsage_missed_breakdown": {
+        "redsage_extra_or_mismatched_optional_flag": 18,
+        "redsage_both_opt_and_pos_mismatch": 14,
+        "redsage_positional_arg_or_subcommand_mismatch": 2
+      }
+    },
+    "options_both_seeds_unique": {
+      "n_items": 32,
+      "publisher_train_uncovered_count": 6,
+      "local_lineage_covered_count": 0,
+      "pre_sft_error_breakdown": {
+        "both_loss": 14,
+        "opt_loss_only": 17,
+        "pos_loss_only": 1
+      },
+      "post_sft_f1_change_breakdown": {
+        "opt_up_only": 18,
+        "both_up": 13,
+        "pos_up_only": 1,
+        "neither_f1_up_yet_em1": 0
+      },
+      "share_with_opt_f1_improvement_pct": 96.88,
+      "anomaly_item_ids": [],
+      "top_tools": [
+        {
+          "tool": "regdiff",
+          "count": 1
+        },
+        {
+          "tool": "qemu-system-aarch64",
+          "count": 1
+        },
+        {
+          "tool": "cadaver",
+          "count": 1
+        },
+        {
+          "tool": "arp",
+          "count": 1
+        },
+        {
+          "tool": "mdb-sql",
+          "count": 1
+        },
+        {
+          "tool": "qemu-system-armel",
+          "count": 1
+        },
+        {
+          "tool": "sdptool",
+          "count": 1
+        },
+        {
+          "tool": "sqlmap",
+          "count": 1
+        },
+        {
+          "tool": "zenmap",
+          "count": 1
+        },
+        {
+          "tool": "rsakeyfind",
+          "count": 1
+        }
+      ],
+      "why_redsage_missed_breakdown": {
+        "redsage_extra_or_mismatched_optional_flag": 17,
+        "redsage_both_opt_and_pos_mismatch": 13,
+        "redsage_positional_arg_or_subcommand_mismatch": 2
+      }
+    }
+  },
+  "anomaly_item_audit": {
+    "sample_7588": {
+      "tool_name": "trivy",
+      "phenomenon": "RedSage-Ins generated subcommand alias 'fs' ('trivy fs --debug .') while RedSage-K-SFT generated canonical subcommand 'filesystem' ('trivy filesystem --debug .', matching ground truth 'trivy --debug filesystem .' after canonical flag sorting).",
+      "why_f1_unchanged": "Benchmark label positional_args listed only ['.'] and omitted subcommand 'filesystem', so model_score.py scored 2 predicted positional tokens vs 1 reference token (F1 = 2/3 = 0.6667) both before and after, while canonical exact_match flipped 0 -> 1.",
+      "verdict": "Genuine subcommand-alias canonicalization by RedSage-K-SFT masked by incomplete positional_args annotation in the benchmark item."
+    }
+  }
+}

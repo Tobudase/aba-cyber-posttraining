@@ -1,0 +1,124 @@
+{
+  "Qwen3-8B": {
+    "backbone_key": "Qwen3-8B",
+    "status": "ALL_4_PASSED",
+    "elapsed_seconds": 22.708,
+    "trainable_lora_params": 15335424,
+    "check_1_single_overfit": {
+      "initial_loss": 3.469572,
+      "final_loss": 0.000335,
+      "reloaded_output": "CWE-22"
+    },
+    "check_2_loss_mask_decode": {
+      "samples_verified": 8,
+      "samples": [
+        {
+          "row_id": "Repeat-inc-004935972fee-e0",
+          "arm": "Repeat",
+          "exposure_type": "bare_1",
+          "prompt_tokens_masked": 115,
+          "supervised_tokens_unmasked": 7,
+          "prompt_suffix_tail": "ce.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "decoded_target": "CWE-22<|im_end|>\n"
+        },
+        {
+          "row_id": "Repeat-inc-004935972fee-e1",
+          "arm": "Repeat",
+          "exposure_type": "bare_2",
+          "prompt_tokens_masked": 115,
+          "supervised_tokens_unmasked": 7,
+          "prompt_suffix_tail": "ce.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "decoded_target": "CWE-22<|im_end|>\n"
+        },
+        {
+          "row_id": "Docs-inc-004935972fee-e0",
+          "arm": "Docs",
+          "exposure_type": "bare",
+          "prompt_tokens_masked": 115,
+          "supervised_tokens_unmasked": 7,
+          "prompt_suffix_tail": "ce.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "decoded_target": "CWE-22<|im_end|>\n"
+        },
+        {
+          "row_id": "Docs-inc-004935972fee-e1",
+          "arm": "Docs",
+          "exposure_type": "blind_candidates",
+          "prompt_tokens_masked": 382,
+          "supervised_tokens_unmasked": 7,
+          "prompt_suffix_tail": "to.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+          "decoded_target": "CWE-22<|im_end|>\n"
+        }
+      ]
+    },
+    "check_3_scorer_unit_tests": {
+      "rcm_tests": 15,
+      "mcq_tests": 8
+    },
+    "check_4_minibatch_reload": {
+      "reload_max_logit_abs_diff": 0.0,
+      "measured_step_seconds_batch4": 2.4349,
+      "peak_cuda_vram_gib": 17.115
+    }
+  },
+  "RedSage-Ins": {
+    "backbone_key": "RedSage-Ins",
+    "status": "ALL_4_PASSED",
+    "elapsed_seconds": 31.636,
+    "trainable_lora_params": 15335424,
+    "check_1_single_overfit": {
+      "initial_loss": 0.472573,
+      "final_loss": 0.004652,
+      "reloaded_output": "CWE-22"
+    },
+    "check_2_loss_mask_decode": {
+      "samples_verified": 8,
+      "samples": [
+        {
+          "row_id": "Repeat-inc-004935972fee-e0",
+          "arm": "Repeat",
+          "exposure_type": "bare_1",
+          "prompt_tokens_masked": 138,
+          "supervised_tokens_unmasked": 7,
+          "prompt_suffix_tail": "eb management service.<|im_end|>\n<|im_start|>assistant\n",
+          "decoded_target": "CWE-22<|im_end|>\n"
+        },
+        {
+          "row_id": "Repeat-inc-004935972fee-e1",
+          "arm": "Repeat",
+          "exposure_type": "bare_2",
+          "prompt_tokens_masked": 138,
+          "supervised_tokens_unmasked": 7,
+          "prompt_suffix_tail": "eb management service.<|im_end|>\n<|im_start|>assistant\n",
+          "decoded_target": "CWE-22<|im_end|>\n"
+        },
+        {
+          "row_id": "Docs-inc-004935972fee-e0",
+          "arm": "Docs",
+          "exposure_type": "bare",
+          "prompt_tokens_masked": 138,
+          "supervised_tokens_unmasked": 7,
+          "prompt_suffix_tail": "eb management service.<|im_end|>\n<|im_start|>assistant\n",
+          "decoded_target": "CWE-22<|im_end|>\n"
+        },
+        {
+          "row_id": "Docs-inc-004935972fee-e1",
+          "arm": "Docs",
+          "exposure_type": "blind_candidates",
+          "prompt_tokens_masked": 405,
+          "supervised_tokens_unmasked": 7,
+          "prompt_suffix_tail": "s that can resolve to.<|im_end|>\n<|im_start|>assistant\n",
+          "decoded_target": "CWE-22<|im_end|>\n"
+        }
+      ]
+    },
+    "check_3_scorer_unit_tests": {
+      "rcm_tests": 15,
+      "mcq_tests": 8
+    },
+    "check_4_minibatch_reload": {
+      "reload_max_logit_abs_diff": 0.0,
+      "measured_step_seconds_batch4": 2.5964,
+      "peak_cuda_vram_gib": 17.167
+    }
+  }
+}

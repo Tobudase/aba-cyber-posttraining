@@ -1,0 +1,42 @@
+{
+  "schema": "workshop-stage-a-and-stage-b-offline-protocol-v1",
+  "frozen_at": "2026-12-06",
+  "core_question": "When both 8B bases (Qwen3-8B and RedSage-Ins) already select the right tool yet fail full exact match (2,127 shared State-2 items, including 1,156 items with identical initial optional_f1 and positional_f1), why does RedSage-K-SFT repair 4x-5x as many items as Options, and how far does RedSage's unseen-tool gain (1,360 items) extend into structurally novel queries?",
+  "stage_a_shared_incomplete_audit": {
+    "primary_cohort": "All 2,127 items where both Qwen3-8B Base and RedSage-Ins are in State 2 (exact_match == 0 and tool_score == 1)",
+    "strict_sensitivity_cohort": "1,156 items within the 2,127 cohort where Base and RedSage-Ins also have identical pre-SFT optional_f1 and identical pre-SFT positional_f1",
+    "retention_cohort": "694 items where both Base and RedSage-Ins are in State 3 (exact_match == 1)",
+    "four_outcome_cells_per_seed": [
+      "both_repaired (RedSage-K-SFT EM=1 and Options EM=1)",
+      "redsage_only_repaired (RedSage-K-SFT EM=1 and Options EM=0)",
+      "options_only_repaired (RedSage-K-SFT EM=0 and Options EM=1)",
+      "neither_repaired (RedSage-K-SFT EM=0 and Options EM=0)"
+    ],
+    "cross_seed_consistent_exploratory_cases": "315 items repaired by RedSage-K-SFT and repaired by NEITHER Options-3407 nor Options-3409 (explicitly labeled exploratory post-outcome subset, contrasted against Options-only counterexamples: 36 items vs 3407, 34 items vs 3409, 25 items repaired by BOTH Options seeds but missed by RedSage-K-SFT)",
+    "pre_sft_error_strata": {
+      "opt_loss_only": "optional_f1 < 1.0 and positional_f1 == 1.0",
+      "pos_loss_only": "optional_f1 == 1.0 and positional_f1 < 1.0",
+      "both_loss": "optional_f1 < 1.0 and positional_f1 < 1.0",
+      "submetrics_1_em_0": "optional_f1 == 1.0 and positional_f1 == 1.0 while exact_match == 0.0",
+      "discordant_bases_in_2127": "Base and RedSage-Ins fall in different pre-SFT error classes (reported as a 5th mutually exclusive row on 2,127; absent by construction on 1,156)"
+    },
+    "scorer_and_truncation_hygiene_checks": [
+      "Inspect sample_7588 (trivy) and all items where EM flips 0->1 without optional_f1 or positional_f1 increasing",
+      "Re-run excluding all 56 package/subtool scorer-edge items",
+      "Re-run excluding any item where ANY of the 5 compared models suffered generation truncation"
+    ],
+    "bootstrap_replicates": 10000,
+    "cluster_unit": "tool_name"
+  },
+  "stage_b_uncovered_structural_similarity_audit": {
+    "target_cohort": "1,360 official TEST items whose tool_name is absent from publisher kalibench_verified_train_3504.jsonl (680 tools)",
+    "reference_corpus": "3,504 official TRAIN queries (962 tools); search strictly restricted to TRAIN queries and non-execution metadata",
+    "similarity_definitions": {
+      "raw_lexical_tfidf_cosine": "Sublinear word (1,2)-gram TF-IDF cosine similarity to nearest neighbor in TRAIN (vectorizer fitted strictly on raw TRAIN queries)",
+      "masked_structural_tfidf_cosine": "Sublinear word (1,3)-gram TF-IDF cosine similarity after deterministic masking of tool names (<TOOL>), file paths/extensions (<PATH>), quoted literals (<QUOTED>), IP/CIDR/URL/MAC (<NET>), flags (<FLAG>), and numbers (<NUM>) (vectorizer fitted strictly on masked TRAIN queries)"
+    },
+    "pre_score_threshold_locking_rule": "Before reading any TEST score, compute for every TRAIN item i its leave-same-tool-out nearest-neighbor similarity max_{j in TRAIN, tool_j != tool_i} Sim(q_i, q_j). Lock Low / Medium / High cutpoints at the exact 33.33rd and 66.67th percentiles of this TRAIN-only leave-same-tool-out distribution.",
+    "primary_continuous_test": "Linear slope (pp paired SFT lift per +0.10 similarity) + cluster-robust 95% bootstrap CI (10,000 replicates over 680 tool clusters), alongside Low / Medium / High pre-locked bins",
+    "falsification_rule": "If RedSage-Ins -> RedSage-K-SFT paired gain concentrates in High similarity while Low similarity is near zero or spans zero, conclude 'transfer to new tools on familiar query templates'. If Low similarity maintains a statistically clear positive paired gain under BOTH similarity definitions, conclude 'cross-tool generalization extends beyond surface query-template reuse relative to specialist TRAIN'."
+  }
+}

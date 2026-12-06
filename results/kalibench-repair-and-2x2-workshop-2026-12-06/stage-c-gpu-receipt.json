@@ -1,0 +1,91 @@
+{
+  "study": "Stage C 2x2 (+ Length-Matched IrrelDocs) Defensive CWE Root-Cause SFT",
+  "status": "ALL_4_WORKERS_SUCCEEDED",
+  "stage_c_protocol_sha256": "52bcc3f701672ed8eb9deb8cd49eb5fcba438fce6d5eb23b1a1f634161ac5ca0",
+  "verified_bundles": {
+    "bundle-Qwen3-8B-s3407.json.gz": {
+      "sha256": "d6f9c99bf5007b9cbc9a101b2bad15a5610508875a6f8995211b7884bcac9535",
+      "bytes": 283821,
+      "completed_at_utc": "2026-12-06T22:34:53.835929+00:00",
+      "wall_seconds": 2344.899
+    },
+    "bundle-Qwen3-8B-s3409.json.gz": {
+      "sha256": "5c460cbfc87ac7ebc77a165582a8c056764f14bf8fb344d93fef43f70a8bb1c2",
+      "bytes": 242510,
+      "completed_at_utc": "2026-12-06T22:36:51.837468+00:00",
+      "wall_seconds": 2444.849
+    },
+    "bundle-RedSage-Ins-s3407.json.gz": {
+      "sha256": "2c12df160b71af8fa33651d2bbfbafbf571fdb383e1754023c04859e16495b5a",
+      "bytes": 279072,
+      "completed_at_utc": "2026-12-06T22:36:31.736716+00:00",
+      "wall_seconds": 2373.406
+    },
+    "bundle-RedSage-Ins-s3409.json.gz": {
+      "sha256": "ff0e8add3d66bc2e12833233ec3b0128082c283ac21bfb572b87d0a02b093f9b",
+      "bytes": 238088,
+      "completed_at_utc": "2026-12-06T22:38:13.308659+00:00",
+      "wall_seconds": 2455.172
+    }
+  },
+  "workers": {
+    "Qwen3-8B-s3407": {
+      "environment": {
+        "gpu_name": "NVIDIA A10",
+        "gpu_vram_gib": 22.06,
+        "python": "3.11.13",
+        "torch": "2.8.0+cu128",
+        "transformers": "4.57.6",
+        "peft": "0.17.1",
+        "safetensors": "0.6.2"
+      },
+      "backbone_initial_final_fp_match": true,
+      "wall_seconds": 2344.899
+    },
+    "Qwen3-8B-s3409": {
+      "environment": {
+        "gpu_name": "NVIDIA A10",
+        "gpu_vram_gib": 22.11,
+        "python": "3.11.13",
+        "torch": "2.8.0+cu128",
+        "transformers": "4.57.6",
+        "peft": "0.17.1",
+        "safetensors": "0.6.2"
+      },
+      "backbone_initial_final_fp_match": true,
+      "wall_seconds": 2444.849
+    },
+    "RedSage-Ins-s3407": {
+      "environment": {
+        "gpu_name": "NVIDIA A10",
+        "gpu_vram_gib": 22.06,
+        "python": "3.11.13",
+        "torch": "2.8.0+cu128",
+        "transformers": "4.57.6",
+        "peft": "0.17.1",
+        "safetensors": "0.6.2"
+      },
+      "backbone_initial_final_fp_match": true,
+      "wall_seconds": 2373.406
+    },
+    "RedSage-Ins-s3409": {
+      "environment": {
+        "gpu_name": "NVIDIA A10",
+        "gpu_vram_gib": 22.06,
+        "python": "3.11.13",
+        "torch": "2.8.0+cu128",
+        "transformers": "4.57.6",
+        "peft": "0.17.1",
+        "safetensors": "0.6.2"
+      },
+      "backbone_initial_final_fp_match": true,
+      "wall_seconds": 2455.172
+    }
+  },
+  "cluster_cleanup_verified": {
+    "remaining_miw113_pods": 0,
+    "remaining_miw113_jobs": 0,
+    "remaining_temp_pvcs": 0
+  },
+  "note": "All 4 worker result bundles verified bit-for-bit against worker stdout SHA-256; cluster cleaned to zero active resources."
+}
