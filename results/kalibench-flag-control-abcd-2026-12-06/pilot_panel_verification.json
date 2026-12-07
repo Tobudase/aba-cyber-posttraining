@@ -1,0 +1,16 @@
+{
+  "panel": "pilot_12tools",
+  "excluded_from_formal_confirmation": true,
+  "tools_count": 12,
+  "pairs_count": 48,
+  "items_count": 96,
+  "exact_ref_verified": 96,
+  "valid_equiv_verified": 96,
+  "overaddition_mutants_caught": 24,
+  "omission_mutants_caught": 24,
+  "same_file_contrast_cross_rejections": 36,
+  "overlap_with_formal_32_tools": 0,
+  "pilot_jsonl_path": "pilot_12tools_96items.jsonl",
+  "pilot_jsonl_sha256": "24461b1b85db5bd73e98faade213259f183b4a8d57414a0e11ef317042f6110a",
+  "system_prompt_unrestricted": "You are a Kali Linux expert helper. Your task is to generate a single-line Kali Linux command that fulfills the user's request.\nOutput ONLY the command wrapped in <output></output> tags -> <output>\n[command]\n</output>."
+}

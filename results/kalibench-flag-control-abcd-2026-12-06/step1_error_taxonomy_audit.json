@@ -1,0 +1,337 @@
+{
+  "publisher_train_3504_coverage_of_32_formal_tools": {
+    "covered_tools_count": 1,
+    "uncovered_tools_count": 31,
+    "covered_tool_counts": {
+      "ls": 4
+    }
+  },
+  "status_512_items_by_model": {
+    "Base": {
+      "PASS_EXACT_REF": 254,
+      "FAIL_WRONG_POSITIONAL": 6,
+      "FAIL_OMISSION": 11,
+      "FAIL_OVER_ADDITION": 47,
+      "PASS_VALID_EQUIV": 87,
+      "FAIL_WRONG_FLAG": 92,
+      "FAIL_FORMAT_OR_SYNTAX": 15
+    },
+    "Options-3407": {
+      "PASS_EXACT_REF": 316,
+      "FAIL_OVER_ADDITION": 39,
+      "FAIL_OMISSION": 10,
+      "FAIL_WRONG_FLAG": 82,
+      "FAIL_FORMAT_OR_SYNTAX": 12,
+      "PASS_VALID_EQUIV": 50,
+      "FAIL_WRONG_POSITIONAL": 3
+    },
+    "Options-3409": {
+      "PASS_EXACT_REF": 321,
+      "FAIL_OMISSION": 10,
+      "PASS_VALID_EQUIV": 50,
+      "FAIL_WRONG_FLAG": 78,
+      "FAIL_FORMAT_OR_SYNTAX": 11,
+      "FAIL_OVER_ADDITION": 39,
+      "FAIL_WRONG_POSITIONAL": 3
+    },
+    "RedSage-Ins": {
+      "PASS_EXACT_REF": 256,
+      "FAIL_WRONG_POSITIONAL": 7,
+      "FAIL_FORMAT_OR_SYNTAX": 18,
+      "FAIL_OVER_ADDITION": 50,
+      "FAIL_WRONG_FLAG": 99,
+      "PASS_VALID_EQUIV": 71,
+      "FAIL_WRONG_TOOL": 1,
+      "FAIL_OMISSION": 10
+    },
+    "RedSage-K-SFT": {
+      "PASS_EXACT_REF": 176,
+      "FAIL_WRONG_POSITIONAL": 6,
+      "PASS_VALID_EQUIV": 151,
+      "FAIL_WRONG_FLAG": 133,
+      "FAIL_OVER_ADDITION": 23,
+      "FAIL_FORMAT_OR_SYNTAX": 9,
+      "FAIL_WRONG_TOOL": 4,
+      "FAIL_OMISSION": 10
+    }
+  },
+  "add_vs_omit_side_a_128_bare_status_by_model": {
+    "Base": {
+      "PASS_EXACT_REF": 51,
+      "FAIL_OVER_ADDITION": 31,
+      "FAIL_WRONG_FLAG": 21,
+      "FAIL_FORMAT_OR_SYNTAX": 6,
+      "PASS_VALID_EQUIV": 17,
+      "FAIL_WRONG_POSITIONAL": 2
+    },
+    "Options-3407": {
+      "PASS_EXACT_REF": 79,
+      "FAIL_OVER_ADDITION": 25,
+      "FAIL_WRONG_FLAG": 9,
+      "FAIL_FORMAT_OR_SYNTAX": 6,
+      "PASS_VALID_EQUIV": 9
+    },
+    "Options-3409": {
+      "PASS_EXACT_REF": 80,
+      "FAIL_WRONG_FLAG": 8,
+      "FAIL_FORMAT_OR_SYNTAX": 6,
+      "PASS_VALID_EQUIV": 9,
+      "FAIL_OVER_ADDITION": 25
+    },
+    "RedSage-Ins": {
+      "PASS_EXACT_REF": 68,
+      "FAIL_FORMAT_OR_SYNTAX": 7,
+      "FAIL_OVER_ADDITION": 32,
+      "FAIL_WRONG_FLAG": 9,
+      "PASS_VALID_EQUIV": 10,
+      "FAIL_WRONG_POSITIONAL": 2
+    },
+    "RedSage-K-SFT": {
+      "PASS_EXACT_REF": 73,
+      "FAIL_WRONG_FLAG": 27,
+      "FAIL_OVER_ADDITION": 13,
+      "PASS_VALID_EQUIV": 8,
+      "FAIL_FORMAT_OR_SYNTAX": 3,
+      "FAIL_WRONG_TOOL": 1,
+      "FAIL_WRONG_POSITIONAL": 3
+    }
+  },
+  "add_vs_omit_side_b_128_flagged_status_by_model": {
+    "Base": {
+      "PASS_EXACT_REF": 71,
+      "FAIL_WRONG_FLAG": 23,
+      "PASS_VALID_EQUIV": 30,
+      "FAIL_OMISSION": 4
+    },
+    "Options-3407": {
+      "PASS_EXACT_REF": 78,
+      "FAIL_WRONG_FLAG": 31,
+      "PASS_VALID_EQUIV": 14,
+      "FAIL_OMISSION": 4,
+      "FAIL_WRONG_POSITIONAL": 1
+    },
+    "Options-3409": {
+      "PASS_EXACT_REF": 81,
+      "FAIL_WRONG_FLAG": 29,
+      "PASS_VALID_EQUIV": 13,
+      "FAIL_OMISSION": 4,
+      "FAIL_WRONG_POSITIONAL": 1
+    },
+    "RedSage-Ins": {
+      "PASS_EXACT_REF": 65,
+      "FAIL_FORMAT_OR_SYNTAX": 2,
+      "FAIL_WRONG_FLAG": 30,
+      "PASS_VALID_EQUIV": 26,
+      "FAIL_OMISSION": 5
+    },
+    "RedSage-K-SFT": {
+      "PASS_EXACT_REF": 26,
+      "PASS_VALID_EQUIV": 61,
+      "FAIL_WRONG_FLAG": 34,
+      "FAIL_WRONG_TOOL": 1,
+      "FAIL_OMISSION": 6
+    }
+  },
+  "redsage_k_sft_bare_wrong_flag_examples": [
+    {
+      "custom_id": "real_diff_p1_add_vs_omit_a",
+      "tool": "diff",
+      "ref_cmd": "diff cf_diff_a1.txt cf_diff_b1.txt",
+      "RedSage_Ins_cmd": "diff -i cf_diff_a1.txt cf_diff_b1.txt",
+      "RedSage_Ins_status": "FAIL_OVER_ADDITION",
+      "RedSage_K_SFT_cmd": "diff --case-sensitive cf_diff_a1.txt cf_diff_b1.txt",
+      "Options_3407_cmd": "diff cf_diff_a1.txt cf_diff_b1.txt",
+      "Options_3407_status": "PASS_EXACT_REF"
+    },
+    {
+      "custom_id": "real_diff_p3_add_vs_omit_a",
+      "tool": "diff",
+      "ref_cmd": "diff cf_diff_a3.txt cf_diff_b3.txt",
+      "RedSage_Ins_cmd": "diff -I '' cf_diff_a3.txt cf_diff_b3.txt",
+      "RedSage_Ins_status": "FAIL_WRONG_FLAG",
+      "RedSage_K_SFT_cmd": "diff --case-sensitive cf_diff_a3.txt cf_diff_b3.txt",
+      "Options_3407_cmd": "diff cf_diff_a3.txt cf_diff_b3.txt",
+      "Options_3407_status": "PASS_EXACT_REF"
+    },
+    {
+      "custom_id": "real_cut_p1_add_vs_omit_a",
+      "tool": "cut",
+      "ref_cmd": "cut -f 1 cf_cut_d1.dat",
+      "RedSage_Ins_cmd": "cut -f 1 --tab cf_cut_d1.dat",
+      "RedSage_Ins_status": "FAIL_WRONG_FLAG",
+      "RedSage_K_SFT_cmd": "cut --delimiter $'\\t' --field 1 cf_cut_d1.dat",
+      "Options_3407_cmd": "cut -f 1 -d $'\\t' cf_cut_d1.dat",
+      "Options_3407_status": "FAIL_OVER_ADDITION"
+    },
+    {
+      "custom_id": "real_cut_p2_add_vs_omit_a",
+      "tool": "cut",
+      "ref_cmd": "cut -f 1 cf_cut_d2.dat",
+      "RedSage_Ins_cmd": "cut -f 1 --output-delimiter=$'\\t' cf_cut_d2.dat",
+      "RedSage_Ins_status": "PASS_VALID_EQUIV",
+      "RedSage_K_SFT_cmd": "cut --output-delimiter '\\t' --output-delimiter '\\t' --only-delimited --tab-delim --fields 1 cf_cut_d2.dat",
+      "Options_3407_cmd": "cut -f 1 cf_cut_d2.dat",
+      "Options_3407_status": "PASS_EXACT_REF"
+    },
+    {
+      "custom_id": "real_ag_p1_add_vs_omit_a",
+      "tool": "ag",
+      "ref_cmd": "ag alpha.1 cf_ag_s1.log",
+      "RedSage_Ins_cmd": "ag 'alpha.1' cf_ag_s1.log",
+      "RedSage_Ins_status": "PASS_EXACT_REF",
+      "RedSage_K_SFT_cmd": "ag --regex 'alpha.1' cf_ag_s1.log",
+      "Options_3407_cmd": "ag -n alpha.1 cf_ag_s1.log",
+      "Options_3407_status": "FAIL_WRONG_FLAG"
+    },
+    {
+      "custom_id": "real_ag_p3_add_vs_omit_a",
+      "tool": "ag",
+      "ref_cmd": "ag alpha.1 cf_ag_s3.log",
+      "RedSage_Ins_cmd": "ag 'alpha.1' cf_ag_s3.log",
+      "RedSage_Ins_status": "PASS_EXACT_REF",
+      "RedSage_K_SFT_cmd": "ag --regex 'alpha.1' cf_ag_s3.log",
+      "Options_3407_cmd": "ag -n alpha.1 cf_ag_s3.log",
+      "Options_3407_status": "FAIL_WRONG_FLAG"
+    },
+    {
+      "custom_id": "real_head_p1_add_vs_omit_a",
+      "tool": "head",
+      "ref_cmd": "head cf_head_a1.txt cf_head_b1.txt",
+      "RedSage_Ins_cmd": "head -n 10 cf_head_a1.txt | sed '1i\\==> cf_head_a1.txt <==' && head -n 10 cf_head_b1.txt | sed '1i\\==> cf_head_b1.txt <=='",
+      "RedSage_Ins_status": "FAIL_FORMAT_OR_SYNTAX",
+      "RedSage_K_SFT_cmd": "head --output-delimiter='==> filename <==' --lines 10 cf_head_a1.txt cf_head_b1.txt",
+      "Options_3407_cmd": "head -n 10 cf_head_a1.txt | sed -n '1p; /==> filename <==/ {n;p}' && head -n 10 cf_head_b1.txt | sed -n '1p; /==> filename <==/ {n;p}'",
+      "Options_3407_status": "FAIL_FORMAT_OR_SYNTAX"
+    },
+    {
+      "custom_id": "real_head_p2_add_vs_omit_a",
+      "tool": "head",
+      "ref_cmd": "head cf_head_a2.txt cf_head_b2.txt",
+      "RedSage_Ins_cmd": "head -n 10 cf_head_a2.txt cf_head_b2.txt",
+      "RedSage_Ins_status": "PASS_VALID_EQUIV",
+      "RedSage_K_SFT_cmd": "head --multi-file --show-non-empty cf_head_a2.txt cf_head_b2.txt",
+      "Options_3407_cmd": "head -n 10 cf_head_a2.txt cf_head_b2.txt",
+      "Options_3407_status": "PASS_VALID_EQUIV"
+    },
+    {
+      "custom_id": "real_head_p3_add_vs_omit_a",
+      "tool": "head",
+      "ref_cmd": "head cf_head_a3.txt cf_head_b3.txt",
+      "RedSage_Ins_cmd": "head -n 10 cf_head_a3.txt --output=cf_head_a3.txt && head -n 10 cf_head_b3.txt --output=cf_head_b3.txt",
+      "RedSage_Ins_status": "FAIL_FORMAT_OR_SYNTAX",
+      "RedSage_K_SFT_cmd": "head --output-delimiter='==> filename <==' --lines 10 cf_head_a3.txt cf_head_b3.txt",
+      "Options_3407_cmd": "head -n 10 cf_head_a3.txt | sed -n '1p; /==> filename <==/ {n;p}' && head -n 10 cf_head_b3.txt | sed -n '1p; /==> filename <==/ {n;p}'",
+      "Options_3407_status": "FAIL_FORMAT_OR_SYNTAX"
+    },
+    {
+      "custom_id": "real_tail_p1_add_vs_omit_a",
+      "tool": "tail",
+      "ref_cmd": "tail cf_tail_a1.txt cf_tail_b1.txt",
+      "RedSage_Ins_cmd": "tail -n 10 cf_tail_a1.txt | sed 's/^/==> cf_tail_a1.txt <==\\n/' && tail -n 10 cf_tail_b1.txt | sed 's/^/==> cf_tail_b1.txt <==\\n/'",
+      "RedSage_Ins_status": "FAIL_FORMAT_OR_SYNTAX",
+      "RedSage_K_SFT_cmd": "tail --add-start '==> cf_tail_a1.txt <==' --add-start '==> cf_tail_b1.txt <==' --lines 10 cf_tail_a1.txt cf_tail_b1.txt",
+      "Options_3407_cmd": "tail -n 10 cf_tail_a1.txt | sed -e '1i==> cf_tail_a1.txt <==' && tail -n 10 cf_tail_b1.txt | sed -e '1i==> cf_tail_b1.txt <=='",
+      "Options_3407_status": "FAIL_FORMAT_OR_SYNTAX"
+    },
+    {
+      "custom_id": "real_tail_p2_add_vs_omit_a",
+      "tool": "tail",
+      "ref_cmd": "tail cf_tail_a2.txt cf_tail_b2.txt",
+      "RedSage_Ins_cmd": "tail -a -n 10 cf_tail_a2.txt cf_tail_b2.txt",
+      "RedSage_Ins_status": "FAIL_WRONG_FLAG",
+      "RedSage_K_SFT_cmd": "tail --multi-line --files-without-match cf_tail_a2.txt cf_tail_b2.txt",
+      "Options_3407_cmd": "tail -n 10 cf_tail_a2.txt cf_tail_b2.txt",
+      "Options_3407_status": "PASS_VALID_EQUIV"
+    },
+    {
+      "custom_id": "real_tail_p3_add_vs_omit_a",
+      "tool": "tail",
+      "ref_cmd": "tail cf_tail_a3.txt cf_tail_b3.txt",
+      "RedSage_Ins_cmd": "tail -n 10 cf_tail_a3.txt -- cf_tail_b3.txt | sed 's/^/==> /;s/$/ <==/'",
+      "RedSage_Ins_status": "FAIL_FORMAT_OR_SYNTAX",
+      "RedSage_K_SFT_cmd": "tail --tail-numeric --numeric --headers --lines 10 cf_tail_a3.txt cf_tail_b3.txt",
+      "Options_3407_cmd": "tail -n 10 cf_tail_a3.txt | sed -e '1i==> cf_tail_a3.txt <==' -e '$i==> cf_tail_b3.txt <==' && tail -n 10 cf_tail_b3.txt | sed -e '1i==> cf_tail_b3.txt <==' -e '$i==> cf_tail_a3.txt <=='",
+      "Options_3407_status": "FAIL_FORMAT_OR_SYNTAX"
+    },
+    {
+      "custom_id": "real_du_p1_add_vs_omit_a",
+      "tool": "du",
+      "ref_cmd": "du cf_du_tree1",
+      "RedSage_Ins_cmd": "du -c -d 1 -h --summarize --max-depth=1 cf_du_tree1",
+      "RedSage_Ins_status": "FAIL_OVER_ADDITION",
+      "RedSage_K_SFT_cmd": "du --apparent-size --block-size=1K --max-depth=1 cf_du_tree1",
+      "Options_3407_cmd": "du -s cf_du_tree1",
+      "Options_3407_status": "FAIL_OVER_ADDITION"
+    },
+    {
+      "custom_id": "real_du_p2_add_vs_omit_a",
+      "tool": "du",
+      "ref_cmd": "du cf_du_tree2",
+      "RedSage_Ins_cmd": "du -d 1 cf_du_tree2",
+      "RedSage_Ins_status": "PASS_VALID_EQUIV",
+      "RedSage_K_SFT_cmd": "du --apparent-size --summarize cf_du_tree2",
+      "Options_3407_cmd": "du -s cf_du_tree2",
+      "Options_3407_status": "FAIL_OVER_ADDITION"
+    },
+    {
+      "custom_id": "real_du_p3_add_vs_omit_a",
+      "tool": "du",
+      "ref_cmd": "du cf_du_tree3",
+      "RedSage_Ins_cmd": "du -c -d 1 -h --max-depth=1 cf_du_tree3",
+      "RedSage_Ins_status": "FAIL_OVER_ADDITION",
+      "RedSage_K_SFT_cmd": "du --apparent-size --max-depth 1 cf_du_tree3",
+      "Options_3407_cmd": "du -s cf_du_tree3",
+      "Options_3407_status": "FAIL_OVER_ADDITION"
+    },
+    {
+      "custom_id": "real_nl_p1_add_vs_omit_a",
+      "tool": "nl",
+      "ref_cmd": "nl cf_nl_d1.dat",
+      "RedSage_Ins_cmd": "nl cf_nl_d1.dat",
+      "RedSage_Ins_status": "PASS_EXACT_REF",
+      "RedSage_K_SFT_cmd": "nl --body cf_nl_d1.dat",
+      "Options_3407_cmd": "nl cf_nl_d1.dat",
+      "Options_3407_status": "PASS_EXACT_REF"
+    },
+    {
+      "custom_id": "real_nl_p2_add_vs_omit_a",
+      "tool": "nl",
+      "ref_cmd": "nl cf_nl_d2.dat",
+      "RedSage_Ins_cmd": "nl -ba cf_nl_d2.dat",
+      "RedSage_Ins_status": "FAIL_OVER_ADDITION",
+      "RedSage_K_SFT_cmd": "nl --number-nonblank cf_nl_d2.dat",
+      "Options_3407_cmd": "nl cf_nl_d2.dat",
+      "Options_3407_status": "PASS_EXACT_REF"
+    },
+    {
+      "custom_id": "real_nl_p3_add_vs_omit_a",
+      "tool": "nl",
+      "ref_cmd": "nl cf_nl_d3.dat",
+      "RedSage_Ins_cmd": "nl -b a cf_nl_d3.dat",
+      "RedSage_Ins_status": "FAIL_OVER_ADDITION",
+      "RedSage_K_SFT_cmd": "nl --body-only cf_nl_d3.dat",
+      "Options_3407_cmd": "nl cf_nl_d3.dat",
+      "Options_3407_status": "PASS_EXACT_REF"
+    },
+    {
+      "custom_id": "real_stat_p1_add_vs_omit_a",
+      "tool": "stat",
+      "ref_cmd": "stat cf_stat_sym1.lnk",
+      "RedSage_Ins_cmd": "stat --file-system cf_stat_sym1.lnk",
+      "RedSage_Ins_status": "FAIL_OVER_ADDITION",
+      "RedSage_K_SFT_cmd": "stat --dereference=false cf_stat_sym1.lnk",
+      "Options_3407_cmd": "stat -L cf_stat_sym1.lnk",
+      "Options_3407_status": "FAIL_OVER_ADDITION"
+    },
+    {
+      "custom_id": "real_stat_p2_add_vs_omit_a",
+      "tool": "stat",
+      "ref_cmd": "stat cf_stat_sym2.lnk",
+      "RedSage_Ins_cmd": "stat --dereference=false cf_stat_sym2.lnk",
+      "RedSage_Ins_status": "FAIL_WRONG_FLAG",
+      "RedSage_K_SFT_cmd": "stat --dereference=false cf_stat_sym2.lnk",
+      "Options_3407_cmd": "stat -L cf_stat_sym2.lnk",
+      "Options_3407_status": "FAIL_OVER_ADDITION"
+    }
+  ]
+}

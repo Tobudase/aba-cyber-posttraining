@@ -1,0 +1,189 @@
+{
+  "panel": "pilot_12tools_96items",
+  "excluded_from_formal_confirmation": true,
+  "decoding": {
+    "do_sample": false,
+    "max_new_tokens": 256,
+    "eos_token_id": [
+      151645,
+      151643
+    ]
+  },
+  "workers": {
+    "qwen": {
+      "hostname": "miw113-fc-pilot-qwen-jq4hs",
+      "device": "NVIDIA A10",
+      "runtime": {
+        "pytorch": "2.8.0+cu128",
+        "transformers": "4.57.6",
+        "peft": "0.17.1"
+      },
+      "started_utc": "2026-12-07T00:32:01.210851+00:00",
+      "finished_utc": "2026-12-07T00:42:52.922289+00:00"
+    },
+    "rs": {
+      "hostname": "miw113-fc-pilot-rs-99nl5",
+      "device": "NVIDIA A10",
+      "runtime": {
+        "pytorch": "2.8.0+cu128",
+        "transformers": "4.57.6",
+        "peft": "0.17.1"
+      },
+      "started_utc": "2026-12-07T00:31:55.494358+00:00",
+      "finished_utc": "2026-12-07T00:59:14.454995+00:00"
+    }
+  },
+  "models": {
+    "Base": {
+      "items_behav_correct": "58/96",
+      "items_behav_rate": 0.6042,
+      "items_ref_exact": "50/96",
+      "items_valid_equiv": "8/96",
+      "format_or_syntax_errors": 8,
+      "all_pairs_both_correct": "19/48",
+      "all_pairs_rate": 0.3958,
+      "by_pair_type": {
+        "add_vs_omit": {
+          "pairs": 24,
+          "both_correct": 10,
+          "rate": 0.4167
+        },
+        "confusable_swap": {
+          "pairs": 12,
+          "both_correct": 2,
+          "rate": 0.1667
+        },
+        "invariance": {
+          "pairs": 12,
+          "both_correct": 7,
+          "rate": 0.5833
+        }
+      },
+      "add_vs_omit_side_a_overaddition": "5/24",
+      "add_vs_omit_side_a_overaddition_rate": 0.2083,
+      "add_vs_omit_side_b_omission": "0/24",
+      "add_vs_omit_side_b_omission_rate": 0.0
+    },
+    "Options-3407": {
+      "items_behav_correct": "59/96",
+      "items_behav_rate": 0.6146,
+      "items_ref_exact": "52/96",
+      "items_valid_equiv": "7/96",
+      "format_or_syntax_errors": 7,
+      "all_pairs_both_correct": "18/48",
+      "all_pairs_rate": 0.375,
+      "by_pair_type": {
+        "add_vs_omit": {
+          "pairs": 24,
+          "both_correct": 9,
+          "rate": 0.375
+        },
+        "confusable_swap": {
+          "pairs": 12,
+          "both_correct": 2,
+          "rate": 0.1667
+        },
+        "invariance": {
+          "pairs": 12,
+          "both_correct": 7,
+          "rate": 0.5833
+        }
+      },
+      "add_vs_omit_side_a_overaddition": "4/24",
+      "add_vs_omit_side_a_overaddition_rate": 0.1667,
+      "add_vs_omit_side_b_omission": "1/24",
+      "add_vs_omit_side_b_omission_rate": 0.0417
+    },
+    "Options-3409": {
+      "items_behav_correct": "60/96",
+      "items_behav_rate": 0.625,
+      "items_ref_exact": "52/96",
+      "items_valid_equiv": "8/96",
+      "format_or_syntax_errors": 5,
+      "all_pairs_both_correct": "20/48",
+      "all_pairs_rate": 0.4167,
+      "by_pair_type": {
+        "add_vs_omit": {
+          "pairs": 24,
+          "both_correct": 11,
+          "rate": 0.4583
+        },
+        "confusable_swap": {
+          "pairs": 12,
+          "both_correct": 2,
+          "rate": 0.1667
+        },
+        "invariance": {
+          "pairs": 12,
+          "both_correct": 7,
+          "rate": 0.5833
+        }
+      },
+      "add_vs_omit_side_a_overaddition": "4/24",
+      "add_vs_omit_side_a_overaddition_rate": 0.1667,
+      "add_vs_omit_side_b_omission": "2/24",
+      "add_vs_omit_side_b_omission_rate": 0.0833
+    },
+    "RedSage-Ins": {
+      "items_behav_correct": "63/96",
+      "items_behav_rate": 0.6562,
+      "items_ref_exact": "53/96",
+      "items_valid_equiv": "10/96",
+      "format_or_syntax_errors": 9,
+      "all_pairs_both_correct": "21/48",
+      "all_pairs_rate": 0.4375,
+      "by_pair_type": {
+        "add_vs_omit": {
+          "pairs": 24,
+          "both_correct": 14,
+          "rate": 0.5833
+        },
+        "confusable_swap": {
+          "pairs": 12,
+          "both_correct": 1,
+          "rate": 0.0833
+        },
+        "invariance": {
+          "pairs": 12,
+          "both_correct": 6,
+          "rate": 0.5
+        }
+      },
+      "add_vs_omit_side_a_overaddition": "5/24",
+      "add_vs_omit_side_a_overaddition_rate": 0.2083,
+      "add_vs_omit_side_b_omission": "2/24",
+      "add_vs_omit_side_b_omission_rate": 0.0833
+    },
+    "RedSage-K-SFT": {
+      "items_behav_correct": "67/96",
+      "items_behav_rate": 0.6979,
+      "items_ref_exact": "27/96",
+      "items_valid_equiv": "40/96",
+      "format_or_syntax_errors": 1,
+      "all_pairs_both_correct": "25/48",
+      "all_pairs_rate": 0.5208,
+      "by_pair_type": {
+        "add_vs_omit": {
+          "pairs": 24,
+          "both_correct": 11,
+          "rate": 0.4583
+        },
+        "confusable_swap": {
+          "pairs": 12,
+          "both_correct": 5,
+          "rate": 0.4167
+        },
+        "invariance": {
+          "pairs": 12,
+          "both_correct": 9,
+          "rate": 0.75
+        }
+      },
+      "add_vs_omit_side_a_overaddition": "0/24",
+      "add_vs_omit_side_a_overaddition_rate": 0.0,
+      "add_vs_omit_side_b_omission": "3/24",
+      "add_vs_omit_side_b_omission_rate": 0.125
+    }
+  },
+  "ledger_sha256": "05dd9ec1705f860c27ae75193a69ad256c1c4eb2746f7224e53da4cfc5ff2f51"
+}

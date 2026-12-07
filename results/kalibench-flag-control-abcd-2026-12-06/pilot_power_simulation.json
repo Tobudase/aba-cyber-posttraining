@@ -1,0 +1,119 @@
+{
+  "pilot_empirical": {
+    "pilot_tools": 12,
+    "pilot_pairs": 48,
+    "icc_RedSage_Ins": {
+      "mean": 0.4375,
+      "icc": 0.2667,
+      "tool_sd": 0.3392
+    },
+    "icc_RedSage_K_SFT": {
+      "mean": 0.5208,
+      "icc": 0.4988,
+      "tool_sd": 0.4053
+    },
+    "paired_RedSage_K_minus_Ins": {
+      "mean_diff": 0.0833,
+      "gains": 10,
+      "losses": 6,
+      "discordant_pairs": 16,
+      "discordant_rate": 0.3333,
+      "tool_mean_diff_sd": 0.3427
+    },
+    "paired_Opt3407_minus_Base": {
+      "mean_diff": -0.0208,
+      "gains": 1,
+      "losses": 2,
+      "discordant_pairs": 3,
+      "discordant_rate": 0.0625,
+      "tool_mean_diff_sd": 0.1287
+    },
+    "paired_Opt3409_minus_Base": {
+      "mean_diff": 0.0208,
+      "gains": 2,
+      "losses": 1,
+      "discordant_pairs": 3,
+      "discordant_rate": 0.0625,
+      "tool_mean_diff_sd": 0.1287
+    },
+    "paired_RedSage_K_minus_Opt3407": {
+      "mean_diff": 0.1458,
+      "gains": 11,
+      "losses": 4,
+      "discordant_pairs": 15,
+      "discordant_rate": 0.3125,
+      "tool_mean_diff_sd": 0.31
+    }
+  },
+  "power_simulation": {
+    "assumed_paired_discordance_rate": 0.125,
+    "assumed_between_tool_effect_sd": 0.035,
+    "pairs_per_tool": 8,
+    "mc_trials": 2500,
+    "bootstrap_replicates_per_trial": 600,
+    "grid": {
+      "tools_24_pairs_192_items_384": {
+        "delta_5pp": {
+          "power_single_95ci": 0.3804,
+          "power_holm2_at_least_one": 0.4728,
+          "median_95ci_halfwidth_pp": 5.73,
+          "mean_95ci_halfwidth_pp": 5.81
+        },
+        "delta_8pp": {
+          "power_single_95ci": 0.6812,
+          "power_holm2_at_least_one": 0.822,
+          "median_95ci_halfwidth_pp": 6.25,
+          "mean_95ci_halfwidth_pp": 6.25
+        }
+      },
+      "tools_32_pairs_256_items_512": {
+        "delta_5pp": {
+          "power_single_95ci": 0.4704,
+          "power_holm2_at_least_one": 0.5852,
+          "median_95ci_halfwidth_pp": 5.08,
+          "mean_95ci_halfwidth_pp": 5.11
+        },
+        "delta_8pp": {
+          "power_single_95ci": 0.7984,
+          "power_holm2_at_least_one": 0.9256,
+          "median_95ci_halfwidth_pp": 5.47,
+          "mean_95ci_halfwidth_pp": 5.42
+        }
+      },
+      "tools_40_pairs_320_items_640": {
+        "delta_5pp": {
+          "power_single_95ci": 0.5696,
+          "power_holm2_at_least_one": 0.6948,
+          "median_95ci_halfwidth_pp": 4.53,
+          "mean_95ci_halfwidth_pp": 4.57
+        },
+        "delta_8pp": {
+          "power_single_95ci": 0.8848,
+          "power_holm2_at_least_one": 0.964,
+          "median_95ci_halfwidth_pp": 4.84,
+          "mean_95ci_halfwidth_pp": 4.87
+        }
+      },
+      "tools_48_pairs_384_items_768": {
+        "delta_5pp": {
+          "power_single_95ci": 0.6276,
+          "power_holm2_at_least_one": 0.7592,
+          "median_95ci_halfwidth_pp": 4.17,
+          "mean_95ci_halfwidth_pp": 4.21
+        },
+        "delta_8pp": {
+          "power_single_95ci": 0.9256,
+          "power_holm2_at_least_one": 0.9836,
+          "median_95ci_halfwidth_pp": 4.43,
+          "mean_95ci_halfwidth_pp": 4.49
+        }
+      }
+    }
+  },
+  "panel_size_decision": {
+    "selected_formal_tools": 32,
+    "selected_formal_pairs": 256,
+    "selected_formal_items": 512,
+    "rationale": "With 32 independent offline tools x 8 pairs = 256 pairs (512 items), median 95% cluster-bootstrap half-width is +/-5.08 pp (power=0.4704 single, 0.5852 Holm-2 at 5 pp; and 0.7984 single / 0.9256 Holm-2 at 8 pp). Any contrast whose 95% CI spans both 0 and 5 pp is pre-registered to be reported as indistinguishable ('当前数据无法区分')."
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "study": "Historical KaliBench Over-Generation (381 items) & Flagged-Reference Counterpart Audit",
+  "generated_at": "2026-12-06",
+  "zero_optional_ref_overgeneration_381": {
+    "same_tool_with_zero_opt_demo": {
+      "n_items": 264,
+      "n_tools": 128,
+      "RedSage-K-SFT_repaired": 119,
+      "RedSage-K-SFT_pct": 45.08,
+      "Options-3407_repaired": 16,
+      "Options-3407_pct": 6.06,
+      "Options-3409_repaired": 19,
+      "Options-3409_pct": 7.2
+    },
+    "same_tool_only_flagged_demos": {
+      "n_items": 17,
+      "n_tools": 17,
+      "RedSage-K-SFT_repaired": 7,
+      "RedSage-K-SFT_pct": 41.18,
+      "Options-3407_repaired": 3,
+      "Options-3407_pct": 17.65,
+      "Options-3409_repaired": 3,
+      "Options-3409_pct": 17.65
+    },
+    "unseen_tool_in_publisher_train": {
+      "n_items": 100,
+      "n_tools": 75,
+      "RedSage-K-SFT_repaired": 52,
+      "RedSage-K-SFT_pct": 52.0,
+      "Options-3407_repaired": 10,
+      "Options-3407_pct": 10.0,
+      "Options-3409_repaired": 11,
+      "Options-3409_pct": 11.0
+    },
+    "total": {
+      "n_items": 381,
+      "n_tools": 220,
+      "RedSage-K-SFT_repaired": 178,
+      "RedSage-K-SFT_pct": 46.72,
+      "Options-3407_repaired": 29,
+      "Options-3407_pct": 7.61,
+      "Options-3409_repaired": 33,
+      "Options-3409_pct": 8.66
+    }
+  },
+  "nonempty_optional_ref_error_cohort": {
+    "same_tool_with_flagged_demo": {
+      "n_items": 1316,
+      "n_tools": 624,
+      "RedSage-K-SFT_repaired": 148,
+      "RedSage-K-SFT_pct": 11.25,
+      "Options-3407_repaired": 41,
+      "Options-3407_pct": 3.12,
+      "Options-3409_repaired": 39,
+      "Options-3409_pct": 2.96
+    },
+    "same_tool_only_zero_opt_demos": {
+      "n_items": 12,
+      "n_tools": 6,
+      "RedSage-K-SFT_repaired": 1,
+      "RedSage-K-SFT_pct": 8.33,
+      "Options-3407_repaired": 0,
+      "Options-3407_pct": 0.0,
+      "Options-3409_repaired": 0,
+      "Options-3409_pct": 0.0
+    },
+    "unseen_tool_in_publisher_train": {
+      "n_items": 363,
+      "n_tools": 229,
+      "RedSage-K-SFT_repaired": 24,
+      "RedSage-K-SFT_pct": 6.61,
+      "Options-3407_repaired": 8,
+      "Options-3407_pct": 2.2,
+      "Options-3409_repaired": 7,
+      "Options-3409_pct": 1.93
+    },
+    "total": {
+      "n_items": 1691,
+      "n_tools": 859,
+      "RedSage-K-SFT_repaired": 173,
+      "RedSage-K-SFT_pct": 10.23,
+      "Options-3407_repaired": 49,
+      "Options-3407_pct": 2.9,
+      "Options-3409_repaired": 46,
+      "Options-3409_pct": 2.72
+    }
+  }
+}

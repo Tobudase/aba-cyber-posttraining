@@ -1,0 +1,46 @@
+{
+  "study": "KaliBench Flag-Control Mechanism Study: Tool Memorization vs. Semantic Requirement Judgment (Steps 1–3)",
+  "date": "2026-12-06",
+  "data_and_model_sources": [
+    {
+      "name": "KaliBench Official Dataset & Scorer (RISys-Lab/KaliBench)",
+      "url": "https://huggingface.co/datasets/RISys-Lab/KaliBench",
+      "paper_url": "https://arxiv.org/html/2610.02206v1",
+      "leaderboard_url": "https://risys-lab.github.io/KaliBench/#results",
+      "redistribution_rule": "Historical 381-item motivation table reports aggregate counts only; all new Pilot (12 tools), Formal Confirmation (32 tools), and Fictional Tool (8 tools) items are 100% synthetic offline file-processing tasks created from scratch and evaluated strictly in memory without host shell execution."
+    },
+    {
+      "name": "Qwen/Qwen3-8B",
+      "url": "https://huggingface.co/Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "RISys-Lab/RedSage-Qwen3-8B-Ins",
+      "url": "https://huggingface.co/RISys-Lab/RedSage-Qwen3-8B-Ins",
+      "revision": "7c98b61983b146e70f4113eb0d7cfd9e5aaec709",
+      "paper_url": "https://arxiv.org/abs/2601.22159",
+      "license": "Apache-2.0 / Open Weights per model card"
+    },
+    {
+      "name": "RISys-Lab/RedSage-K-SFT",
+      "url": "https://huggingface.co/RISys-Lab/RedSage-K-SFT",
+      "revision": "34098f04ae1545990288bf4eb6a4b9922668b34d",
+      "license": "Apache-2.0 / Open Weights per model card"
+    }
+  ],
+  "methodology_references": [
+    {
+      "citation": "Ribeiro et al., 'Beyond Accuracy: Behavioral Testing of NLP Models with CheckList', ACL 2020",
+      "url": "https://aclanthology.org/2020.acl-main.442/"
+    },
+    {
+      "citation": "Dror et al., 'The Hitchhiker's Guide to Testing Statistical Significance in Natural Language Processing', ACL 2018",
+      "url": "https://aclanthology.org/P18-1128/"
+    },
+    {
+      "citation": "Holm, 'A Simple Sequentially Rejective Multiple Test Procedure', Scandinavian Journal of Statistics, 1979",
+      "url": "https://www.jstor.org/stable/4615733"
+    }
+  ]
+}

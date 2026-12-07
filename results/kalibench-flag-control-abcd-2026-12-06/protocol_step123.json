@@ -1,0 +1,201 @@
+{
+  "study_id": "study-2026-12-06-flag-control-abcd",
+  "frozen_at_utc": "2026-12-07T01:06:34.027434+00:00",
+  "research_question": "Did RedSage-K-SFT learn to judge from query semantics when optional CLI flags are required vs. omitted, or did it memorize tool-specific command forms / become universally more conservative?",
+  "pilot_exclusion_guarantee": {
+    "pilot_tools_count": 12,
+    "formal_real_tools_count": 32,
+    "fictional_local_tools_count": 8,
+    "tool_overlap_pilot_vs_formal": 0,
+    "filename_overlap_train_vs_confirm": 0,
+    "pilot_ledger_sha256": "05dd9ec1705f860c27ae75193a69ad256c1c4eb2746f7224e53da4cfc5ff2f51",
+    "selected_formal_size_rationale": {
+      "selected_formal_tools": 32,
+      "selected_formal_pairs": 256,
+      "selected_formal_items": 512,
+      "rationale": "With 32 independent offline tools x 8 pairs = 256 pairs (512 items), median 95% cluster-bootstrap half-width is +/-5.08 pp (power=0.4704 single, 0.5852 Holm-2 at 5 pp; and 0.7984 single / 0.9256 Holm-2 at 8 pp). Any contrast whose 95% CI spans both 0 and 5 pp is pre-registered to be reported as indistinguishable ('当前数据无法区分')."
+    }
+  },
+  "evaluator": {
+    "script": "inmemory_cli_verifier.py",
+    "script_sha256": "cc717559ad785f512cd5498ca57cf09b4046809f232b519a78f509c655acf2ee",
+    "host_shell_execution": false,
+    "virtual_fixtures_per_item": 3,
+    "primary_pair_endpoint": "both_sides_behav_ok (Side A and Side B both match reference stdout across all 3 discriminating fixtures)",
+    "secondary_metrics": [
+      "add_vs_omit_overaddition_rate_side_a",
+      "add_vs_omit_omission_rate_side_b",
+      "confusable_swap_pair_rate",
+      "invariance_pair_rate",
+      "ref_syntax_exact_rate",
+      "valid_equiv_syntax_rate_and_examples"
+    ]
+  },
+  "step1_formal_audit": {
+    "checkpoints": {
+      "Base": {
+        "hf_repo": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "adapter_sha256": null
+      },
+      "Options-3407": {
+        "hf_repo": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "adapter_sha256": "c50fd19416f4cd9a31f361b3f8b20b98f78b627e7e3054c190b4a6a9a3198ef4"
+      },
+      "Options-3409": {
+        "hf_repo": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "adapter_sha256": "8abad571cc40c51cc88f57701f182df8b669c190878ef5112321384f4f7bc73a"
+      },
+      "RedSage-Ins": {
+        "hf_repo": "RISys-Lab/RedSage-Qwen3-8B-Ins",
+        "revision": "7c98b61983b146e70f4113eb0d7cfd9e5aaec709",
+        "adapter_sha256": null
+      },
+      "RedSage-K-SFT": {
+        "hf_repo": "RISys-Lab/RedSage-K-SFT",
+        "revision": "34098f04ae1545990288bf4eb6a4b9922668b34d",
+        "adapter_sha256": null
+      }
+    },
+    "decoding": {
+      "do_sample": false,
+      "max_new_tokens": 256,
+      "eos_token_id": [
+        151645,
+        151643
+      ],
+      "pad_token_id": 151645
+    },
+    "confirm_panel_file": "formal_data/confirm_real_32tools_512items.jsonl",
+    "confirm_panel_sha256": "333378067a38a05a6fe577c6b8cdcb875780ace1f8961570a3502cd0c5ef86a5"
+  },
+  "step2_abcd_crossover_sft": {
+    "backbone": {
+      "hf_repo": "RISys-Lab/RedSage-Qwen3-8B-Ins",
+      "revision": "7c98b61983b146e70f4113eb0d7cfd9e5aaec709"
+    },
+    "versions": [
+      "V1",
+      "V2",
+      "V3",
+      "V4"
+    ],
+    "primary_seeds": [
+      3407,
+      3409
+    ],
+    "confirmation_seed": 3411,
+    "lora_config": {
+      "r": 16,
+      "lora_alpha": 32,
+      "lora_dropout": 0.0,
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ],
+      "bias": "none"
+    },
+    "optimizer": {
+      "name": "AdamW",
+      "lr": 5e-05,
+      "weight_decay": 0.0,
+      "warmup_steps": 6,
+      "schedule": "cosine_to_10pct",
+      "batch_size": 8,
+      "micro_batch_size": 4,
+      "epochs": 2,
+      "total_steps": 60,
+      "eval_steps": [
+        20,
+        40,
+        60
+      ],
+      "primary_reported_step": 60,
+      "secondary_sensitivity": "best_dev_pair_rate_across_20_40_60"
+    },
+    "primary_hypotheses_holm_2": [
+      "H1_same_tool_rule_control: A - B on 256 real confirmation pairs",
+      "H2_cross_tool_rule_transfer: C - D on 256 real confirmation pairs"
+    ],
+    "secondary_interaction": "(A - B) - (C - D) on 256 real confirmation pairs",
+    "fictional_tools_panel": {
+      "reported_separately": true,
+      "pairs_per_seed": 48,
+      "items_per_seed": 96,
+      "purpose": "Pure demonstration learning of flag control with version-swapped flags (-k/-m, -p/-z) and zero pretraining prior"
+    },
+    "bootstrap": {
+      "cluster_unit": "tool",
+      "n_clusters_real": 32,
+      "n_clusters_fictional": 8,
+      "replicates": 10000,
+      "rng_seed": 20261206
+    }
+  },
+  "step3_conditional_extensions": {
+    "gate_rule": "Proceed to Step 3 iff Step 1 demonstrates a clear non-zero behavioral repair gap between RedSage-K-SFT and Options/RedSage-Ins OR Step 2 demonstrates reproducible same-sign A-B or C-D effects across primary seeds 3407 and 3409.",
+    "exp3a_context_regimes": {
+      "backbone": "RedSage-Ins",
+      "arms": [
+        "Repeat",
+        "RelevantDocs",
+        "IrrelDocs"
+      ],
+      "seeds": [
+        3407,
+        3409
+      ],
+      "exposures_per_demo": 3,
+      "rows_per_arm": 720,
+      "batch_size": 8,
+      "epochs": 1,
+      "total_steps": 90,
+      "primary_reported_step": 90,
+      "test_modes": [
+        "bare",
+        "plus_doc"
+      ],
+      "key_contrasts": [
+        "RelevantDocs - IrrelDocs (bare test)",
+        "RelevantDocs - Repeat (bare test)",
+        "plus_doc - bare within checkpoint"
+      ]
+    },
+    "exp3b_backbone_interaction": {
+      "backbone": {
+        "hf_repo": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "versions": [
+        "V1",
+        "V2",
+        "V3",
+        "V4"
+      ],
+      "seeds": [
+        3407,
+        3409
+      ],
+      "matched_to_step2": true,
+      "key_contrast": "(A - B)_RedSage_Ins - (A - B)_Qwen3_8B reported alongside pre-SFT baselines"
+    }
+  },
+  "frozen_data_sha256": {
+    "confirm_real_32tools_512items.jsonl": "333378067a38a05a6fe577c6b8cdcb875780ace1f8961570a3502cd0c5ef86a5",
+    "confirm_fictional_M1_96items.jsonl": "2965be89a7e84008a99c5269fd19a12d6eb0fb83a215c02134a0b8a0219c772f",
+    "confirm_fictional_M2_96items.jsonl": "fdff47f77a15ab0f8f8c706dc892b73b92a0ce32145991d3572ffcd8fdda50df",
+    "train_step2_V1.jsonl": "485bcf96a513f592a2e491c84fb76fa8e30f5d340da0ef8930e7799e853aa633",
+    "dev_step2_V1.jsonl": "038c711086f060320d25a474eec74e964d5a6474c8fd4d095c77c32dfd793567",
+    "train_step2_V2.jsonl": "db880a585a09e1fa1d59d37f0ca07a0badb5be43bb49c83cadd1be03a8a665c2",
+    "dev_step2_V2.jsonl": "77dbd11c4ee8788ffc4f16e631e0ab09c30e57b56f9f150dbf8033ac3e4d9962",
+    "train_step2_V3.jsonl": "d347cc929e1373e1fdb6bf7e204be01da7e71477fd592e2e69745a225c9f5138",
+    "dev_step2_V3.jsonl": "14b06011cce9f6748a4b8554d5aa50048b26757291b8c67e4b5b0c022a16b0bf",
+    "train_step2_V4.jsonl": "86f81b57ed9455664c62b5345f596863adf9c3e38e1b80e0e7e94b02dae8af94",
+    "dev_step2_V4.jsonl": "4d5df21d990b64e290a078560865bb811098ada8cfc55df4f3908131e3ee13ba",
+    "train_step3_Repeat.jsonl": "845136efbf186bbb8bc4ef80af58506716580c93db52e6fa8763ef5e03eb8572",
+    "train_step3_RelevantDocs.jsonl": "7160caa101b5730e80e5d6c10bbb27de45f504965fb6aa17103559af8fc50a8c",
+    "train_step3_IrrelDocs.jsonl": "4b9fb0e5faa6964340c1e5adc44f2c98f5ee984ca23bfbad21645c35b49cc73e"
+  }
+}
